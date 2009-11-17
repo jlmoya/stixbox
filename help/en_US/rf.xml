@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="ISO-8859-1"?><refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" version="5.0-subset Scilab" xml:lang="en" xml:id="rf"><info><pubdate>Nov 2001  </pubdate></info><refnamediv><refname>rf</refname><refpurpose> Random numbers from the F distribution (inversion method)  </refpurpose></refnamediv>
+  
+  
+  
+  
+  
+  <refsynopsisdiv><title>Calling Sequence</title><synopsis>rf(n,df1,df2)</synopsis></refsynopsisdiv>
+  <refsection><title>Parameters</title>
+ <variablelist>
+  <varlistentry>
+  <term>n  </term>
+  <listitem>
+    <para>positive integer or a vector [lig,col] of integers</para>
+  </listitem> 
+  </varlistentry>
+  <varlistentry>
+  <term>df1,df2  </term>
+  <listitem>
+    <para>degrees of freedom</para>
+  </listitem> 
+  </varlistentry>
+  <varlistentry>
+  <term>x  </term>
+  <listitem>
+    <para>n-vector or a n-matrix of random numbers chosen from Fisher-Snedecor distribution with df1 and df2 degrees of freedom. </para>
+  </listitem> 
+  </varlistentry>
+ </variablelist>
+  </refsection>
+  <refsection><title>Description</title>
+  <para>
+    Random numbers from the F distribution (inversion method)
+    The F law with  degrees of freedom df1 and df2 is the law of
+    (X/df1)/(Y/df2)  where  X and Y are independent Chisquare random
+    variables with one degree of freedom. 
+  </para>
+  </refsection>
+</refentry>
