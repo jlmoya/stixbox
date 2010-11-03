@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" version="5.0-subset Scilab" xml:lang="en" xml:id="pbinom"><info><pubdate>Nov 2001  </pubdate></info><refnamediv><refname>pbinom</refname><refpurpose> The binomial cumulative probability function  </refpurpose></refnamediv>
+  
+  
+  
+  
+  
+  <refsynopsisdiv><title>Calling Sequence</title><synopsis>P = pbinom(k,n,p)</synopsis></refsynopsisdiv>
+  <refsection><title>Parameters</title>
+ <variablelist>
+  <varlistentry>
+  <term>k  </term>
+  <listitem>
+    <para> vector or matrix of nonnegative integers such that k&lt;=n</para>
+  </listitem> 
+  </varlistentry>
+  <varlistentry>
+  <term>n  </term>
+  <listitem>
+    <para> nonnegative integer</para>
+  </listitem> 
+  </varlistentry>
+  <varlistentry>
+  <term>p  </term>
+  <listitem>
+    <para>probability</para>
+  </listitem> 
+  </varlistentry>
+  <varlistentry>
+  <term>P  </term>
+  <listitem>
+    <para>prob(X&lt;=k) where X is a binomial variable B(n,p)</para>
+  </listitem> 
+  </varlistentry>
+ </variablelist>
+  </refsection>
+  <refsection><title>Description</title>
+  <para>
+    The binomial cumulative probability function 
+  </para>
+  </refsection>
+</refentry>

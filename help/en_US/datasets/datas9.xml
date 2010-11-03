@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" version="5.0-subset Scilab" xml:lang="en" xml:id="datas9"><info><pubdate>Nov 2001  </pubdate></info><refnamediv><refname>datas9</refname><refpurpose> Consumption Function  </refpurpose></refnamediv>
+  
+  
+  
+  
+  
+  <refsynopsisdiv><title>Calling Sequence</title><synopsis>[x,txt] = datas9()</synopsis></refsynopsisdiv>
+  <refsection><title>Parameters</title>
+  <variablelist>
+    <varlistentry>
+    <term>x  </term>
+    <listitem>
+      <para>matrix or vector. </para>
+    </listitem> 
+    </varlistentry>
+    <varlistentry>
+    <term>txt</term>
+    <listitem>
+      <para>string vector giving the comments relative to the datas.</para>
+    </listitem> 
+    </varlistentry>
+ </variablelist>
+ </refsection>
+
+  <refsection><title>Description</title>
+  <programlisting><![CDATA[
+Source:      Belsley (1991), Conditioning Diagnostics: Collinearity and
+             Weak data in Regression, New York: Wiley, Exhibit 5.10.
+
+Taken From:  Source
+
+Dimension:   28 observations on 4 variables
+
+Description: Annual aggregate consumption function for the U.S. for the
+             years 1947-1974.
+
+Column   Abrev.   Description
+
+  1        t      year
+  2     C(t-1)    total consumption , 1958 dollars
+  3     DPI(t),   disposable income, 1958 dollars
+  4     
+  5     r(t)      interset rate, (Moody's Aaa)
+  6     C(t)      total consumption , 1958 dollars
+
+Model: E{C(t)} = b0 + b1 C(t-1) + b2 DPI(t) + b3 r(t) + b4 
+
+   ]]></programlisting>
+  </refsection>
+</refentry>

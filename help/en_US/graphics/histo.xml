@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" version="5.0-subset Scilab" xml:lang="en" xml:id="histo"><info><pubdate>Nov 2001  </pubdate></info><refnamediv><refname>histo</refname><refpurpose> plot a  histogram  </refpurpose></refnamediv>
+  
+  
+  
+  
+  
+  <refsynopsisdiv><title>Calling Sequence</title><synopsis>[h,edge]=histo(X)
+[h,edge]=histo(X,M,odd,scale,S) :</synopsis></refsynopsisdiv>
+  <refsection><title>Parameters</title>
+ <variablelist>
+  <varlistentry>
+  <term>X  </term>
+  <listitem>
+    <para>datas,</para>
+  </listitem> 
+  </varlistentry>
+  <varlistentry>
+  <term>M  </term>
+  <listitem>
+    <para>approximate number of bins,</para>
+  </listitem> 
+  </varlistentry>
+  <varlistentry>
+  <term>odd  </term>
+  <listitem>
+    <para>should be 0 or 1 for placement of bins. Least significant digit of bin width will always be 1, 2 or 5.  </para>
+  </listitem> 
+  </varlistentry>
+  <varlistentry>
+  <term>scale  </term>
+  <listitem>
+    <para> should be one for scaling in order to have the area 1 under the histogram instead of area n.  </para>
+  </listitem> 
+  </varlistentry>
+  <varlistentry>
+  <term>S  </term>
+  <listitem>
+    <para>string which specifies the plot linestyle</para>
+  </listitem> 
+  </varlistentry>
+  <varlistentry>
+  <term>egde  </term>
+  <listitem>
+    <para>edges of the classes of the histogram</para>
+  </listitem> 
+  </varlistentry>
+  <varlistentry>
+  <term>h  </term>
+  <listitem>
+    <para>h(i) is the number of values in X that belong to  <literal>[edge(i),edge(i+1)[  </literal></para>
+  </listitem> 
+  </varlistentry>
+ </variablelist>
+  </refsection>
+  <refsection><title>Description</title>
+  <para>
+    plot a  histogram. 
+  </para>
+  </refsection>
+</refentry>

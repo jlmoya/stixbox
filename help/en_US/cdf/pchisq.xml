@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" version="5.0-subset Scilab" xml:lang="en" xml:id="pchisq"><info><pubdate>Nov 2001  </pubdate></info><refnamediv><refname>pchisq</refname><refpurpose> The chisquare distribution function  </refpurpose></refnamediv>
+  
+  
+  
+  
+  
+  <refsynopsisdiv><title>Calling Sequence</title><synopsis>F = pchisq(x,d)</synopsis></refsynopsisdiv>
+  <refsection><title>Parameters</title>
+ <variablelist>
+  <varlistentry>
+  <term>x  </term>
+  <listitem>
+    <para>real</para>
+  </listitem> 
+  </varlistentry>
+  <varlistentry>
+  <term>d  </term>
+  <listitem>
+    <para>degree of freedom (x,d can be scalar or matrix with common size)</para>
+  </listitem> 
+  </varlistentry>
+  <varlistentry>
+  <term>F  </term>
+  <listitem>
+    <para>for each element of x, F=Prob(X&lt;=x) where X is a chisquare random variable with  d degrees of freedom </para>
+  </listitem> 
+  </varlistentry>
+ </variablelist>
+  </refsection>
+  <refsection><title>Description</title>
+  <para>
+    The chisquare distribution function
+  </para>
+  </refsection>
+</refentry>

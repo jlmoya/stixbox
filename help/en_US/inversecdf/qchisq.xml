@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" version="5.0-subset Scilab" xml:lang="en" xml:id="qchisq"><info><pubdate>Nov 2001  </pubdate></info><refnamediv><refname>qchisq</refname><refpurpose> The chisquare inverse distribution function  </refpurpose></refnamediv>
+  
+  
+  
+  
+  
+  <refsynopsisdiv><title>Calling Sequence</title><synopsis>x = qchisq(p,d)</synopsis></refsynopsisdiv>
+  
+  <refsection><title>Description</title>
+  <para>
+    The chisquare inverse distribution function
+  </para>
+  <para>
+    p probability
+    d degree of freedom (p,d can be scalar or matrix with common
+    size)
+    F for each element of p, F is the value at p of an inverse of the
+    chisquare cumulative distribution  function  d degrees of freedom
+  </para>
+  </refsection>
+</refentry>

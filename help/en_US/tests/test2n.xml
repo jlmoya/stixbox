@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" version="5.0-subset Scilab" xml:lang="en" xml:id="test2n">
+  <info>
+    <pubdate>Nov 2001  </pubdate>
+  </info>
+  <refnamediv>
+    <refname>test2n</refname>
+    <refpurpose> Tests and confidence intervals based on two normal samples with common variance  </refpurpose>
+  </refnamediv>
+
+
+
+
+
+  <refsynopsisdiv>
+    <title>Calling Sequence</title>
+    <synopsis>[pval, cimean, cisigma] = test2n(x,y,cl)</synopsis>
+  </refsynopsisdiv>
+  <refsection>
+    <title>Parameters</title>
+    <variablelist>
+      <varlistentry>
+        <term>x,y  </term>
+        <listitem>
+          <para>samples (column vectors)</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>cl  </term>
+        <listitem>
+          <para>  confidence level for the confidence intervals (default 0.95). </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>pval  </term>
+        <listitem>
+          <para>probability that Student statistic based on x and y is as far from 0 as it is actually, or further away under hypothesis that theoretical means are equal.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>cimean  </term>
+        <listitem>
+          <para> confidence interval for the difference of means.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>cisigma  </term>
+        <listitem>
+          <para>   confidence interval for the standard deviation. (Confidence intervals of the form [LeftLimit, PointEstimate, RightLimit]). </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </refsection>
+  <refsection>
+    <title>Description</title>
+    <para>
+      Tests and confidence intervals based on two normal samples with common
+      variance.
+    </para>
+  </refsection>
+</refentry>

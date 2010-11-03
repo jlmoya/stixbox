@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" version="5.0-subset Scilab" xml:lang="en" xml:id="dgamma"><info><pubdate>Nov 2001  </pubdate></info><refnamediv><refname>dgamma</refname><refpurpose> The gamma density function  </refpurpose></refnamediv>
+  
+  
+  
+  
+  
+  <refsynopsisdiv><title>Calling Sequence</title><synopsis>f = dgamma(x,a)</synopsis></refsynopsisdiv>
+  <refsection><title>Parameters</title>
+ <variablelist>
+  <varlistentry>
+  <term>x  </term>
+  <listitem>
+    <para>real</para>
+  </listitem> 
+  </varlistentry>
+  <varlistentry>
+  <term>a  </term>
+  <listitem>
+    <para>positive real (a can be a scalar or matrix with common size with x)</para>
+  </listitem> 
+  </varlistentry>
+  <varlistentry>
+  <term>f  </term>
+  <listitem>
+    <para>gamma density function with parameter a at the values of x : </para>
+  </listitem> 
+  </varlistentry>
+ </variablelist>
+  </refsection>
+  <refsection><title>Description</title>
+  <para>
+    The gamma density function. 
+  </para>
+  <programlisting><![CDATA[
+   f(x)=x.^(a-1)exp(-x)./Gamma(a)1_{x>=0}
+   ]]></programlisting>
+  </refsection>
+  <refsection><title>Examples</title><programlisting role="example"><![CDATA[
+x=0:0.1:10; 
+y=dgamma(x,3);
+plot(x,y)
+ ]]></programlisting></refsection>
+</refentry>

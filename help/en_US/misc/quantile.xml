@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" version="5.0-subset Scilab" xml:lang="en" xml:id="quantile">
+  <info>
+    <pubdate>Nov 2001  </pubdate>
+  </info>
+  <refnamediv>
+    <refname>quantile</refname>
+    <refpurpose> Empirical quantile (percentile).  </refpurpose>
+  </refnamediv>
+
+
+
+
+
+  <refsynopsisdiv>
+    <title>Calling Sequence</title>
+    <synopsis>q = quantile(x,p [,method])</synopsis>
+  </refsynopsisdiv>
+  <refsection>
+    <title>Parameters</title>
+    <variablelist>
+      <varlistentry>
+        <term>x  </term>
+        <listitem>
+          <para>vector or matrix of reals</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>p  </term>
+        <listitem>
+          <para>probability (scalar or vector of probabilities numbers)</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>q  </term>
+        <listitem>
+          <para> matrix. </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>method  </term>
+        <listitem>
+          <para>The empirical quantile is computed by one of three ways determined by a third input argument (with default 1). </para>
+          <para> 1: Interpolation so that F(X_(k)) == (k-0.5)/n.</para>
+          <para> 2: Interpolation so that F(X_(k)) == k/(n+1).</para>
+          <para> 3: Based on the empirical distribution.</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </refsection>
+  <refsection>
+    <title>Description</title>
+    <para>
+      the empirical quantile of the sample x, a value that is greater than p
+      percent of the values in x.
+    </para>
+    <para>
+      If input x is a matrix then the quantile is computed for  every
+      column. If p is a vector then q is a matrix, each line contain the
+      quantiles  computed for a value of p.
+    </para>
+  </refsection>
+</refentry>

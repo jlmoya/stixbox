@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" version="5.0-subset Scilab" xml:lang="en" xml:id="plotsym"><info><pubdate>Nov 2001  </pubdate></info><refnamediv><refname>plotsym</refname><refpurpose> Plot with symbols  </refpurpose></refnamediv>
+  
+  
+  
+  
+  
+  <refsynopsisdiv><title>Calling Sequence</title><synopsis>plotsym(x,y,S)
+plotsym(x,y,s,S,c,C,symsize)</synopsis></refsynopsisdiv>
+  <refsection><title>Description</title>
+  <para>
+    Plot with symbols
+    Input S is one of the following
+  </para>
+  <programlisting><![CDATA[
+   's'  square           
+          'd'  diamond
+          't'  triangle
+   'i'  inverted triangle
+   'l'  left triangle
+   'r'  right triangle
+   'c'  circle
+   ]]></programlisting>
+  <para>
+    In the longer call s is vector that contains category marker that is
+    plotted with symbol from text string S, i.e element i is plotted with
+    symbol S(s(i)), c is vector for colormarking, and C is corresponding
+    string of 'rgbcymwk' in permuted order. If C is omitted then c is
+    taken as a colour in itself. The colors may then be changed by calling
+    colormap. The input symsize defines the symbol size relative to the
+    default size which is 1. It may be a scalar, which is then applied to
+    all symbols, or a vector, one for each symbol.
+  </para>
+  <para>
+    Examples:
+  </para>
+  <programlisting><![CDATA[
+   plotsym(x,y,z,'st','rb')
+   ]]></programlisting>
+  <para>
+    Points x,y are plotted with red squares (z=1) or blue triangles (z=2).
+  </para>
+  <programlisting><![CDATA[
+   plotsym(x,y,'s',z,2)
+   ]]></programlisting>
+  <para>
+    Points x,y are plotted with squares of twice the standard size, filled
+    with colors according to value in z and current colormap.
+  </para>
+  </refsection>
+</refentry>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" version="5.0-subset Scilab" xml:lang="en" xml:id="qbeta"><info><pubdate>Nov 2001  </pubdate></info><refnamediv><refname>qbeta</refname><refpurpose> The beta inverse distribution function  </refpurpose></refnamediv>
+  
+  
+  
+  
+  
+  <refsynopsisdiv><title>Calling Sequence</title><synopsis>F = qbeta(p,a,b)</synopsis></refsynopsisdiv>
+  <refsection><title>Parameters</title>
+ <variablelist>
+  <varlistentry>
+  <term>p  </term>
+  <listitem>
+    <para>probability</para>
+  </listitem> 
+  </varlistentry>
+  <varlistentry>
+  <term>a,b  </term>
+  <listitem>
+    <para>positive reals, parameters of the beta distribution (a,b  can be scalars or matrix with common size with p) </para>
+  </listitem> 
+  </varlistentry>
+  <varlistentry>
+  <term>F  </term>
+  <listitem>
+    <para>matrix </para>
+  </listitem> 
+  </varlistentry>
+ </variablelist>
+  </refsection>
+  <refsection><title>Description</title>
+  <para>
+    The beta inverse distribution functio. 
+    for each element of p, F is an inverse of the beta cumulative
+    distribution function with parameter a and b (the beta density is :
+  </para>
+  <programlisting><![CDATA[
+  x.^(a-1) .* (1-x).^(b-1) ./ beta(a,b)1_{0<x<1})
+   ]]></programlisting>
+  </refsection>
+</refentry>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" version="5.0-subset Scilab" xml:lang="en" xml:id="datas3"><info><pubdate>Nov 2001  </pubdate></info><refnamediv><refname>datas3</refname><refpurpose>  Salary Survey Data   </refpurpose></refnamediv>
+  
+  
+  
+  
+  
+  <refsynopsisdiv><title>Calling Sequence</title><synopsis>[x,txt] = datas3()</synopsis></refsynopsisdiv>
+  <refsection><title>Parameters</title>
+  <variablelist>
+    <varlistentry>
+    <term>x  </term>
+    <listitem>
+      <para>matrix or vector. </para>
+    </listitem> 
+    </varlistentry>
+    <varlistentry>
+    <term>txt</term>
+    <listitem>
+      <para>string vector giving the comments relative to the datas.</para>
+    </listitem> 
+    </varlistentry>
+ </variablelist>
+ </refsection>
+
+  <refsection><title>Description</title>
+  <programlisting><![CDATA[
+Source:      Chatterjee, S. and Hadi, A. S. (1988),p. 88
+
+Taken From:  Source
+
+Dimension:   31 observations on 6 variables
+
+Description: The data set is a result of a study relating the monthly
+             salary of a random sample of employees in a given company to
+             several factors thought to determine salary differentials.
+
+Column       Description
+  1      Job evaluation points
+  2      Sex (1 = male, 0 = female)
+  3      Number of years with the company
+  4      Number of years on present job
+  5      Performance rating (1 = unsatisfactory, 5 = outstanding)
+  6      Monthly salary
+
+   ]]></programlisting>
+  </refsection>
+</refentry>

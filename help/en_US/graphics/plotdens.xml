@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" version="5.0-subset Scilab" xml:lang="en" xml:id="plotdens">
+  <info>
+    <pubdate>Nov 2001  </pubdate>
+  </info>
+  <refnamediv>
+    <refname>plotdens</refname>
+    <refpurpose> Draw a nonparametric density estimate  </refpurpose>
+  </refnamediv>
+
+
+
+
+
+  <refsynopsisdiv>
+    <title>Calling Sequence</title>
+    <synopsis>
+      plotdens(X)
+      plotdens(X,h,P,K)
+    </synopsis>
+  </refsynopsisdiv>
+  <refsection>
+    <title>Parameters</title>
+    <variablelist>
+      <varlistentry>
+        <term>x,y  </term>
+        <listitem>
+          <para>two matrices or vectors.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>h</term>
+        <listitem>
+          <para>is the kernel bandwidth, </para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>P</term>
+        <listitem>
+          <para>is 1 if the density is known to be 0 for negative X,</para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>K</term>
+        <listitem>
+          <para> 1: Gaussian (the default)</para>
+          <para> 2: Epanechnikov</para>
+          <para> 3: Biweight</para>
+          <para> 4: Triangular</para>
+        </listitem>
+      </varlistentry>
+
+    </variablelist>
+  </refsection>
+  <refsection>
+    <title>Description</title>
+    <para>
+      Draw a nonparametric density estimate.
+      A density estimate is plotted using a kernel density estimate.
+    </para>
+    
+    <para>
+      Below the density estimate a jittered plot of the observations is
+      shown.
+    </para>
+
+  </refsection>
+  <refsection>
+    <title>See Also</title>
+    <simplelist type="inline">
+      <member>
+        <link linkend="histo">histo</link>
+      </member>
+    </simplelist>
+  </refsection>
+</refentry>

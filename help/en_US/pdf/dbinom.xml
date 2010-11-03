@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" version="5.0-subset Scilab" xml:lang="en" xml:id="dbinom"><info><pubdate>Nov 2001  </pubdate></info><refnamediv><refname>dbinom</refname><refpurpose> The binomial probability function  </refpurpose></refnamediv>
+  
+  
+  
+  
+  
+  <refsynopsisdiv><title>Calling Sequence</title><synopsis>P = dbinom(k,n,p)</synopsis></refsynopsisdiv>
+  <refsection><title>Parameters</title>
+ <variablelist>
+  <varlistentry>
+  <term>k  </term>
+  <listitem>
+    <para> nonnegative integer</para>
+  </listitem> 
+  </varlistentry>
+  <varlistentry>
+  <term>n  </term>
+  <listitem>
+    <para> nonnegative integer such that k&lt;=n</para>
+  </listitem> 
+  </varlistentry>
+  <varlistentry>
+  <term>p  </term>
+  <listitem>
+    <para>  probability number (k,n,p can be real or matrix, the size of  matrix must be the same)</para>
+  </listitem> 
+  </varlistentry>
+  <varlistentry>
+  <term>P  </term>
+  <listitem>
+    <para> prob(X=k) where X is a binomial variable B(n,p)</para>
+  </listitem> 
+  </varlistentry>
+ </variablelist>
+  </refsection>
+  <refsection><title>Description</title>
+  <para>
+    The binomial probability function. 
+  </para>
+  </refsection>
+  <refsection><title>Examples</title><programlisting role="example"><![CDATA[
+n=60;plot2d2(0:n,dbinom(0:n,n,0.5))
+ ]]></programlisting></refsection>
+</refentry>

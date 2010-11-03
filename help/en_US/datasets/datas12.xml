@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" version="5.0-subset Scilab" xml:lang="en" xml:id="datas12"><info><pubdate>Nov 2001  </pubdate></info><refnamediv><refname>datas12</refname><refpurpose> cables data   </refpurpose></refnamediv>
+  
+  
+  
+  
+  
+  <refsynopsisdiv><title>Calling Sequence</title><synopsis>[x,txt]=datas12()</synopsis></refsynopsisdiv>
+  <refsection><title>Parameters</title>
+  <variablelist>
+    <varlistentry>
+    <term>x  </term>
+    <listitem>
+      <para>matrix or vector. </para>
+    </listitem> 
+    </varlistentry>
+    <varlistentry>
+    <term>txt</term>
+    <listitem>
+      <para>string vector giving the comments relative to the datas.</para>
+    </listitem> 
+    </varlistentry>
+ </variablelist>
+ </refsection>
+
+  <refsection><title>Description</title>
+  <programlisting><![CDATA[
+Source:  Rao (1973), "Linear Statistical Inference and its applications",
+   (2nd Edition), Wiley.
+
+Pris:   J Bickel, A. Doksum (1977), "Mathematical Statistics", 
+  Holden Day.
+
+Dimension:  9*12 observations 
+
+Description: force de tension moins 340 des fils contenus dans 9
+               cables (lignes 1 a 9) fabriques pour un reseau a haute
+               tension. Chaque cable est constitue de 12 fils (colonnes
+   1 a 12).
+   ]]></programlisting>
+  </refsection>
+</refentry>

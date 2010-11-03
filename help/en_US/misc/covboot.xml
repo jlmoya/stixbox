@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" version="5.0-subset Scilab" xml:lang="en" xml:id="covboot"><info><pubdate>Nov 2001  </pubdate></info><refnamediv><refname>covboot</refname><refpurpose> Bootstrap estimate of the variance of a parameter estimate  </refpurpose></refnamediv>
+  
+  
+  
+  
+  
+  <refsynopsisdiv><title>Calling Sequence</title><synopsis>C = covboot(X,'T' [,N,arg1,....,argn])</synopsis></refsynopsisdiv>
+  <refsection><title>Parameters</title>
+ <variablelist>
+  <varlistentry>
+  <term>X  </term>
+  <listitem>
+    <para>matrix or vector. </para>
+  </listitem> 
+  </varlistentry>
+  <varlistentry>
+  <term>'T'  </term>
+  <listitem>
+    <para>string giving a function name.</para>
+  </listitem> 
+  </varlistentry>
+  <varlistentry>
+  <term>N  </term>
+  <listitem>
+    <para>sets the number of resamples (default is 200)</para>
+  </listitem> 
+  </varlistentry>
+  <varlistentry>
+  <term>arg1,...,argn  </term>
+  <listitem>
+    <para>extra parameters given to <literal>T</literal>. </para>
+  </listitem> 
+  </varlistentry>
+ </variablelist>
+  </refsection>
+  <refsection><title>Description</title>
+  <para>
+    Computes the <literal>T(X)</literal> (in fact <literal>T(X,arg1,...,argn)</literal> many times
+    using resampled data and uses the result to compute an estimate of the
+    variance of <literal>T(X)</literal> 
+    assuming that <literal>X</literal> is a representative sample from the
+    underlying distribution of <literal>X</literal>. If T is multidimensional then the
+    covariance matrix is estimated. An optional third input argument sets
+    the number of resamples, default is 200. 
+  </para>
+  </refsection>
+  <refsection><title>See Also</title><simplelist type="inline">
+    <member> <link linkend="cov">cov</link> </member>     <member> <link linkend="covjack">covjack</link> </member>     <member> <link linkend="ciboot">ciboot</link> </member>
+  </simplelist></refsection>
+</refentry>

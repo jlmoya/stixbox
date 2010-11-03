@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" version="5.0-subset Scilab" xml:lang="en" xml:id="getdata"><info><pubdate>Nov 2001  </pubdate></info><refnamediv><refname>getdata</refname><refpurpose> Famous datasets  </refpurpose></refnamediv>
+  
+  
+  
+  
+  
+  <refsynopsisdiv><title>Calling Sequence</title><synopsis>x = getdata(i [,flag])</synopsis></refsynopsisdiv>
+  <refsection><title>Parameters</title>
+ <variablelist>
+  <varlistentry>
+  <term>i  </term>
+  <listitem>
+    <para>scalar. </para>
+  </listitem> 
+  </varlistentry>
+  <varlistentry>
+  <term>flag  </term>
+  <listitem>
+    <para>To get rid of the help text supply a second arbirary input argument.</para>
+  </listitem> 
+  </varlistentry>
+ </variablelist>
+  </refsection>
+  <refsection><title>Description</title>
+  <para>
+    returns famous datasets. 
+  </para>
+  <programlisting><![CDATA[
+  1  Phosphorus Data
+  2  Scottish Hill Race Data
+  3  Salary Survey Data
+  4  Health Club Data
+  5  Brain and Body Weight Data
+  6  Cement Data
+  7  Colon Cancer Data
+  8  Growth Data
+  9  Consumption Function
+  10 Cost-of-Living Data
+  11 Demographic Data
+         12 Cable Data
+  13 Service call
+  14 Phone call
+  15 Turnover Data
+  16 Unemployment Data
+  17 Quality Control
+  18 Graphics cards 
+  19 Data Processing System development
+  20 Paper Data
+  21 Bulb Data
+  22 Memory Chip Data
+  23 French firm Data
+   ]]></programlisting>
+  </refsection>
+</refentry>

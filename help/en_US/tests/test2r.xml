@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" version="5.0-subset Scilab" xml:lang="en" xml:id="test2r">
+  <info>
+    <pubdate>Nov 2001  </pubdate>
+  </info>
+
+
+
+
+
+  <refsynopsisdiv>
+    <title>Calling Sequence</title>
+    <synopsis>[pval, ranksum] = test2r(x,y)</synopsis>
+  </refsynopsisdiv>
+  <refsection>
+    <title>Parameters</title>
+    <variablelist>
+      <varlistentry>
+        <term>x,y  </term>
+        <listitem>
+          <para>samples.</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </refsection>
+
+  <refsection>
+    <title>Description</title>
+    <para>
+      Test for equal location of two samples using rank test
+      This is the Wilcoxon-Mann-Whitney test. It is two sided.
+      If you want a one sided alternative then devide pval by 2.
+    </para>
+  </refsection>
+</refentry>

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" version="5.0-subset Scilab" xml:lang="en" xml:id="qnorm">
+  <info>
+    <pubdate>Nov 2001  </pubdate>
+  </info>
+  <refnamediv>
+    <refname>qnorm</refname>
+    <refpurpose> The normal inverse distribution function  </refpurpose>
+  </refnamediv>
+
+
+
+
+
+  <refsynopsisdiv>
+    <title>Calling Sequence</title>
+    <synopsis>x = qnorm(p [,m,s])</synopsis>
+  </refsynopsisdiv>
+  <refsection>
+    <title>Parameters</title>
+    <variablelist>
+      <varlistentry>
+        <term>p  </term>
+        <listitem>
+          <para>probability</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>m  </term>
+        <listitem>
+          <para>mean (default value is 0)</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>s  </term>
+        <listitem>
+          <para>standard deviation (default value is 1) (q,m,s can be scalar or matrix with common size) </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>q  </term>
+        <listitem>
+          <para>real such that Prob(X&lt;=q)=p where X is a normal variable with mean m and standard deviation s</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </refsection>
+  <refsection>
+    <title>Description</title>
+    <para>
+      The normal inverse distribution function.
+    </para>
+  </refsection>
+  <refsection>
+    <title>Examples</title>
+    <programlisting role="example">
+      <![CDATA[
+  
+x = -5:0.1:5 ;
+y = dnorm(x);
+plot(x,y);
+p1=0.7;
+q1= qnorm(p1);
+plot2d([q1;q1],[0;dnorm(q1)],1,"000")
+xstring(-4,0.20,'P(X<'+string(q1)+')='+ string(p1));
+   ]]>
+    </programlisting>
+  </refsection>
+  <refsection>
+    <title>See Also</title>
+    <simplelist type="inline">
+      <member>
+        <link linkend="cdfnor">cdfnor</link>
+      </member>
+    </simplelist>
+  </refsection>
+</refentry>

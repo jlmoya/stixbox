@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" version="5.0-subset Scilab" xml:lang="en" xml:id="phypg"><info><pubdate>Nov 2001  </pubdate></info><refnamediv><refname>phypg</refname><refpurpose> The hypergeometric cumulative probability function  </refpurpose></refnamediv>
+  
+  
+  
+  
+  
+  <refsynopsisdiv><title>Calling Sequence</title><synopsis>p = phypg(k,n,K,N)</synopsis></refsynopsisdiv>
+  <refsection><title>Parameters</title>
+ <variablelist>
+  <varlistentry>
+  <term>k  </term>
+  <listitem>
+    <para>integers (scalar, vector or matrix)</para>
+  </listitem> 
+  </varlistentry>
+  <varlistentry>
+  <term>n,K,N  </term>
+  <listitem>
+    <para>  nonnegative integers such that n&lt;= N and K&lt;= N</para>
+  </listitem> 
+  </varlistentry>
+  <varlistentry>
+  <term>N  </term>
+  <listitem>
+    <para>is the total number of elements of the population</para>
+  </listitem> 
+  </varlistentry>
+  <varlistentry>
+  <term>n  </term>
+  <listitem>
+    <para>is the number of elements which are randomly extracted</para>
+  </listitem> 
+  </varlistentry>
+  <varlistentry>
+  <term>K  </term>
+  <listitem>
+    <para>is the number of elements of the population which  have the studied property</para>
+  </listitem> 
+  </varlistentry>
+  <varlistentry>
+  <term>p  </term>
+  <listitem>
+    <para>matrix </para>
+  </listitem> 
+  </varlistentry>
+ </variablelist>
+  </refsection>
+  <refsection><title>Description</title>
+  <para>
+    The hypergeometric cumulative probability function. 
+    For each k, p is the probability Prob(X&lt;=k) where X is an
+    hypergeometric random variable with parameters n,K,N 
+  </para>
+  </refsection>
+</refentry>

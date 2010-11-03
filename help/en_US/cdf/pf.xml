@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" version="5.0-subset Scilab" xml:lang="en" xml:id="pf"><info><pubdate>Nov 2001  </pubdate></info><refnamediv><refname>pf</refname><refpurpose> The F (or Fisher Snedecor) cumulative distribution function  </refpurpose></refnamediv>
+  
+  
+  
+  
+  
+  <refsynopsisdiv><title>Calling Sequence</title><synopsis>F = pf(x,df1,df2)</synopsis></refsynopsisdiv>
+  <refsection><title>Parameters</title>
+ <variablelist>
+  <varlistentry>
+  <term>x  </term>
+  <listitem>
+    <para>real</para>
+  </listitem> 
+  </varlistentry>
+  <varlistentry>
+  <term>df1,df2  </term>
+  <listitem>
+    <para>degrees of freedom (x,df1,df2 can be scalar or matrix with common size)</para>
+  </listitem> 
+  </varlistentry>
+  <varlistentry>
+  <term>F  </term>
+  <listitem>
+    <para>for each element of x, F=Prob((X/df1)/(Y/df2) &lt; x) where X and Y are independent Chi-square random variables with one degree of freedom </para>
+  </listitem> 
+  </varlistentry>
+ </variablelist>
+  </refsection>
+  <refsection><title>Description</title>
+  <para>
+    The F (or Fisher-Snedecor) cumulative distribution function 
+  </para>
+  </refsection>
+</refentry>

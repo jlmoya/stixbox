@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" version="5.0-subset Scilab" xml:lang="en" xml:id="rnorm">
+  <info>
+    <pubdate>Nov 2001  </pubdate>
+  </info>
+  <refnamediv>
+    <refname>rnorm</refname>
+    <refpurpose> Normal random numbers  </refpurpose>
+  </refnamediv>
+
+
+
+
+
+  <refsynopsisdiv>
+    <title>Calling Sequence</title>
+    <synopsis>X = rnorm( [ n,m,s])</synopsis>
+  </refsynopsisdiv>
+  <refsection>
+    <title>Parameters</title>
+    <variablelist>
+      <varlistentry>
+        <term>n  </term>
+        <listitem>
+          <para>positive integer or a 2-vector [lig, col] of positive integers.  this argument is optional its default value is 1. </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>m  </term>
+        <listitem>
+          <para>mean, optional scalar with default value 0</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>s  </term>
+        <listitem>
+          <para>standard deviation, optional scalar with default value 1</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>X  </term>
+        <listitem>
+          <para>n-vector or n-matrix of normal random numbers with mean m and standard deviation s. </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </refsection>
+  <refsection>
+    <title>Description</title>
+    <para>
+      Returns random deviates from the normal distribution with mean m
+      and standard deviation s.
+    </para>
+  </refsection>
+  <refsection>
+    <title>Examples</title>
+    <programlisting role="example">
+      <![CDATA[
+  
+x=rnorm(1000,0,1);
+[y,e]=histo(x);
+   ]]>
+    </programlisting>
+  </refsection>
+</refentry>

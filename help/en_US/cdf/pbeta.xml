@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" version="5.0-subset Scilab" xml:lang="en" xml:id="pbeta"><info><pubdate>Nov 2001  </pubdate></info><refnamediv><refname>pbeta</refname><refpurpose> The beta cumulative distribution function  </refpurpose></refnamediv>
+  
+  
+  
+  
+  
+  <refsynopsisdiv><title>Calling Sequence</title><synopsis>F = pbeta(x,a,b)</synopsis></refsynopsisdiv>
+  <refsection><title>Parameters</title>
+ <variablelist>
+  <varlistentry>
+  <term>x  </term>
+  <listitem>
+    <para>matrix (elements between 0 and 1)</para>
+  </listitem> 
+  </varlistentry>
+  <varlistentry>
+  <term>a,b  </term>
+  <listitem>
+    <para>positive reals, parameters of the beta distribution(x,a,b  can be scalar or matrix with common size) </para>
+  </listitem> 
+  </varlistentry>
+  <varlistentry>
+  <term>F  </term>
+  <listitem>
+    <para>matrix </para>
+  </listitem> 
+  </varlistentry>
+ </variablelist>
+  </refsection>
+  <refsection><title>Description</title>
+  <para>
+    for each element of x, F=Prob(X&lt;x) where X is a  
+    random variable with beta density 
+  </para>
+  <programlisting><![CDATA[
+  x.^(a-1) .* (1-x).^(b-1) ./ beta(a,b)1_{0<x<1}
+   ]]></programlisting>
+  </refsection>
+  <refsection><title>See Also</title><simplelist type="inline">
+    <member> <link linkend="cdfbet">cdfbet</link> </member>  
+  </simplelist></refsection>
+</refentry>

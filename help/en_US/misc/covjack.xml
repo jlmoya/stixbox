@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" version="5.0-subset Scilab" xml:lang="en" xml:id="covjack"><info><pubdate>Nov 2001  </pubdate></info><refnamediv><refname>covjack</refname><refpurpose> Jackknife estimate of the variance of a parameter estimate  </refpurpose></refnamediv>
+  
+  
+  
+  
+  
+  <refsynopsisdiv><title>Calling Sequence</title><synopsis>C = covjack(X,'T' [,arg1,....,argn])</synopsis></refsynopsisdiv>
+  <refsection><title>Parameters</title>
+ <variablelist>
+  <varlistentry>
+  <term>X  </term>
+  <listitem>
+    <para>matrix or vector. </para>
+  </listitem> 
+  </varlistentry>
+  <varlistentry>
+  <term>'T'  </term>
+  <listitem>
+    <para>string giving a function name.</para>
+  </listitem> 
+  </varlistentry>
+  <varlistentry>
+  <term>arg1,...,argn  </term>
+  <listitem>
+    <para>extra parameters given to <literal>T</literal>. </para>
+  </listitem> 
+  </varlistentry>
+ </variablelist>
+  </refsection>
+  <refsection><title>Description</title>
+  <para>
+    The function computes T(X) with one observation removed at a
+    time and uses the result to compute an estimate of the variance of
+    T(X) assuming that X is a representative sample from 
+    the underlying distribution of X. If T is multidimensional then
+    the covariance matrix is estimated. Note that the jackknife
+    method does not work for some functions T that are not smooth
+    enough, the median being one example.
+  </para>
+  </refsection>
+  <refsection><title>Examples</title><programlisting role="example"><![CDATA[
+X=rand(100,1,'u');
+covjack(X,'mean')
+   ]]></programlisting></refsection>
+</refentry>

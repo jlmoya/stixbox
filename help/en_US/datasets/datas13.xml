@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" version="5.0-subset Scilab" xml:lang="en" xml:id="datas13"><info><pubdate>Nov 2001  </pubdate></info><refnamediv><refname>datas13</refname><refpurpose> service calls data  </refpurpose></refnamediv>
+  
+  
+  
+  
+  
+  <refsynopsisdiv><title>Calling Sequence</title><synopsis>[x,txt]=datas13()</synopsis></refsynopsisdiv>
+  <refsection><title>Parameters</title>
+  <variablelist>
+    <varlistentry>
+    <term>x  </term>
+    <listitem>
+      <para>matrix or vector. </para>
+    </listitem> 
+    </varlistentry>
+    <varlistentry>
+    <term>txt</term>
+    <listitem>
+      <para>string vector giving the comments relative to the datas.</para>
+    </listitem> 
+    </varlistentry>
+ </variablelist>
+ </refsection>
+
+  <refsection><title>Description</title>
+  <programlisting><![CDATA[
+source: S. Chatterjee, B. Price, (1991) "Regression analysis by 
+  example" (2nd Edition), Wiley.
+
+Pris:   source.
+
+Dimension: 14 observations portant sur  2 variables
+
+Description:  nombre de composants electriques en panne dans un
+               ordinateur (1ere colonne) et duree de la reparation 
+               de l'ordinateur en minutes (2eme colonne) 
+   ]]></programlisting>
+  </refsection>
+</refentry>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" version="5.0-subset Scilab" xml:lang="en" xml:id="qf">
+  <info>
+    <pubdate>Nov 2001  </pubdate>
+  </info>
+  <refnamediv>
+    <refname>qf</refname>
+    <refpurpose> The F (or Fisher-Snedecor) inverse distribution function  </refpurpose>
+  </refnamediv>
+
+
+
+
+
+  <refsynopsisdiv>
+    <title>Calling Sequence</title>
+    <synopsis>x = qf(p,df1,df2)</synopsis>
+  </refsynopsisdiv>
+  <refsection>
+    <title>Parameters</title>
+    <variablelist>
+      <varlistentry>
+        <term>p  </term>
+        <listitem>
+          <para>probability</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>df1,df2  </term>
+        <listitem>
+          <para>degrees of freedom (p,df1,df2 can be scalar or matrix with common size)</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>x  </term>
+        <listitem>
+          <para>inverse at p of the F cumulative distribution function with degrees of freedom df1, df2</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </refsection>
+  <refsection>
+    <title>Description</title>
+    <para>
+      The F (or Fisher-Snedecor) inverse distribution function
+      The F law with  degrees of freedom df1 and df2 is the law of
+      (X/df1)/(Y/df2)  where  X and Y are independent Chi-square random
+      variables  with one degree of freedom.
+    </para>
+  </refsection>
+</refentry>

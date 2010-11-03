@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" version="5.0-subset Scilab" xml:lang="en" xml:id="datas7"><info><pubdate>Nov 2001  </pubdate></info><refnamediv><refname>datas7</refname><refpurpose> Colon Cancer Data  </refpurpose></refnamediv>
+  
+  
+  
+  
+  
+  <refsynopsisdiv><title>Calling Sequence</title><synopsis>[x,txt] = datas7()</synopsis></refsynopsisdiv>
+  <refsection><title>Parameters</title>
+  <variablelist>
+    <varlistentry>
+    <term>x  </term>
+    <listitem>
+      <para>matrix or vector. </para>
+    </listitem> 
+    </varlistentry>
+    <varlistentry>
+    <term>txt</term>
+    <listitem>
+      <para>string vector giving the comments relative to the datas.</para>
+    </listitem> 
+    </varlistentry>
+ </variablelist>
+ </refsection>
+
+  <refsection><title>Description</title>
+  <programlisting><![CDATA[
+Source:      Carmeron and Pauling(1978)
+
+Taken From:  Rawlings (1988), Applied Regression Analysis, Wadsworth, 
+       p. 83.
+
+Dimension:   22 observations on 4 variables.
+
+Description: A study of the effects of supplemental ascorbate, vitamin C
+             on the treatment of colon cancer
+
+Column    Description
+  1       Sex(female=1, male=-1)
+  2       Age
+  3       Days(Number of days survival after date of untreatability)
+  4       Control(Average number of days survival of ten control patients
+          for each case)
+   ]]></programlisting>
+  </refsection>
+</refentry>
