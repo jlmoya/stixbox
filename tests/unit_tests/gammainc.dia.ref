@@ -6,6 +6,9 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 //
+// <-- JVM NOT MANDATORY -->
+// <-- ENGLISH IMPOSED -->
+//
 // assert_close --
 //   Returns 1 if the two real matrices computed and expected are close,
 //   i.e. if the relative distance between computed and expected is lesser than epsilon.
@@ -31,10 +34,9 @@ endfunction
 //   Returns 1 if the two real matrices computed and expected are equal.
 // Arguments
 //   computed, expected : the two matrices to compare
-//   epsilon : a small number
 //
 function flag = assert_equal ( computed , expected )
-  if computed==expected then
+  if ( and ( computed==expected ) ) then
     flag = 1;
   else
     flag = 0;
@@ -56,9 +58,10 @@ assert_close ( computed , 0.676676416183064 , 10 * %eps );
 //
 // The following example shows how to use the tail argument.
 // For a=1 and x>40, the result is so close to 1 that the
-// result is represented by the floating point number y=1.
+// result is represented by the floating point number computed=1.
 computed = gammainc(40,1);
-assert_equal ( computed , 1 );
+assert_close ( computed , 1 , %eps );
+//
 // This is why we may compute the complementary probability with
 // the tail option.
 computed = gammainc(40,1,"upper");
