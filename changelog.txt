@@ -5,6 +5,7 @@ stixbox (not released yet)
     * Updated of the .xml pages for help creation (Michael Baudin)
     * Updated the Readme, created changelog.txt and licence.txt (Michael Baudin)
     * Updated .start (Michael Baudin)
+    * Updated implementation of gammainc (Michael Baudin)
 
 stixbox (1.2.6-1)
     * Initial version in ATOMS : 6th of August 2009

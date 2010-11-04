@@ -24,6 +24,8 @@ jar
 #
 .last_*
 .list_*
+help/en_US/master_help.xml
+help/en_US/scilab_en_US_help/
 
 #
 # Scilab compiled macros
@@ -140,6 +142,7 @@ scilab.pc
 pvm3
 *.class
 *.dia
+loader.sce
 
 #
 # Subversion directories

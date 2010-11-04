@@ -1,18 +1,115 @@
-<?xml version="1.0" encoding="iso-8859-1"?>
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" version="5.0-subset Scilab" xml:lang="en" xml:id="gammainc"><info><pubdate>Nov 2001  </pubdate></info><refnamediv><refname>gammainc</refname><refpurpose> The incomplete gamma function  </refpurpose></refnamediv>
-  
-  
-  
-  
-  
-  <refsynopsisdiv><title>Calling Sequence</title><synopsis>y = gammainc(x,a)</synopsis></refsynopsisdiv>
-  <refsection><title>Description</title>
-  <para>
-    The incomplete gamma function. 
-    y = gammainc(x,a) ; x must be real.  
-  </para>
-  <programlisting><![CDATA[
-integral from 0 to x of t^(a-1) exp(-t) dt)/gamma(a)
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ * 
+ * This help file was generated from gammainc.sci using help_from_sci().
+ * 
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="gammainc" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+
+  <refnamediv>
+    <refname>gammainc</refname><refpurpose>The incomplete gamma function.</refpurpose>
+  </refnamediv>
+
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   y = gammainc ( x , a )
+   y = gammainc ( x , a , tail )
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>x :</term>
+      <listitem><para> a matrix of doubles, the upper limit of integration of the gamma density.</para></listitem></varlistentry>
+   <varlistentry><term>a :</term>
+      <listitem><para> a matrix of doubles, the shape parameter of the gamma density.</para></listitem></varlistentry>
+   <varlistentry><term>tail :</term>
+      <listitem><para> a 1 x 1 matrix of strings, the tail of the CDF function, "upper" or "lower" (default tail="lower"). Set tail="lower" to get the probability from the CDF gamma distribution function, set tail="upper" to get the complementary probability, that is q = 1-p.</para></listitem></varlistentry>
+   <varlistentry><term>y :</term>
+      <listitem><para> a matrix of doubles, the incomplete gamma function.</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+Returns the incomplete gamma function.  If tail="lower", the function definition is:
+   </para>
+   <para>
+<latex>
+\begin{eqnarray}
+f(x,a) = \frac{1}{\Gamma(a)}\int_0^x e^{-t} t^{a-1} dt
+\end{eqnarray}
+</latex>
+   </para>
+   <para>
+The tail option may be used to overcome the limitation of floating point
+arithmetic.
+If tail="upper", the function definition is:
+   </para>
+   <para>
+<latex>
+\begin{eqnarray}
+f(x,a) = 1 - \frac{1}{\Gamma(a)}\int_0^x  e^{-t} t^{a-1} dt
+\end{eqnarray}
+</latex>
+   </para>
+   <para>
+We may use tail="upper" when the output of the gamminc
+function with tail="lower" is very close to 1.
+   </para>
+   <para>
+If any of the input arguments a or x is a 1-by-1 matrix while the other one is a m-by-n matrix,
+then the 1-by-1 matrix is expanded to m-by-n.
+If the sizes of the two arguments do not match, we generate an error.
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+gammainc(1,2) // Expected : 0.264241117657115
+gammainc(2,3) // Expected : 0.323323583816936
+gammainc(2,3,"lower") // Expected : 0.323323583816936
+// We have gammainc(x,a,"lower") == 1 - gammainc(x,a,"upper")
+gammainc(2,3,"upper") // Expected : 0.676676416183064
+
+// The following example shows how to use the tail argument.
+// For a=1 and x>40, the result is so close to 1 that the
+// result is represented by the floating point number y=1.
+gammainc(40,1) // Expected : 1
+// This is why we may compute the complementary probability with
+// the tail option.
+gammainc(40,1,"upper") // Expected : 4.248354255291594e-018
+
+// Show the expansion of a
+x = [1 2 3;4 5 6];
+a = 2;
+gammainc(x,a)
+
    ]]></programlisting>
-  </refsection>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Michael Baudin, DIGITEO, 2010</member>
+   </simplelist>
+</refsection>
 </refentry>

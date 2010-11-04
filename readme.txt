@@ -1,13 +1,14 @@
 Stixbox
 
 Purpose
+-------
 
 Stixbox is a statistics toolbox which provides distribution functions, datasets, 
 statistical tests and plotting facilities. 
 It is compatible with the french examination "agregation de mathematiques". 
 
 Features
--------
+--------
 
  * Cumulated Distribution Functions
    * pbeta : The beta cumulative distribution function 
