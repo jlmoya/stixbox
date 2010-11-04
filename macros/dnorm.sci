@@ -18,9 +18,8 @@ function [f]=dnorm(x,m,s)
     //	Output  y  	normal density function with mean m and standard 
     //			deviation s, at the values of x :
     //			y=exp(-0.5*((x-m)./s)^2)./sqrt(2pi*s)
-    //       Anders Holtsberg, 18-11-93
-    //       Copyright (c) Anders Holtsberg
-    // last update: janv 2002 (jpc)
+           
+    
     //
 
     [nargout,nargin] = argn(0)

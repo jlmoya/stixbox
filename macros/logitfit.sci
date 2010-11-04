@@ -25,8 +25,8 @@ b=[];Ib=[];Vb=[];
 // 
 //	  See also LODDS and LODDSINV.
  
-//       Anders Holtsberg, 14-12-94
-//       Copyright (c) Anders Holtsberg
+       
+
  
 if nargin<3 then
   C = 0.95;
@@ -53,10 +53,10 @@ for i = 1:50
   g0 = 1+exp(z);
   df1 = -1 ./ g0;
   df0 = 1 ./ g1;
-  df = mtlb_sum((y .* df1+(1-y) .* df0)*ones(1,nb) .* x)';
+  degreef = mtlb_sum((y .* df1+(1-y) .* df0)*ones(1,nb) .* x)';
   ddf = 1 ./ (g0+g1)*ones(1,nb) .* x'*x;
-  b = b-ddf\df;
-  if and(abs(df)<0.0001) then
+  b = b-ddf\degreef;
+  if and(abs(degreef)<0.0001) then
     break
      
   end

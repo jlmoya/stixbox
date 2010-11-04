@@ -225,9 +225,11 @@ mprintf("Updating stixbox\n");
 helpdir = fullfile(cwd,"misc");
 funmat = [
   "gammainc"
+  "getdata"
+  "stairs"
   ];
 macrosdir = cwd +"../../macros";
 demosdir = cwd +"../../demos";
-modulename = "scibench";
+modulename = "stixbox";
 helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename , %t )
 

@@ -21,7 +21,6 @@ f=[];
 //			at the values of x 
 //        Anders Holtsberg, 18-11-93
 //        Copyright (c) Anders Holtsberg
-//   last update: dec 2001 (jpc)
  
 if or(a<=0) then
   error('dchisq: Degrees of freedom is wrong');

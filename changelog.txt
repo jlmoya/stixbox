@@ -1,11 +1,20 @@
 changelog of the Stixbox Toolbox
 
 
-stixbox (not released yet)
-    * Updated of the .xml pages for help creation (Michael Baudin)
-    * Updated the Readme, created changelog.txt and licence.txt (Michael Baudin)
-    * Updated .start (Michael Baudin)
-    * Updated implementation of gammainc (Michael Baudin)
+stixbox (1.3)
+    * Michael Baudin
+    * Removed function var (conflicts with apifun), replaced by variance (backward compatibility lost).
+    * Removed function erfinv (conflicts with Scilab).
+    * Updated of the .xml pages for help creation.
+    * Updated the Readme, created changelog.txt and licence.txt.
+    * Updated .start.
+    * Updated implementation of gammainc.
+    * Removed obsolete call to sort, replaced by gsort.
+    * Removed call to mtlb_rand, replaced by grand.
+    * Removed obsolete call to x_message, replaced by messagebox.
+    * Fixed use of df as a variable (it is a function).
+    * Removed use of maxi.
+    * Replaced call to rand with call to grand.
 
 stixbox (1.2.6-1)
     * Initial version in ATOMS : 6th of August 2009

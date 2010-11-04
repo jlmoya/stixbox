@@ -19,8 +19,8 @@ J=[];
 //	  second argument is plotting symbol and a third argument is
 //	  1 (2) if only upper (lower) triangle should be plotted.
  
-//       Anders Holtsberg, 14-12-94
-//       Copyright (c) Anders Holtsberg
+       
+
  
 [n,p] = size(X);
 X = X-ones(n,1)*mtlb_min(X);

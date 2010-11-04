@@ -22,7 +22,6 @@ function [p]=pnorm(x,m,s)
 //                       at the value of x :
 //			 y=integral form -inf to x of
 //			exp(-0.5*((t-m)./s)^2)./(sqrt(2*pi)*s)dt
-// last update: dec 2001 (jpc)
 // scilab version uses cdfnor 
 [nargout,nargin] = argn(0)
 if nargin<3 then  s = ones(x);end

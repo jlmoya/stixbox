@@ -5,7 +5,10 @@ Purpose
 
 Stixbox is a statistics toolbox which provides distribution functions, datasets, 
 statistical tests and plotting facilities. 
+
 It is compatible with the french examination "agregation de mathematiques". 
+
+It depends on the "apifun" module.
 
 Features
 --------
@@ -132,6 +135,7 @@ TODO
  * Merge the stixbox/cov and Scilab/covar functions.
  * Remove the emulation functions mtlb_*.
  * Use apifun where appropriate.
+ * Use apifun in gammainc.
 
 Bibliography
 ------------

@@ -19,8 +19,8 @@ v=[];
 //	   end with middle button. Plotsymbol and text strings are
 //	   optional input arguments.
  
-//       Anders Holtsberg, 14-12-94
-//       Copyright (c) Anders Holtsberg
+       
+
  
 plotsymbol = '*';
 textvector = 1:size(x,'*');
@@ -60,9 +60,9 @@ while B==1|B==4 then
   if B==1|B==4 then
     d = (x-xc).^2/cx+(y-yc).^2/cy;
     if min(size(d))==1 then 
-      [d,i]=sort(d)
+      [d,i]=gsort(d)
     else 
-      [d,i]=sort(d,'r')
+      [d,i]=gsort(d,'r')
     end
     i=i($)
     v = [v;i];

@@ -1,55 +1,126 @@
-<?xml version="1.0" encoding="iso-8859-1"?>
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" version="5.0-subset Scilab" xml:lang="en" xml:id="getdata"><info><pubdate>Nov 2001  </pubdate></info><refnamediv><refname>getdata</refname><refpurpose> Famous datasets  </refpurpose></refnamediv>
-  
-  
-  
-  
-  
-  <refsynopsisdiv><title>Calling Sequence</title><synopsis>x = getdata(i [,flag])</synopsis></refsynopsisdiv>
-  <refsection><title>Parameters</title>
- <variablelist>
-  <varlistentry>
-  <term>i  </term>
-  <listitem>
-    <para>scalar. </para>
-  </listitem> 
-  </varlistentry>
-  <varlistentry>
-  <term>flag  </term>
-  <listitem>
-    <para>To get rid of the help text supply a second arbirary input argument.</para>
-  </listitem> 
-  </varlistentry>
- </variablelist>
-  </refsection>
-  <refsection><title>Description</title>
-  <para>
-    returns famous datasets. 
-  </para>
-  <programlisting><![CDATA[
-  1  Phosphorus Data
-  2  Scottish Hill Race Data
-  3  Salary Survey Data
-  4  Health Club Data
-  5  Brain and Body Weight Data
-  6  Cement Data
-  7  Colon Cancer Data
-  8  Growth Data
-  9  Consumption Function
-  10 Cost-of-Living Data
-  11 Demographic Data
-         12 Cable Data
-  13 Service call
-  14 Phone call
-  15 Turnover Data
-  16 Unemployment Data
-  17 Quality Control
-  18 Graphics cards 
-  19 Data Processing System development
-  20 Paper Data
-  21 Bulb Data
-  22 Memory Chip Data
-  23 French firm Data
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ * 
+ * This help file was generated from getdata.sci using help_from_sci().
+ * 
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="getdata" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+
+  <refnamediv>
+    <refname>getdata</refname><refpurpose>The incomplete gamma function.</refpurpose>
+  </refnamediv>
+
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   x = getdata()
+   [x,txt] = getdata()
+   x = getdata(i)
+   [x,txt] = getdata(i)
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>i :</term>
+      <listitem><para> a 1-by-1 matrix of floating point integer, the dataset index, in the range 1,2,...,23</para></listitem></varlistentry>
+   <varlistentry><term>x :</term>
+      <listitem><para> a m-by-n matrix of doubles, the data</para></listitem></varlistentry>
+   <varlistentry><term>txt :</term>
+      <listitem><para> a m-by-1 matrix of strings, the header of the dataset</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+Returns famous datasets.
+Each dataset is made of a header presenting the content of the dataset
+(to be stored into txt) and the data (to be stored into x).
+   </para>
+   <para>
+Without input argument, opens an interactive dialog asking the user
+to choose one dataset.
+If the user cancels, returns the empty matrix into x and and empty string into txt.
+   </para>
+   <para>
+With one input argument i, returns the dataset #i.
+   </para>
+   <para>
+With one output argument x, returns the data into x and opens an interactive
+dialog displaying the header.
+   </para>
+   <para>
+With two output arguments x and txt, returns the data into x and the header into txt.
+   </para>
+   <para>
+The following is the list of datasets available:
+   </para>
+   <para>
+<programlisting>
+1  Phosphorus Data
+2  Scottish Hill Race Data
+3  Salary Survey Data
+4  Health Club Data
+5  Brain and Body Weight Data
+6  Cement Data
+7  Colon Cancer Data
+8  Growth Data
+9  Consumption Function
+10 Cost-of-Living Data
+11 Demographic Data
+12 Cable Data
+13 Service call
+14 Phone call
+15 Turnover Data
+16 Unemployment Data
+17 Quality Control
+18 Graphics cards
+19 Data Processing System development
+20 Paper Data
+21 Bulb Data
+22 Memory Chip Data
+23 French firm Data
+</programlisting>
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+// A regular call
+[x,txt] = getdata(10)
+// Select the dataset interactively.
+[x,txt] = getdata()
+// Display the header interactively.
+x = getdata(10)
+// Select the dataset interactively and
+// display the header interactively.
+x = getdata()
+
    ]]></programlisting>
-  </refsection>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Copyright (C) 2010 - DIGITEO - Michael Baudin</member>
+   <member>Copyright (C) 1993 - 1995 - Anders Holtsberg</member>
+   </simplelist>
+</refsection>
 </refentry>

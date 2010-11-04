@@ -1,5 +1,6 @@
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
 // Copyright (C) 1993 - 1995 - Anders Holtsberg
+// Copyright (C) 1998 - 2000 - Mathematique Universite de Paris-Sud - Jean Coursol
 //
 // This file must be used under the terms of the CeCILL.
 // This source file is licensed as described in the file COPYING, which
@@ -25,14 +26,14 @@ k=[];
 //	Output  k	for each p, k is the smallest integer j so
 //			 that P(X <= j) >= p.
 
-//       Anders Holtsberg, 18-11-93
-//       Copyright (c) Anders Holtsberg
+       
 
-//	Revision 01-10-98 Mathematique Universite de Paris-Sud
+
+
 
 // The algorithm contains a nice vectorization trick which
 // relies on the fact that if two elements in a vector
-// are exactely the same then matlab's routine SORT sorts them
+// are exactely the same then matlab's routine gsort sorts them
 // into the order they had. Do not change this, Mathworks!
  
 if max([size(n,'*'),size(K,'*'),size(N,'*')])>1 then
@@ -55,11 +56,11 @@ cdf=max(zeros(xx1),xx1);
 
 //  End Mod MG/12Jan99
 cdf(max(size(cdf))) = 1;
-[pp,J] = sort(p(:))
+[pp,J] = gsort(p(:))
 pp = pp($:-1:1)
 J = J($:-1:1)
 np = max(size(pp));
-[S,I] = sort([pp;cdf])
+[S,I] = gsort([pp;cdf])
 S = S($:-1:1)
 I = I($:-1:1)
 I = find(I<=np)'-((1:np)')+lowerlim;

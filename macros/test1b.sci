@@ -23,8 +23,8 @@ pval=[];cimean=[];cistd=[];Z=[];
 //	  The number of bootstrap samples is B, with default 2000.
 // 
 //	  See also TEST1N and TEST1R.
-//       Anders Holtsberg, 27-07-95
-//       Copyright (c) Anders Holtsberg
+       
+
  
 x = x(:);
 if nargin<2 then
@@ -38,7 +38,7 @@ m = sum(x)/n;
 s = std(x);
  
 xB = zeros(n,B);
-J = ceil(rand(n*B,1,'u')*n);
+J = ceil(grand(n*B,1,"def")*n);
 xB(:) = x(J);
 mB = mtlb_mean(xB);
 sB = std(xB);

@@ -13,13 +13,13 @@ X=[];
 // 
 //        X = rhypg(num,n,K,N)
  
-//       Anders Holtsberg, 18-11-93
-//       Copyright (c) Anders Holtsberg
+       
+
  
 if mtlb_length(num)==1 then
   num = [num,1];
 end
-X = qhypg(mtlb_rand(num),n,K,N);
+X = qhypg(grand(num(1),num(2),"def"),n,K,N);
  
  
 endfunction

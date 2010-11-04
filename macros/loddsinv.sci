@@ -19,8 +19,8 @@ p=[];
 //              u = z*b if size(z,2) = length(b)
 //	       u = z*b(1:n-1) + b(n) if size(z,2) < length(b)
 
-//       Anders Holtsberg, 14-12-94
-//       Copyright (c) Anders Holtsberg
+       
+
 
  
 if nargin>1 then

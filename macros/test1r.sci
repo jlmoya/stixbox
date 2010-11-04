@@ -16,8 +16,8 @@ pval=[];r=[];
 //         This is called the signed rank test. It is two sided.
 //         If you want a one sided alternative then devide pval by 2.
  
-//       Anders Holtsberg, 18-11-93
-//       Copyright (c) Anders Holtsberg
+       
+
  
 x = x(:);
 x = x(find(x~=0)');
@@ -30,7 +30,7 @@ for i = 1:n
 end
  
 s = x>0;
-[x,I] = sort(abs(x))
+[x,I] = gsort(abs(x))
 x = x($:-1:1)
 I = I($:-1:1)
 J = s(I);

@@ -28,9 +28,8 @@ p=[];es=[];el=[];
 //            Xsub	controlled variates "X" matrix for the submodel
 //	      X		controlled variates "X" matrix for the model
 //	  See also LSFIT
-//       Anders Holtsberg, 27-07-95
-//       Copyright (c) Anders Holtsberg
-// last update: dec 2001 (jpc)
+       
+
 Y=Y(:)
 n = length(Y);
 ns = size(As,2);

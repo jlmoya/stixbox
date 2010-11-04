@@ -1,5 +1,6 @@
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
 // Copyright (C) 1993 - 1995 - Anders Holtsberg
+// Copyright (C) 1998 - 2000 - Mathematique Universite de Paris-Sud - Jean Coursol
 //
 // This file must be used under the terms of the CeCILL.
 // This source file is licensed as described in the file COPYING, which
@@ -22,7 +23,7 @@ x=[];
 //                            ( F(x) = 1-exp-[(l*x)^a]  )
 // 
  
-//	Revision 01-10-98 Mathematique Universite de Paris-Sud
+
 // 
 if nargin<2|nargin>3 then
   error('Wrong number of input parameters');
@@ -50,6 +51,6 @@ if l<0|a<=0 then
    
 end
  
-x = -log(mtlb_rand(n))/l;
+x = -log(grand(n(1),n(2),"def"))/l;
 x = x.^(1/a);
 endfunction

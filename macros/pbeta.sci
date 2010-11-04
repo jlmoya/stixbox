@@ -19,9 +19,8 @@ function [F]=pbeta(x,a,b)
 //	Output	F	for each element of x, F=Prob(X<x) where X is a random 
 //			variable with beta density :
 //			x--> x.^(a-1) .* (1-x).^(b-1) ./ beta(a,b)1_{0<x<1}
-//       Anders Holtsberg, 18-11-93
-//       Copyright (c) Anders Holtsberg
-//       last update: dec 2001 (jpc)
+       
+
 //       completely changed in order to directly use cdfbet 
 if length(a)==1 then a = a*ones(x);end 
 if length(b)==1 then b = b*ones(x);end 

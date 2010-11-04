@@ -20,7 +20,6 @@ function [F]=pgamma(x,a)
 //	( the gamma density function with parameter a is :
 //	   x --> x.^(a-1)exp(-x)./Gamma(a)1_{x>=0} )
 //
-// last update: dec 2001 (jpc)
 // scilab version uses cdfgam 
 //
 if length(a)==1 then a=a*ones(x);end 

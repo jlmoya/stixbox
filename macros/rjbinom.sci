@@ -1,5 +1,6 @@
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
 // Copyright (C) 1993 - 1995 - Anders Holtsberg
+// Copyright (C) 1998 - 2000 - Mathematique Universite de Paris-Sud - Jean Coursol
 //
 // This file must be used under the terms of the CeCILL.
 // This source file is licensed as described in the file COPYING, which
@@ -22,7 +23,7 @@ m=[];
 //       Adapted from Press, Teukolsky, Vetterling
 //       and Flannery, Numerical Recipes in C p.220
  
-//	Jean Coursol 01-10-98 Mathematique Universite de Paris-Sud
+
  
 if nargin~=3 then
   error('Wrong number of input parameters');
@@ -62,17 +63,17 @@ qlog = log(1-pp);
 if n<25 then
   m = mtlb_zeros(num);
   for j = 1:n
-    m = m+bool2s(mtlb_rand(num)<pp);
+    m = m+bool2s(grand(num(1),num(2),"def")<pp);
   end
 else
   m = mtlb_zeros(num);
   t = m;
   while mtlb_any(1-t)==1 then
-    y = tan(%pi*mtlb_rand(num));
+    y = tan(%pi*grand(num(1),num(2),"def"));
     mm = sq*y+mmean;
     uu = (bool2s(mm>=0)) .* (bool2s(mm<=(n+1)));
     mm = floor(mm) .* uu;
-    tt = 1.2*sq*(1+y .* y) .* exp(g-gammaln(mm+1)-gammaln(n-mm+1)+plog*mm+qlog*(n-mm))-mtlb_rand(num);
+    tt = 1.2*sq*(1+y .* y) .* exp(g-gammaln(mm+1)-gammaln(n-mm+1)+plog*mm+qlog*(n-mm))-grand(num(1),num(2),"def");
     t1 = uu .* (bool2s(tt>0));
     m = m+mm .* (bool2s(t1>t));
     t = max(t,t1);

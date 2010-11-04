@@ -1,5 +1,6 @@
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
 // Copyright (C) 1993 - 1995 - Anders Holtsberg
+// Copyright (C) 1998 - 2000 - Mathematique Universite de Paris-Sud - Jean Coursol
 //
 // This file must be used under the terms of the CeCILL.
 // This source file is licensed as described in the file COPYING, which
@@ -23,7 +24,7 @@ x=[];
 //       Adapted from Press, Teukolsky, Vetterling
 //       and Flannery, Numerical Recipes in C p.222
  
-//	Jean Coursol 01-10-98 Mathematique Universite de Paris-Sud
+
  
 if nargin~=2 then
   error('Wrong number of input parameters');
@@ -52,11 +53,11 @@ g = l*log(l)-gammaln(l+1);
 x = mtlb_zeros(n);
 t = x;
 while mtlb_any(1-t)==1 then
-  v = tan(%pi*mtlb_rand(n));
+  v = tan(%pi*grand(n(1),n(2),"def"));
   y = v*sqrt(2*l)+l;
   u = y>0;
   y = floor(y) .* bool2s(u);
-  t1 = (bool2s(0.9*(1+v .* v) .* exp(y*log(l)-gammaln(y+1)-g)>mtlb_rand(n))) .* bool2s(u);
+  t1 = (bool2s(0.9*(1+v .* v) .* exp(y*log(l)-gammaln(y+1)-g)>grand(n(1),n(2),"def"))) .* bool2s(u);
   x = x+y .* (bool2s(t1>t));
   t = max(t,t1);
 end

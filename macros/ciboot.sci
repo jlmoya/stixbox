@@ -34,12 +34,12 @@ ci=[];y=[];
 // 
 //	  and the corresponding element of T(X) is found by noting
 //	  that t = T(X); t = t(:); is used in the routine. Try for
-//	  example X = rand(13,2), C = cov(X), ci = ciboot(X,'cov').
+//	  example X = rand(13,2,"u"), C = cov(X), ci = ciboot(X,'cov').
 // 
 //	  See also STDBOOT and STDJACK.
  
-//       Anders Holtsberg, 14-12-94
-//       Copyright (c) Anders Holtsberg
+       
+
  
 if nargin<5 then
   B = [];

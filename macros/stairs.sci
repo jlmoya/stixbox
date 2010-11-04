@@ -1,5 +1,4 @@
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
-// Copyright (C) 1993 - 1995 - Anders Holtsberg
 // Copyright (C) 2006 - INRIA - Serge Steer
 //
 // This file must be used under the terms of the CeCILL.
@@ -9,11 +8,33 @@
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
 function stairs(x,y)
-//STAIRS
-//
-//	Plot a stairs graph
-//
-//      Serge Steer 2006
+  // The incomplete gamma function.
+  //
+  // Calling Sequence
+  //   stairs(x,y)
+  //
+  // Parameters
+  //   x : a matrix of doubles
+  //   y : a matrix of doubles
+  //
+  // Description
+  // Plot a stairs graph.
+  //
+  // Examples
+  // n=10000;
+  // y=1:10000;
+  // y=y/10000;
+  // lambda = 1;
+  // x=-gsort(-rexpweib(n,lambda));
+  // scf();
+  // stairs(x,y);
+  //
+  // Authors
+  // Copyright (C) 2010 - DIGITEO - Michael Baudin
+  // Copyright (C) 2006 - INRIA - Serge Steer
+  //
+
+
   f=gcf();
   D=f.immediate_drawing;
   f.immediate_drawing='off';

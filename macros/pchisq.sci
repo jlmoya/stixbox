@@ -1,5 +1,6 @@
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
 // Copyright (C) 1993 - 1995 - Anders Holtsberg
+// Copyright (C) 1998 - 2000 - Mathematique Universite de Paris-Sud - Jean Coursol
 //
 // This file must be used under the terms of the CeCILL.
 // This source file is licensed as described in the file COPYING, which
@@ -20,10 +21,7 @@ F=[];
 //			X is a chisquare random variable 
 //			with  d degrees of freedom
 
-//        Anders Holtsberg, 18-11-93
-//        Copyright (c) Anders Holtsberg
 
-//	Revision 01-10-98 Mathematique Universite de Paris-Sud
  
 if or(mtlb_any(a<=0)) then
   error('Degrees Of Freedom is wrong');

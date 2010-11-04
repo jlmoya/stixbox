@@ -1,5 +1,6 @@
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
 // Copyright (C) 1993 - 1995 - Anders Holtsberg
+// Copyright (C) 1998 - 2000 - Mathematique Universite de Paris-Sud - Jean Coursol
 //
 // This file must be used under the terms of the CeCILL.
 // This source file is licensed as described in the file COPYING, which
@@ -7,7 +8,7 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-function [F]=pt(x,df)
+function [F]=pt(x,degreef)
 F=[];
 //PT       The Student t cumulative distribution function
 //
@@ -20,20 +21,20 @@ F=[];
 //			X is a Student random variable with d 
 //			degrees of freedom
 
-//       Anders Holtsberg, 18-11-93
-//       Copyright (c) Anders Holtsberg
+       
 
-//	Revision 01-10-98 Mathematique Universite de Paris-Sud
+
+
  
-if or(mtlb_any(df<=0)) then
+if or(mtlb_any(degreef<=0)) then
   error('Degrees Of Freedom is wrong');
 end
  
-df = min(df,1000000);
+degreef = min(degreef,1000000);
 // make it converge and also accept Inf.
  
 neg = x<0;
-F = pf(x.^2,1,df);
+F = pf(x.^2,1,degreef);
 F = 1-(1-F)/2;
 F = F+(1-2*F) .* bool2s(neg);
 

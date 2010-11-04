@@ -13,12 +13,12 @@ k=[];
 // 
 //        k = qbinom(pr,n,p)
  
-//       Anders Holtsberg, 16-03-95
-//       Copyright (c) Anders Holtsberg
+       
+
  
 // The algorithm contains a nice vectorization trick which
 // relies on the fact that if two elements in a vector
-// are exactely the same then matlab's routine SORT sorts them
+// are exactely the same then matlab's routine gsort sorts them
 // into the order they had. Do not change this, Mathworks!
  
 if max([size(n,'*'),size(p,'*')])>1 then
@@ -31,11 +31,11 @@ end
 kk = (0:n)';
 cdf = max(0,min(1,cumsum(dbinom(kk,n,p),'m')));
 cdf(n+1) = 1;
-[pp,J] = sort(pr(:))
+[pp,J] = gsort(pr(:))
 pp = pp($:-1:1)
 J = J($:-1:1)
 np = max(size(pp));
-[S,I] = sort([pp;cdf])
+[S,I] = gsort([pp;cdf])
 S = S($:-1:1)
 I = I($:-1:1)
 I = find(I<=np)'-((1:np)');

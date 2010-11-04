@@ -10,7 +10,6 @@
 
 function [y]=std(x)
 // 
-// last update: dec 2001 (jpc)
 //
   [m,n] = size(x);
   if m==1 | n==1 then

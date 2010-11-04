@@ -24,10 +24,10 @@ if nargin<3 then
   ps = '*';
 end
 %v = x
-if min(size(%v))==1 then %v=sort(%v),else %v=sort(%v,'r'),end
+if min(size(%v))==1 then %v=gsort(%v),else %v=gsort(%v,'r'),end
 x = %v($:-1:1,:);
 %v = y
-if min(size(%v))==1 then %v=sort(%v),else %v=sort(%v,'r'),end
+if min(size(%v))==1 then %v=gsort(%v),else %v=gsort(%v,'r'),end
 y = %v($:-1:1,:);
 plot(x,y,ps);
 xtitle(' ','Data X','Data Y');
