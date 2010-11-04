@@ -113,6 +113,14 @@ x = getdata(10)
 // display the header interactively.
 x = getdata()
 
+// Display the header of all datasets
+for i = 1 : 23
+[x,txt] = getdata(i);
+txt=strsubst(txt,"*","");
+txt=stripblanks(txt);
+mprintf("Dataset #%d: %s (%d-by-%d)\n",i,txt(1),size(x,"r"),size(x,"c"));
+end
+
    ]]></programlisting>
 </refsection>
 

@@ -21,7 +21,6 @@ Features
    * pgamma : The gamma cumulative distribution function 
    * phypg : The hypergeometric cumulative probability function 
    * pks : Kolmogorov Smirnov distribution function 
-   * plotsym : Plot with symbols 
    * pnorm : The normal cumulative distribution function 
    * pt : The Student t cumulative distribution function 
  * Datasets
@@ -54,8 +53,10 @@ Features
    * linreg : Linear or polynomial regression 
    * pairs : Pairwise scatter plots 
    * plotdens : Draw a nonparametric density estimate 
+   * plotsym : Plot with symbols 
    * qqnorm : Normal probability paper 
    * qqplot : Plot empirical quantile vs empirical quantile 
+   * stairs : Plots the Empirical Cumulated Distribution.
  * Inverse Cumulated Distribution Functions
    * qbeta : The beta inverse distribution function 
    * qbinom : The binomial inverse cdf 
@@ -77,7 +78,6 @@ Features
    * cov : Covariance matrix 
    * covboot : Bootstrap estimate of the variance of a parameter estimate 
    * covjack : Jackknife estimate of the variance of a parameter estimate 
-   * erfinv : Inverse of the error function 
    * gammainc : The incomplete gamma function 
    * getdata : Famous datasets 
    * polyfit : Polynomial curve fitting 
@@ -86,7 +86,6 @@ Features
    * std : Standard deviation 
    * stdboot : Bootstrap estimate of the parameter standard deviation 
    * stdjack : Jackknife estimate of the standard deviation of a parameter estimate 
-   * var : Variance 
  * Probability Distribution Functions
    * dbeta : The beta density function 
    * dbinom : The binomial probability function 

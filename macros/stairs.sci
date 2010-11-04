@@ -8,7 +8,7 @@
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
 function stairs(x,y)
-  // The incomplete gamma function.
+  // Plots the Empirical Cumulated Distribution.
   //
   // Calling Sequence
   //   stairs(x,y)
@@ -18,7 +18,7 @@ function stairs(x,y)
   //   y : a matrix of doubles
   //
   // Description
-  // Plot a stairs graph.
+  // Plot the Empirical Cumulated Distribution graph of x and y.
   //
   // Examples
   // n=10000;

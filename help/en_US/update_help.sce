@@ -220,13 +220,33 @@ endfunction
 cwd = get_absolute_file_path("update_help.sce");
 mprintf("Working dir = %s\n",cwd);
 //
-// Generate the library help
-mprintf("Updating stixbox\n");
+// Generate the misc help
+mprintf("Updating stixbox/misc\n");
 helpdir = fullfile(cwd,"misc");
 funmat = [
   "gammainc"
-  "getdata"
+  ];
+macrosdir = cwd +"../../macros";
+demosdir = cwd +"../../demos";
+modulename = "stixbox";
+helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename , %t )
+//
+// Generate the graphics help
+mprintf("Updating stixbox/graphics\n");
+helpdir = fullfile(cwd,"graphics");
+funmat = [
   "stairs"
+  ];
+macrosdir = cwd +"../../macros";
+demosdir = cwd +"../../demos";
+modulename = "stixbox";
+helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename , %t )
+//
+// Generate the datasets help
+mprintf("Updating stixbox/datasets\n");
+helpdir = fullfile(cwd,"datasets");
+funmat = [
+  "getdata"
   ];
 macrosdir = cwd +"../../macros";
 demosdir = cwd +"../../demos";

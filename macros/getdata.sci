@@ -76,6 +76,14 @@ function [x,txt]=getdata(varargin)
   // // display the header interactively.
   // x = getdata()
   //
+  // // Display the header of all datasets
+  // for i = 1 : 23
+  //   [x,txt] = getdata(i);
+  //   txt=strsubst(txt,"*","");
+  //   txt=stripblanks(txt);
+  //   mprintf("Dataset #%d: %s (%d-by-%d)\n",i,txt(1),size(x,"r"),size(x,"c"));
+  // end
+  // 
   // Authors
   // Copyright (C) 2010 - DIGITEO - Michael Baudin
   // Copyright (C) 1993 - 1995 - Anders Holtsberg
