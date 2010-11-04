@@ -128,6 +128,10 @@ TODO
  * Create unit tests for all functions.
  * Add examples where necessary.
  * Put the help content into the Scilab macros, and generate the help with help_from_sci.
+ * Add a warnobsolete for the var, std functions.
+ * Merge the stixbox/cov and Scilab/covar functions.
+ * Remove the emulation functions mtlb_*.
+ * Use apifun where appropriate.
 
 Bibliography
 ------------
