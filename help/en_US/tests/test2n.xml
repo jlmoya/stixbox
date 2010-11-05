@@ -3,6 +3,7 @@
   <info>
     <pubdate>Nov 2001  </pubdate>
   </info>
+  
   <refnamediv>
     <refname>test2n</refname>
     <refpurpose> Tests and confidence intervals based on two normal samples with common variance  </refpurpose>
@@ -16,6 +17,7 @@
     <title>Calling Sequence</title>
     <synopsis>[pval, cimean, cisigma] = test2n(x,y,cl)</synopsis>
   </refsynopsisdiv>
+  
   <refsection>
     <title>Parameters</title>
     <variablelist>

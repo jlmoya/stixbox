@@ -1,17 +1,28 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" version="5.0-subset Scilab" xml:lang="en" xml:id="test2r">
+<refentry 
+  xmlns="http://docbook.org/ns/docbook" 
+  xmlns:xlink="http://www.w3.org/1999/xlink" 
+  xmlns:svg="http://www.w3.org/2000/svg" 
+  xmlns:mml="http://www.w3.org/1998/Math/MathML" 
+  xmlns:db="http://docbook.org/ns/docbook" 
+  version="5.0-subset Scilab" 
+  xml:lang="en" 
+  xml:id="test2r">
   <info>
     <pubdate>Nov 2001  </pubdate>
   </info>
 
-
-
+  <refnamediv>
+    <refname>test2r</refname>
+    <refpurpose> Rank test  </refpurpose>
+  </refnamediv>
 
 
   <refsynopsisdiv>
     <title>Calling Sequence</title>
     <synopsis>[pval, ranksum] = test2r(x,y)</synopsis>
   </refsynopsisdiv>
+  
   <refsection>
     <title>Parameters</title>
     <variablelist>
