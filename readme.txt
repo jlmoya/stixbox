@@ -134,6 +134,11 @@ TODO
  * Merge the stixbox/cov and Scilab/covar functions.
  * Remove the emulation functions mtlb_*.
  * Use apifun where appropriate.
+ * Rename all functions into stixbox_*. The incredible function names "pt", "rf", etc... are not acceptable.
+ * Update the stixtest.dem script. Display a listbox with all the available distribution functions instead of letting the user type "Enter" in the console.
+ * What is the difference between histo and histplot ?
+ * What is the difference between std and st_deviation ?
+
 
 Bibliography
 ------------
