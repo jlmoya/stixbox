@@ -235,6 +235,7 @@ helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename , %t )
 mprintf("Updating stixbox/graphics\n");
 helpdir = fullfile(cwd,"graphics");
 funmat = [
+  "histo"
   "stairs"
   ];
 macrosdir = cwd +"../../macros";

@@ -4,6 +4,7 @@ stixbox (not released yet)
     * Fixed xml help page of test2r.
     * Fixed getdata (removed call to checkflint)
     * Fixed demo: added messages.
+    * Updated help page for histo: added examples. Created unit tests.
 
 stixbox (1.3)
     * Michael Baudin

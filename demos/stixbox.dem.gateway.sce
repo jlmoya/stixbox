@@ -5,6 +5,7 @@ subdemolist = [
 "stixtest.dem", "stixtest.dem.sce"; ..
 "stixdemo.dem", "stixdemo.dem.sce"; ..
 "stairs", "stairs.sce"; ..
+"histo", "histo.sce"; ..
 "getdata", "getdata.sce"; ..
 "gammainc", "gammainc.sce"; ..
 ];

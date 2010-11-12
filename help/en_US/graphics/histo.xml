@@ -1,61 +1,113 @@
-<?xml version="1.0" encoding="iso-8859-1"?>
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" version="5.0-subset Scilab" xml:lang="en" xml:id="histo"><info><pubdate>Nov 2001  </pubdate></info><refnamediv><refname>histo</refname><refpurpose> plot a  histogram  </refpurpose></refnamediv>
-  
-  
-  
-  
-  
-  <refsynopsisdiv><title>Calling Sequence</title><synopsis>[h,edge]=histo(X)
-[h,edge]=histo(X,M,odd,scale,S) :</synopsis></refsynopsisdiv>
-  <refsection><title>Parameters</title>
- <variablelist>
-  <varlistentry>
-  <term>X  </term>
-  <listitem>
-    <para>datas,</para>
-  </listitem> 
-  </varlistentry>
-  <varlistentry>
-  <term>M  </term>
-  <listitem>
-    <para>approximate number of bins,</para>
-  </listitem> 
-  </varlistentry>
-  <varlistentry>
-  <term>odd  </term>
-  <listitem>
-    <para>should be 0 or 1 for placement of bins. Least significant digit of bin width will always be 1, 2 or 5.  </para>
-  </listitem> 
-  </varlistentry>
-  <varlistentry>
-  <term>scale  </term>
-  <listitem>
-    <para> should be one for scaling in order to have the area 1 under the histogram instead of area n.  </para>
-  </listitem> 
-  </varlistentry>
-  <varlistentry>
-  <term>S  </term>
-  <listitem>
-    <para>string which specifies the plot linestyle</para>
-  </listitem> 
-  </varlistentry>
-  <varlistentry>
-  <term>egde  </term>
-  <listitem>
-    <para>edges of the classes of the histogram</para>
-  </listitem> 
-  </varlistentry>
-  <varlistentry>
-  <term>h  </term>
-  <listitem>
-    <para>h(i) is the number of values in X that belong to  <literal>[edge(i),edge(i+1)[  </literal></para>
-  </listitem> 
-  </varlistentry>
- </variablelist>
-  </refsection>
-  <refsection><title>Description</title>
-  <para>
-    plot a  histogram. 
-  </para>
-  </refsection>
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ * 
+ * This help file was generated from histo.sci using help_from_sci().
+ * 
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="histo" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+
+  <refnamediv>
+    <refname>histo</refname><refpurpose>Plot a  histogram</refpurpose>
+  </refnamediv>
+
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   [h,edge]=histo(x)
+   [h,edge]=histo(x,n)
+   [h,edge]=histo(x,n,odd)
+   [h,edge]=histo(x,n,odd,scale)
+   [h,edge]=histo(x,n,odd,scale,sym)
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>x :</term>
+      <listitem><para> datas</para></listitem></varlistentry>
+   <varlistentry><term>n :</term>
+      <listitem><para> approximate number of bins (default n = ceil(4*sqrt(sqrt(size(x,'*')))) )</para></listitem></varlistentry>
+   <varlistentry><term>odd :</term>
+      <listitem><para> set to 0 or 1 for placement of bins. Least significant digit of bin width will always be 1, 2 or 5. (default odd = 0)</para></listitem></varlistentry>
+   <varlistentry><term>scale :</term>
+      <listitem><para> set to 1 to have the area 1 under the histogram instead of area n.  (default scale = 0 means no scaling)</para></listitem></varlistentry>
+   <varlistentry><term>sym :</term>
+      <listitem><para> the integer (positive or negative) of the color of the plot. Negative is for a mark, positive is for a color.</para></listitem></varlistentry>
+   <varlistentry><term>egde :</term>
+      <listitem><para> edges of the classes of the histogram</para></listitem></varlistentry>
+   <varlistentry><term>h :</term>
+      <listitem><para> h(i) is the number of values in x that belong to [edge(i), edge(i+1)[</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+Compute and plots a histogram of the x.
+   </para>
+   <para>
+Any input argument equal to the empty matrix is replaced by its default value.
+   </para>
+   <para>
+The odd variable allows to configure the edges of the histogram.
+   </para>
+   <para>
+The advantage of the stixbox/histo function over the
+Scilab/histplot function is that the number of classes n can be automatically
+computed in histo, while it is the first argument of histplot.
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+x = rchisq(1000,3);
+scf();
+[h,edge]=histo(x);
+
+// Sets the approximate number of classes
+clf();
+histo(x,10);
+
+// See how the edges moves when we configure the odd argument
+clf(); histo(x,[],1);
+clf(); histo(x,[],10);
+clf(); histo(x,[],100);
+
+// See without scaling
+clf(); histo(x,[],[],0);
+// See with scaling
+clf(); histo(x,[],[],1);
+
+// See various colors and styles
+clf();histo(x,[],[],[],1);
+clf();histo(x,[],[],[],2);
+clf();histo(x,[],[],[],3);
+
+   ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Copyright (C) 2010 - DIGITEO - Michael Baudin</member>
+   <member>Copyright (C) 1993 - 1995 - Anders Holtsberg</member>
+   <member>Copyright (C) 1998 - 2000 - Mathematique Universite de Paris-Sud - Jean Coursol</member>
+   </simplelist>
+</refsection>
 </refentry>
