@@ -132,7 +132,7 @@ function [x,txt]=getdata(varargin)
   //
   apifun_checktype ( "getdata" , i , "i" , 1 , "constant" )
   apifun_checkrange ( "getdata" , i , "i" , 1 , 1 , 23 )
-  specfun_checkflint ( "getdata" , i , "i" , 1 )
+  // TODO : check that i is a floating point integer
   //
   execstr("[x,txt]=datas"+string(i)+"()")
   if ( lhs==1 ) then 
