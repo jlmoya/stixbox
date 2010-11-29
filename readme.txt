@@ -24,29 +24,7 @@ Features
    * pnorm : The normal cumulative distribution function 
    * pt : The Student t cumulative distribution function 
  * Datasets
-   * datas1 : Phosphorus Data 
-   * datas10 : Cost-of-Living Data 
-   * datas11 : Demographic Data 
-   * datas12 : cables data 
-   * datas13 : service calls data 
-   * datas14 : Phone call data 
-   * datas15 : turnover datas 
-   * datas16 : unemployment datas 
-   * datas17 : quality control 
-   * datas18 : Graphics cards 
-   * datas19 : Processing system development data 
-   * datas2 : Scottish Hill Race Data 
-   * datas20 : paper datas 
-   * datas21 : Bulbs data 
-   * datas22 : memory chips datas 
-   * datas23 : French firms datas 
-   * datas3 : Salary Survey Data 
-   * datas4 : Health Club Data 
-   * datas5 : Brain and Body Weight Data 
-   * datas6 : Cement Data 
-   * datas7 : Colon Cancer Data 
-   * datas8 : Growth Data 
-   * datas9 : Consumption Function 
+   * getdata : Famous datasets 
  * Graphics
    * histo : plot a histogram 
    * identify : Identify points on a plot by clicking with the mouse 
@@ -79,7 +57,6 @@ Features
    * covboot : Bootstrap estimate of the variance of a parameter estimate 
    * covjack : Jackknife estimate of the variance of a parameter estimate 
    * gammainc : The incomplete gamma function 
-   * getdata : Famous datasets 
    * polyfit : Polynomial curve fitting 
    * polyval : Polynomial evaluation 
    * quantile : Empirical quantile (percentile). 
