@@ -8,16 +8,11 @@
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
 function [x,txt]=datas21()
-  txt=['*******************Bulbs datas*********************';
-'';
-'Source:        ""Lighting Comes of Age with New Technology"" in ';
-'               Research and Development, Novembre 1992.';
-'';
-'Pris:          J. Milton, J. Arnold (1995), ""Introduction to Probability';
-'   and statistics"", p 215,  McGraw-Hill international editions';
-'';
-'Description:   Duree de vie (en milliers d''heures) d''un echantillon';
-'               d''ampoules electriques de marque Philips.']
+  txt=['Bulbs';
+'Source: ""Lighting Comes of Age with New Technology"" in Research and Development, Novembre 1992.';
+'Taken From: J. Milton, J. Arnold (1995), ""Introduction to Probability and statistics"", p 215,  McGraw-Hill international editions';
+'Dimensions: 24 observations de 1 variable';
+'Description: Duree de vie (en milliers d''heures) d''un echantillon d''ampoules electriques de marque Philips.']
 
 
 x=[9.1

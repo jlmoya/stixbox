@@ -57,4 +57,28 @@ for i = 1 : 23
   assert_equal ( typeof(x) , "constant" );
   assert_equal ( typeof(txt) , "string" );
 end
+//
+// A short abstract of all datasets
+for i = 1 : 23
+[x,txt] = getdata(i);
+txt_title=txt(1);
+mprintf("Dataset #%3d: %-30s (%3d-by-%-3d)\n",i,txt_title,size(x,"r"),size(x,"c"));
+end
+
+// A longer abstract of all datasets
+for i = 1 : 23
+[x,txt] = getdata(i);
+txt_title=txt(1);
+txt_source=txt(2);
+txt_from=txt(3);
+txt_dims=txt(4);
+txt_descr=txt(5:$);
+abstract = strcat(txt_descr(:)," ");
+abstract = part(abstract,1:80)+"...";
+mprintf("\nDataset #%3d: %-30s (%3d-by-%-3d)\n",i,txt_title,size(x,"r"),size(x,"c"));
+mprintf("\t%s\n",txt_source);
+mprintf("\t%s\n",txt_from);
+mprintf("\t%s\n",txt_dims);
+mprintf("\t%s\n",abstract);
+end
 

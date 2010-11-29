@@ -16,7 +16,7 @@
 
 
   <refnamediv>
-    <refname>getdata</refname><refpurpose>The incomplete gamma function.</refpurpose>
+    <refname>getdata</refname><refpurpose>Returns a dataset.</refpurpose>
   </refnamediv>
 
 
@@ -40,7 +40,7 @@
    <varlistentry><term>x :</term>
       <listitem><para> a m-by-n matrix of doubles, the data</para></listitem></varlistentry>
    <varlistentry><term>txt :</term>
-      <listitem><para> a m-by-1 matrix of strings, the header of the dataset</para></listitem></varlistentry>
+      <listitem><para> a m-by-1 matrix of strings, the header of the dataset.</para></listitem></varlistentry>
    </variablelist>
 </refsection>
 
@@ -67,33 +67,53 @@ dialog displaying the header.
 With two output arguments x and txt, returns the data into x and the header into txt.
    </para>
    <para>
+The txt header is structured as follows:
+<itemizedlist>
+<listitem>
+txt(1) is the title,
+</listitem>
+<listitem>
+txt(2) is a reference using the dataset (a paper, a book, a technical report, ...),
+</listitem>
+<listitem>
+txt(3) is the original source of the dataset,
+</listitem>
+<listitem>
+txt(4) is the dimension of the dataset (number of observations and variables in the dataset),
+</listitem>
+<listitem>
+txt(5:$) is the description of the dataset.
+</listitem>
+</itemizedlist>
+   </para>
+   <para>
 The following is the list of datasets available:
    </para>
    <para>
 <programlisting>
-1  Phosphorus Data
-2  Scottish Hill Race Data
-3  Salary Survey Data
+1  Phosphorus
+2  Scottish Hill Race
+3  Salary Survey
 4  Health Club Data
-5  Brain and Body Weight Data
-6  Cement Data
-7  Colon Cancer Data
-8  Growth Data
+5  Brain and Body Weight
+6  Cement
+7  Colon Cancer
+8  Growth
 9  Consumption Function
-10 Cost-of-Living Data
-11 Demographic Data
-12 Cable Data
+10 Cost-of-Living
+11 Demographic
+12 Cable
 13 Service call
 14 Phone call
-15 Turnover Data
-16 Unemployment Data
+15 Turnover
+16 Unemployment
 17 Quality Control
 18 Graphics cards
 19 Data Processing System development
-20 Paper Data
-21 Bulb Data
-22 Memory Chip Data
-23 French firm Data
+20 Paper
+21 Bulb
+22 Memory Chip
+23 French firm
 </programlisting>
    </para>
    <para>
@@ -105,6 +125,8 @@ The following is the list of datasets available:
    <programlisting role="example"><![CDATA[
 // A regular call
 [x,txt] = getdata(10)
+// Displays only the header
+[x,txt] = getdata(10); txt
 // Select the dataset interactively.
 [x,txt] = getdata()
 // Display the header interactively.
@@ -113,12 +135,28 @@ x = getdata(10)
 // display the header interactively.
 x = getdata()
 
-// Display the header of all datasets
+// A short abstract of all datasets
 for i = 1 : 23
 [x,txt] = getdata(i);
-txt=strsubst(txt,"*","");
-txt=stripblanks(txt);
-mprintf("Dataset #%d: %s (%d-by-%d)\n",i,txt(1),size(x,"r"),size(x,"c"));
+txt_title=txt(1);
+mprintf("Dataset #%3d: %-30s (%3d-by-%-3d)\n",i,txt_title,size(x,"r"),size(x,"c"));
+end
+
+// A longer abstract of all datasets
+for i = 1 : 23
+[x,txt] = getdata(i);
+txt_title=txt(1);
+txt_source=txt(2);
+txt_from=txt(3);
+txt_dims=txt(4);
+txt_descr=txt(5:$);
+abstract = strcat(txt_descr(:)," ");
+abstract = part(abstract,1:80)+"...";
+mprintf("\nDataset #%3d: %-30s (%3d-by-%-3d)\n",i,txt_title,size(x,"r"),size(x,"c"));
+mprintf("\t%s\n",txt_source);
+mprintf("\t%s\n",txt_from);
+mprintf("\t%s\n",txt_dims);
+mprintf("\t%s\n",abstract);
 end
 
    ]]></programlisting>

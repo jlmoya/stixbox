@@ -8,15 +8,13 @@
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
 function [x,txt]=datas5()
-  txt=['*********************** Brain and Body Weight Data ***********************';
-'Source:      Jerison, H. J. (1973), Evolution of the Brain and';
-'             Intelligence, New York: Academic Press.';
-'Taken From:  Rousseeuw, P. J. and Leroy, A. M. (1987), Robust Regression';
-'             and Outlier Detection, New York: John Wiley & Sons, p. 57.';
-'Dimension:   28 observations on 2 variables';
+  txt=['Brain and Body Weight';
+'Source: Jerison, H. J. (1973), Evolution of the Brain and Intelligence, New York: Academic Press.'
+'Taken From: Rousseeuw, P. J. and Leroy, A. M. (1987), Robust Regression and Outlier Detection, New York: John Wiley & Sons, p. 57.';
+'Dimension: 28 observations on 2 variables';
 'Description: The sample was taken from a larger data set. It is to be';
-'             determined whether a larger brain is required to govern a';
-'             heavier body. The observations represent the following animals:';
+'  determined whether a larger brain is required to govern a';
+'  heavier body. The observations represent the following animals:';
 ' 1 Mountain beaver    2 Cow            3 Gray wolf          4 Goat';
 ' 5 Guinea pig         6 Diplodocus     7 Asian elephant     8 Donkey';
 ' 9 Horse             10 Potar monkey  11 Cat               12 Giraffe';

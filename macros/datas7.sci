@@ -8,13 +8,12 @@
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
 function [x,txt]=datas7()
-  txt=['*********************** Colon Cancer Data ***********************';
-'Source:      Carmeron and Pauling(1978)';
-'Taken From:  Rawlings (1988), Applied Regression Analysis, Wadsworth,';
-'       p. 83.';
+  txt=['Colon Cancer';
+'Source: Carmeron and Pauling(1978)';
+'Taken From: Rawlings (1988), Applied Regression Analysis, Wadsworth, p. 83.';
 'Dimension:   22 observations on 4 variables.';
 'Description: A study of the effects of supplemental ascorbate, vitamin C';
-'             on the treatment of colon cancer';
+'  on the treatment of colon cancer';
 'Column    Description';
 '  1       Sex(female=1, male=-1)';
 '  2       Age';

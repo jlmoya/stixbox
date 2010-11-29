@@ -8,13 +8,12 @@
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
 function [x,txt]=datas9()
-  txt=['*********************** Consumption Function ***********************';
-'Source:      Belsley (1991), Conditioning Diagnostics: Collinearity and';
-'             Weak data in Regression, New York: Wiley, Exhibit 5.10.';
-'Taken From:  Source';
+  txt=['Consumption Function';
+'Source: Belsley (1991), Conditioning Diagnostics: Collinearity and Weak data in Regression, New York: Wiley, Exhibit 5.10.';
+'Taken From: Source';
 'Dimension:   28 observations on 4 variables';
 'Description: Annual aggregate consumption function for the U.S. for the';
-'             years 1947-1974.';
+'  years 1947-1974.';
 'Column   Abrev.   Description';
 '  1        t      year';
 '  2     C(t-1)    total consumption , 1958 dollars';

@@ -8,20 +8,18 @@
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
 function [x,txt]=datas14()
-  txt=['*****************Phone call******************************';
-'';
+  txt=['Phone call';
 'Source: Factures de France Telecom';
-'';
-'Pris:          source  ';
-'';
+'Taken From: source  ';
+'Dimensions: 64 observations de 3 variables';
 'Description:  details de 2 factures de telephone pour deux  periodes';
-'               non consecutives de deux mois  (excepte les appels';
-'               locaux).  Sur une ligne est donnee, la date d''un appel ';
-'  (le jour dans la 1ere colonne et le mois dans la 2eme ';
-'  colonne) ainsi que sa duree en secondes (3eme colonne) ';
-'               Les 33 premieres lignes correspondent a des appels dit de';
-'               voisinage et les 31 dernieres lignes sont des appels dit';
-'               nationaux.    ';]
+' non consecutives de deux mois  (excepte les appels';
+' locaux).  Sur une ligne est donnee, la date d''un appel ';
+' (le jour dans la 1ere colonne et le mois dans la 2eme ';
+' colonne) ainsi que sa duree en secondes (3eme colonne) ';
+' Les 33 premieres lignes correspondent a des appels dit de';
+' voisinage et les 31 dernieres lignes sont des appels dit';
+' nationaux.    ';]
 
 
 x =[      13          12          27

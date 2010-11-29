@@ -8,15 +8,13 @@
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
 function [x,txt]=datas4()
-  txt=['*********************** Health Club Data **********************************';
-'Source:      Chatterjee, S. and Hadi, A. S. (1988), Sensitivity Analysis in';
-'             Linear Regression, New York: John Wiley and Sons, Table 4.9,';
-'             p. 129.';
-'Taken From:  Source';
+  txt=['Health Club';
+'Source: Chatterjee, S. and Hadi, A. S. (1988), Sensitivity Analysis in Linear Regression, New York: John Wiley and Sons, Table 4.9, p. 129.';
+'Taken From: Source';
 'Dimension:  30 observations on 5 variables';
 'Description: The data set is taken from health records of 30 employees';
-'             who were regular members of a given company s health club.';
-'             The measured variables are:';
+'  who were regular members of a given company s health club.';
+'  The measured variables are:';
 '    Column   Description';
 '       1     Weight in pounds';
 '       2     Resting pulse rate per one minute';

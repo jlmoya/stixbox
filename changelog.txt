@@ -1,10 +1,12 @@
 changelog of the Stixbox Toolbox
 
-stixbox (not released yet)
+stixbox (1.4)
     * Fixed xml help page of test2r.
     * Fixed getdata (removed call to checkflint)
     * Fixed demo: added messages.
     * Updated help page for histo: added examples. Created unit tests.
+    * Removed unnecessary help pages for individual datasets: users should run getdata.
+    * Improved help page of getdata.
 
 stixbox (1.3)
     * Michael Baudin

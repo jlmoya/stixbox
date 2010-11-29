@@ -8,13 +8,13 @@
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
 function [x,txt]=datas10()
-txt=['*********************** Cost-of-Living Data ***********************';
-'Source:      Beck, J.H. and Quan, N.T. (1983)';
-'Taken From:  Quan, N.T. (1988), JBES, 6, 4, 501-504.';
+txt=['Cost-of-Living';
+'Source: Beck, J.H. and Quan, N.T. (1983)';
+'Taken From: Quan, N.T. (1988), JBES, 6, 4, 501-504.';
 'Dimension:   38 observations on 8 variables';
 'Description: A study of the effects of right-to-work laws and geographic';
-'             differences on the cost of living.  Observations are for the';
-'             following cities:';
+'  differences on the cost of living.  Observations are for the';
+'  following cities:';
 '        1 Atlanta             14 Dayton                  27 New York';
 '        2 Austin              15 Denver                  28 Orlando';
 '        3 Bakersfield         16 Detroit                 29 Philadelphia';
