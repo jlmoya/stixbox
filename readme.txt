@@ -113,7 +113,7 @@ TODO
  * Use apifun where appropriate.
  * Rename all functions into stixbox_*. The incredible function names "pt", "rf", etc... are not acceptable.
  * Update the stixtest.dem script. Display a listbox with all the available distribution functions instead of letting the user type "Enter" in the console.
- * What is the difference between histo and histplot ?
+ * What is the difference between Stixbox/histohisto and Scilab/histplot ? Stixbox/histo returns the number of items in each class, and not Scilab/histplot. In Scilab/histplot, the number of classes is mandatory, it is optional in Stixbox/histo.
  * What is the difference between std and st_deviation ?
 
 
