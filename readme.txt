@@ -115,6 +115,7 @@ TODO
  * Update the stixtest.dem script. Display a listbox with all the available distribution functions instead of letting the user type "Enter" in the console.
  * What is the difference between Stixbox/histohisto and Scilab/histplot ? Stixbox/histo returns the number of items in each class, and not Scilab/histplot. In Scilab/histplot, the number of classes is mandatory, it is optional in Stixbox/histo.
  * What is the difference between std and st_deviation ?
+ * Create the dexp function for the exponential PDF, pexp for the exponential CDF and qexp for the exponential iCDF.
 
 
 Bibliography
