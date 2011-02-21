@@ -23,6 +23,28 @@ Features
    * pks : Kolmogorov Smirnov distribution function 
    * pnorm : The normal cumulative distribution function 
    * pt : The Student t cumulative distribution function 
+ * Probability Distribution Functions
+   * dbeta : The beta density function 
+   * dbinom : The binomial probability function 
+   * dchisq : The chisquare density function 
+   * df : The F density function 
+   * dgamma : The gamma density function 
+   * dhypg : The hypergeometric probability function 
+   * dnorm : The normal density function 
+   * dt : The student t density function 
+ * Random Numbers
+   * rbeta : Random numbers from the beta distribution 
+   * rbinom : Random numbers from the binomial distribution (inversion method) 
+   * rboot : Simulate a bootstrap resample from a sample 
+   * rchisq : Random numbers from the chisquare distribution 
+   * rexpweib : Random numbers from the exponential or weibull distributions 
+   * rf : Random numbers from the F distribution (inversion method) 
+   * rgamma : Random numbers from the gamma distribution 
+   * rgeom : Random numbers from the geometric distribution 
+   * rhypg : Random numbers from the hypergeometric distribution 
+   * rnorm : Normal random numbers 
+   * rpoiss : Random numbers from the poisson distribution 
+   * rt : Random numbers from the student t distributio 
  * Datasets
    * getdata : Famous datasets 
  * Graphics
@@ -63,28 +85,6 @@ Features
    * std : Standard deviation 
    * stdboot : Bootstrap estimate of the parameter standard deviation 
    * stdjack : Jackknife estimate of the standard deviation of a parameter estimate 
- * Probability Distribution Functions
-   * dbeta : The beta density function 
-   * dbinom : The binomial probability function 
-   * dchisq : The chisquare density function 
-   * df : The F density function 
-   * dgamma : The gamma density function 
-   * dhypg : The hypergeometric probability function 
-   * dnorm : The normal density function 
-   * dt : The student t density function 
- * Random Numbers
-   * rbeta : Random numbers from the beta distribution 
-   * rbinom : Random numbers from the binomial distribution (inversion method) 
-   * rboot : Simulate a bootstrap resample from a sample 
-   * rchisq : Random numbers from the chisquare distribution 
-   * rexpweib : Random numbers from the exponential or weibull distributions 
-   * rf : Random numbers from the F distribution (inversion method) 
-   * rgamma : Random numbers from the gamma distribution 
-   * rgeom : Random numbers from the geometric distribution 
-   * rhypg : Random numbers from the hypergeometric distribution 
-   * rnorm : Normal random numbers 
-   * rpoiss : Random numbers from the poisson distribution 
-   * rt : Random numbers from the student t distributio 
  * Reject Methods
    * rjbinom : Random numbers from the binomial distribution (reject method) 
    * rjgamma : Generates gamma random deviates 
