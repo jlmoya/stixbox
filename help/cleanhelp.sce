@@ -1,11 +1,12 @@
 // ====================================================================
 // 2010 - DIGITEO - Michael Baudin
-// This file is released into the public domain
+// 2011 - DIGITEO - Allan CORNET
 // ====================================================================
-libpath = get_absolute_file_path('cleanhelp.sce');
-
-exec(fullfile(libpath,"en_US","cleanhelp.sce"));
-
-clear libpath;
-
+function clean_help()
+  libpath = get_absolute_file_path('cleanhelp.sce');
+  exec(fullfile(libpath,"en_US","cleanhelp.sce"));
+endfunction
+// ====================================================================
+clean_help();
+clear clean_help;
 // ====================================================================

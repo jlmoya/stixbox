@@ -34,14 +34,4 @@
       standard deviations of the columns (normalized by n-1).
     </para>
   </refsection>
-
-  <refsection>
-    <title>See Also</title>
-    <simplelist type="inline">
-      <member>
-        <link linkend="stdev">stdev</link>
-      </member>
-    </simplelist>
-  </refsection>
-
 </refentry>

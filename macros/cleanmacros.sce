@@ -1,16 +1,19 @@
 // ====================================================================
 // Allan CORNET
-// DIGITEO 2009
-// This file is released into the public domain
+// DIGITEO 2009 - 2011
 // ====================================================================
-libpath = get_absolute_file_path('cleanmacros.sce');
+function clean_macros()
+  libpath = get_absolute_file_path('cleanmacros.sce');
 
-binfiles = ls(libpath+'/*.bin');
-for i = 1:size(binfiles,'*')
-  mdelete(binfiles(i));
-end
+  binfiles = ls(libpath+'/*.bin');
+  for i = 1:size(binfiles,'*')
+    mdelete(binfiles(i));
+  end
 
-mdelete(libpath+'/names');
-mdelete(libpath+'/lib');
-
+  mdelete(libpath+'/names');
+  mdelete(libpath+'/lib');
+endfunction
+// ====================================================================
+clean_macros();
+clear clean_macros;
 // ====================================================================

@@ -1,33 +1,21 @@
 // Copyright (C) 2008 - DIGITEO - Allan CORNET
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
 
-function root_tlbx = loadstixboxlib ()
+function root_tlbx = loadstixboxlib()
 
     modulename = "Stixbox"
-    mprintf("Start %s\n",modulename);
-
-
-
+    mprintf("Start %s\n", modulename);
+    
     etc_tlbx  = get_absolute_file_path("stixbox.start");
     etc_tlbx  = getshortpathname(etc_tlbx);
     root_tlbx = strncpy( etc_tlbx, length(etc_tlbx)-length("\etc\") );
 
     //Load  functions library
     // =============================================================================
-
     if ( %t ) then
         mprintf("\tLoad macros\n");
         pathmacros = pathconvert( root_tlbx ) + "macros" + filesep();
         stixboxlib  = lib(pathmacros);
-    end
-
-    // load gateways
-    // =============================================================================
-
-    if ( %f ) then
-        mprintf("\tLoad gateways\n");
-        ilib_verbose(0);
-        exec( pathconvert(root_tlbx+"/sci_gateway/loader_gateway.sce",%f));
     end
 
     // Load and add help chapter
@@ -43,12 +31,11 @@ function root_tlbx = loadstixboxlib ()
 
     // add demos
     // =============================================================================
-
     if ( %t ) then
         if or(getscilabmode() == ["NW";"STD"]) then
             mprintf("\tLoad demos\n");
             pathdemos = pathconvert(root_tlbx+"/demos/stixbox.dem.gateway.sce",%f,%t);
-            add_demo(modulename,pathdemos);
+            add_demo(modulename, pathdemos);
         end
     end
 
@@ -61,20 +48,18 @@ function root_tlbx = loadstixboxlib ()
     // =============================================================================
     // Create a function which returns the path to the module
     longpath = getlongpathname(root_tlbx)
-    deff("path=stixbox_getpath()","path="""+longpath+"""");
-    
+    deff("path = stixbox_getpath()","path="""+longpath+"""");
+
     // =============================================================================
     // Create variables at level #0
-    
-    [stixboxlib,stixbox_getpath] = resume(stixboxlib,stixbox_getpath)
+    [stixboxlib, stixbox_getpath] = resume(stixboxlib, stixbox_getpath)
 
 endfunction
 
 if ( isdef("stixboxlib") ) then
-    warning("	Library is already loaded (""ulink(); clear stixboxlib;"" to unload.)");
-    return;
+  warning("	Library is already loaded (""ulink(); clear stixboxlib;"" to unload.)");
+  return;
 end
 
 loadstixboxlib();
 clear loadstixboxlib;
-

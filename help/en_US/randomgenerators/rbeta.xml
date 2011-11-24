@@ -51,12 +51,4 @@
    ]]>
     </programlisting>
   </refsection>
-  <refsection>
-    <title>See Also</title>
-    <simplelist type="inline">
-      <member>
-        <link linkend="grand">grand</link>
-      </member>
-    </simplelist>
-  </refsection>
 </refentry>

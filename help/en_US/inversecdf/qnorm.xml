@@ -66,12 +66,4 @@ xstring(-4,0.20,'P(X<'+string(q1)+')='+ string(p1));
    ]]>
     </programlisting>
   </refsection>
-  <refsection>
-    <title>See Also</title>
-    <simplelist type="inline">
-      <member>
-        <link linkend="cdfnor">cdfnor</link>
-      </member>
-    </simplelist>
-  </refsection>
 </refentry>
