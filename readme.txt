@@ -134,7 +134,7 @@ The Scilab toolbox stixbox is derived from the matlab stixbox 1.1 version
 * Jean-Philippe Chancelier - ENPC - 2001
 * Serge Steer - INRIA - 2006
 * Allan CORNET - INRIA - 2008
-* Michael Baudin - DIGITEO - 2010
+* Michael Baudin - DIGITEO - 2010 - 2011
 
 Licence
 -------

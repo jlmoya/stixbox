@@ -1,5 +1,14 @@
 changelog of the Stixbox Toolbox
 
+stixbox (1.5)
+    * ATOMS 5.4 compatibility
+    * Fixed duplicated stairs help page.
+    * Reordered items in Features
+    * Improved getdata
+    * Updated help page of histo
+    * Removed unnecessary cleaner.sce
+    * Fixed bug in getdata
+
 stixbox (1.4)
     * Fixed xml help page of test2r.
     * Fixed getdata (removed call to checkflint)
