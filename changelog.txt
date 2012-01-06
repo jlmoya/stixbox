@@ -1,5 +1,8 @@
 changelog of the Stixbox Toolbox
 
+stixbox (not released yet)
+    * Moved rboot to Misc help section
+
 stixbox (1.5)
     * ATOMS 5.4 compatibility
     * Fixed duplicated stairs help page.
