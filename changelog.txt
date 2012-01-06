@@ -2,6 +2,20 @@ changelog of the Stixbox Toolbox
 
 stixbox (not released yet)
     * Moved rboot to Misc help section
+	* Tagged std as obsolete: use Scilab's stdev instead.
+If A is a row or column vector, then replace std(A) with stdev(A).
+If A is a matrix, then replace std(A) with stdev(A,"r") :
+
+-->A=[1,2,10;7,7.1,7.01]
+ A  =
+    1.    2.     10.   
+    7.    7.1    7.01  
+-->std(A)
+ ans  =
+    4.2426407    3.6062446    2.1142493  
+-->stdev(A,"r")
+ ans  =
+    4.2426407    3.6062446    2.1142493  
 
 stixbox (1.5)
     * ATOMS 5.4 compatibility

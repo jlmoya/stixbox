@@ -1,3 +1,4 @@
+// Copyright (C) 2011 - Michael Baudin
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
 // Copyright (C) 1993 - 1995 - Anders Holtsberg
 // Copyright (C) 2001-2002 - ENPC - Jean-Philippe Chancelier
@@ -11,6 +12,13 @@
 function [y]=std(x)
 // 
 //
+  warnMessage = [
+    msprintf(_("Feature %s is obsolete."),"std")
+    msprintf(_("Please use %s instead."),"stdev")
+    msprintf(_("This feature will be permanently removed in Stixbox %s"),"1.7")
+  ]
+  warning(warnMessage)
+
   [m,n] = size(x);
   if m==1 | n==1 then
     m = max(m,n);
