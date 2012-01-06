@@ -35,7 +35,6 @@ Features
  * Random Numbers
    * rbeta : Random numbers from the beta distribution 
    * rbinom : Random numbers from the binomial distribution (inversion method) 
-   * rboot : Simulate a bootstrap resample from a sample 
    * rchisq : Random numbers from the chisquare distribution 
    * rexpweib : Random numbers from the exponential or weibull distributions 
    * rf : Random numbers from the F distribution (inversion method) 
@@ -82,6 +81,7 @@ Features
    * polyfit : Polynomial curve fitting 
    * polyval : Polynomial evaluation 
    * quantile : Empirical quantile (percentile). 
+   * rboot : Simulate a bootstrap resample from a sample 
    * std : Standard deviation 
    * stdboot : Bootstrap estimate of the parameter standard deviation 
    * stdjack : Jackknife estimate of the standard deviation of a parameter estimate 
