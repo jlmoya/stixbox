@@ -100,7 +100,6 @@ Features
    * test1r : Test for median equals 0 using rank test 
    * test2n : Tests and confidence intervals based on two normal samples with common variance 
 
-
 TODO
 -----
 
