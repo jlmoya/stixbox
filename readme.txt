@@ -44,7 +44,7 @@ Features
    * rhypg : Random numbers from the hypergeometric distribution 
    * rnorm : Normal random numbers 
    * rpoiss : Random numbers from the poisson distribution 
-   * rt : Random numbers from the student t distributio 
+   * rt : Random numbers from the student t distribution 
  * Datasets
    * getdata : Famous datasets 
  * Graphics
