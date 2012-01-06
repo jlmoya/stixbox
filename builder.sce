@@ -13,10 +13,6 @@ function builder_main()
     error(gettext("Scilab 5.4 or more is required."));
   end
 
-  if v(2) < 4 then
-    // new API in scilab 5.4
-    error(gettext('Scilab 5.4 or more is required.'));
-  end
   // =============================================================================
   // Check modules_manager module availability
   // =============================================================================

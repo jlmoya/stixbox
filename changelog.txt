@@ -16,7 +16,8 @@ If A is a matrix, then replace std(A) with stdev(A,"r") :
 -->stdev(A,"r")
  ans  =
     4.2426407    3.6062446    2.1142493  
-
+	* Removed unnecessary requirement on Scilab 5.4.
+	
 stixbox (1.5)
     * ATOMS 5.4 compatibility
     * Fixed duplicated stairs help page.
