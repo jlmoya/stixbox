@@ -8,11 +8,18 @@ statistical tests and plotting facilities.
 
 It is compatible with the french examination "agregation de mathematiques". 
 
-It depends on the "apifun" module.
-
 Features
 --------
 
+ * Probability Distribution Functions
+   * dbeta : The beta density function 
+   * dbinom : The binomial probability function 
+   * dchisq : The chisquare density function 
+   * df : The F density function 
+   * dgamma : The gamma density function 
+   * dhypg : The hypergeometric probability function 
+   * dnorm : The normal density function 
+   * dt : The student t density function 
  * Cumulated Distribution Functions
    * pbeta : The beta cumulative distribution function 
    * pbinom : The binomial cumulative probability function 
@@ -23,15 +30,15 @@ Features
    * pks : Kolmogorov Smirnov distribution function 
    * pnorm : The normal cumulative distribution function 
    * pt : The Student t cumulative distribution function 
- * Probability Distribution Functions
-   * dbeta : The beta density function 
-   * dbinom : The binomial probability function 
-   * dchisq : The chisquare density function 
-   * df : The F density function 
-   * dgamma : The gamma density function 
-   * dhypg : The hypergeometric probability function 
-   * dnorm : The normal density function 
-   * dt : The student t density function 
+ * Inverse Cumulated Distribution Functions
+   * qbeta : The beta inverse distribution function 
+   * qbinom : The binomial inverse cdf 
+   * qchisq : The chisquare inverse distribution function 
+   * qf : The F (or Fisher-Snedecor) inverse distribution function 
+   * qgamma : The gamma inverse distribution function 
+   * qhypg : The hypergeometric inverse cdf 
+   * qnorm : The normal inverse distribution function 
+   * qt : The student t inverse distribution function 
  * Random Numbers
    * rbeta : Random numbers from the beta distribution 
    * rbinom : Random numbers from the binomial distribution (inversion method) 
@@ -56,15 +63,6 @@ Features
    * qqnorm : Normal probability paper 
    * qqplot : Plot empirical quantile vs empirical quantile 
    * stairs : Plots the Empirical Cumulated Distribution.
- * Inverse Cumulated Distribution Functions
-   * qbeta : The beta inverse distribution function 
-   * qbinom : The binomial inverse cdf 
-   * qchisq : The chisquare inverse distribution function 
-   * qf : The F (or Fisher-Snedecor) inverse distribution function 
-   * qgamma : The gamma inverse distribution function 
-   * qhypg : The hypergeometric inverse cdf 
-   * qnorm : The normal inverse distribution function 
-   * qt : The student t inverse distribution function 
  * Logistic Regression
    * lodds : Log odds function 
    * loddsinv : inverse of log odd 
@@ -99,6 +97,12 @@ Features
    * test1n : Tests and confidence intervals based on a normal sample 
    * test1r : Test for median equals 0 using rank test 
    * test2n : Tests and confidence intervals based on two normal samples with common variance 
+
+Dependencies 
+------------
+
+ * This module depends on the "apifun" module.
+
 
 TODO
 -----
