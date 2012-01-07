@@ -102,6 +102,7 @@ Dependencies
 ------------
 
  * This module depends on the "apifun" module.
+ * This module depends on the "assert" module.
 
 
 TODO
@@ -119,6 +120,8 @@ TODO
  * What is the difference between Stixbox/histohisto and Scilab/histplot ? Stixbox/histo returns the number of items in each class, and not Scilab/histplot. In Scilab/histplot, the number of classes is mandatory, it is optional in Stixbox/histo.
  * What is the difference between std and st_deviation ?
  * Create the dexp function for the exponential PDF, pexp for the exponential CDF and qexp for the exponential iCDF.
+ * Separate rexpweib into rexp and rweib
+ * Create geopdf, geocdf and geoinv for Geometric distribution (only geornd exists)
 
 
 Bibliography
@@ -131,13 +134,14 @@ Authors
 
 The Scilab toolbox stixbox is derived from the matlab stixbox 1.1 version 
 
-* Anders Holtsberg
-* Paris Sud University.
-* Maurice Goursat - INRIA
-* Jean-Philippe Chancelier - ENPC - 2001
-* Serge Steer - INRIA - 2006
-* Allan CORNET - INRIA - 2008
-* Michael Baudin - DIGITEO - 2010 - 2011
+* Copyright (C) Michael Baudin - 2012
+* Copyright (C) 2010-2011 - DIGITEO - Michael Baudin
+* Copyright (C) 2008 - INRIA - Allan CORNET
+* Copyright (C) 2006 - INRIA - Serge Steer
+* Copyright (C) 2001 - ENPC - Jean-Philippe Chancelier
+* Copyright (C) Paris Sud University.
+* Copyright (C) INRIA - Maurice Goursat
+* Copyright (C) 2000 - Anders Holtsberg
 
 Licence
 -------

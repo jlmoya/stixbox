@@ -1,3 +1,4 @@
+// Copyright (C) 2012 - Michael Baudin
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
 //
 // This file must be used under the terms of the CeCILL.
@@ -9,58 +10,21 @@
 // <-- JVM NOT MANDATORY -->
 
 //
-// assert_close --
-//   Returns 1 if the two real matrices computed and expected are close,
-//   i.e. if the relative distance between computed and expected is lesser than epsilon.
-// Arguments
-//   computed, expected : the two matrices to compare
-//   epsilon : a small number
-//
-function flag = assert_close ( computed, expected, epsilon )
-  if expected==0.0 then
-    shift = norm(computed-expected);
-  else
-    shift = norm(computed-expected)/norm(expected);
-  end
-  if shift < epsilon then
-    flag = 1;
-  else
-    flag = 0;
-  end
-  if flag <> 1 then pause,end
-endfunction
-//
-// assert_equal --
-//   Returns 1 if the two real matrices computed and expected are equal.
-// Arguments
-//   computed, expected : the two matrices to compare
-//   epsilon : a small number
-//
-function flag = assert_equal ( computed , expected )
-  if computed==expected then
-    flag = 1;
-  else
-    flag = 0;
-  end
-  if flag <> 1 then pause,end
-endfunction
-
-//
 // Check with default mu, sigma
 //
 computed = dnorm ( [-1 1] );
 expected = [ 0.241970724519143   0.241970724519143 ];
-assert_close ( computed , expected , 10 * %eps );
+assert_checkalmostequal ( computed , expected , 10 * %eps );
 //
 // Check expansion of mu and expansion of sigma
 computed = dnorm ( [1 2 3] , 1.0 , 2.0 );
 expected = [ 0.199471140200716   0.176032663382150   0.120985362259572 ];
-assert_close ( computed , expected , 10 * %eps );
+assert_checkalmostequal ( computed , expected , 10 * %eps );
 //
 // Check with expanded arguments
 computed = dnorm ( [1 2 3] , [1 1 1], [2 2 2] );
 expected = [ 0.199471140200716   0.176032663382150   0.120985362259572 ];
-assert_close ( computed , expected , 10 * %eps );
+assert_checkalmostequal ( computed , expected , 10 * %eps );
 
 
 
@@ -92,6 +56,6 @@ for i = 1 : ntests
   expected = table(i,4);
   precision = table(i,5);
   computed = dnorm ( x , mu , sigma );
-  assert_close ( computed , expected , precision );
+  assert_checkalmostequal ( computed , expected , precision );
 end
 
