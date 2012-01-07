@@ -28,7 +28,8 @@ with
 k=specfun_nchoosek(N,n)
 
 Notice that N and n are exchanged.
-
+	* Updated the unit tests to use assert functions.
+	
 stixbox (1.5)
     * ATOMS 5.4 compatibility
     * Fixed duplicated stairs help page.

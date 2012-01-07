@@ -70,7 +70,6 @@ Features
  * Miscellaneous
    * betainc : Incomplete beta function 
    * betaln : Logarithm of beta function 
-   * bincoef : Binomial coefficients 
    * ciboot : Various bootstrap confidence intervals 
    * cov : Covariance matrix 
    * covboot : Bootstrap estimate of the variance of a parameter estimate 
@@ -80,7 +79,6 @@ Features
    * polyval : Polynomial evaluation 
    * quantile : Empirical quantile (percentile). 
    * rboot : Simulate a bootstrap resample from a sample 
-   * std : Standard deviation 
    * stdboot : Bootstrap estimate of the parameter standard deviation 
    * stdjack : Jackknife estimate of the standard deviation of a parameter estimate 
  * Reject Methods
@@ -108,6 +106,7 @@ Dependencies
 TODO
 -----
 
+ * In Stixbox v1.7, remove std and bincoef functions.
  * Create unit tests for all functions.
  * Add examples where necessary.
  * Put the help content into the Scilab macros, and generate the help with help_from_sci.
