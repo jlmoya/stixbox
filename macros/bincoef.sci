@@ -1,4 +1,4 @@
-// Copyright (C) 2010 - DIGITEO - Michael Baudin
+// Copyright (C) 2012 - Michael Baudin
 // Copyright (C) 2011 - DIGITEO - Michael Baudin
 // Copyright (C) 1993 - 1995 - Anders Holtsberg
 // Copyright (C) 2001-2002 - ENPC - Jean-Philippe Chancelier
