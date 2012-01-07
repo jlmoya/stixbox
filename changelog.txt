@@ -3,6 +3,7 @@ changelog of the Stixbox Toolbox
 stixbox (not released yet)
     * Moved rboot to Misc help section
 	* Tagged std as obsolete: use Scilab's stdev instead.
+To update your code, please use the following rules.
 If A is a row or column vector, then replace std(A) with stdev(A).
 If A is a matrix, then replace std(A) with stdev(A,"r") :
 
@@ -17,7 +18,17 @@ If A is a matrix, then replace std(A) with stdev(A,"r") :
  ans  =
     4.2426407    3.6062446    2.1142493  
 	* Removed unnecessary requirement on Scilab 5.4.
-	
+	* Tagged bincoef as obsolete: use specfun_nchoosek instead.
+To update your code, please replace 
+
+k=bincoef(n,N) 
+
+with 
+
+k=specfun_nchoosek(N,n)
+
+Notice that N and n are exchanged.
+
 stixbox (1.5)
     * ATOMS 5.4 compatibility
     * Fixed duplicated stairs help page.
