@@ -25,40 +25,11 @@
     It is compatible with the french examination "agregation de mathematiques".
     </para>
     
-    <para>    
-    It depends on the "apifun" module.
-    </para>
   </refsection>
 
   <refsection>
 
     <title>Quick Start</title>
-
-    <para>
-      In the following example, we plot the probability distribution function (PDF) of the 
-      Normal (Laplace-Gauss) law in the interval [-5,5].
-    </para>
-    <programlisting>
-      <![CDATA[
-      x = -5:0.1:5 ;
-      y = dnorm(x);
-      scf();
-      plot(x,y);
-   ]]>
-    </programlisting>
-
-    <para>
-      In the following example, we generate random variables from the 
-      Normal distribution function and plot the associated histogram.
-    </para>
-
-    <programlisting>
-      <![CDATA[
-      x=rnorm(1000,0,1);
-      scf();
-      [y,e]=histo(x);
-      ]]>
-    </programlisting>
 
     <para>
       This module provides a collection of 23 datasets. 
@@ -83,6 +54,7 @@
     <para>Serge Steer - INRIA - 2006</para>
     <para>Allan CORNET - INRIA - 2008</para>
     <para>Michael Baudin - DIGITEO - 2010</para>
+    <para>Michael Baudin - 2013</para>
   </refsection>
 
   <refsection>

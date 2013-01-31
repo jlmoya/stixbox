@@ -21,8 +21,9 @@ disp("Let us start with some data, for example a small correlated")
 disp("two dimensional sample with some weird underlying distribution.")
  
 n = 20;
-Y = rchisq(n,3);
-X = Y+3*rand(n,1,"u");
+Y=grand(n,1,"chi",3);
+U=grand(n,1,"unf",0,1);
+X = Y+3*U;
 
 halt()
 

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <!--
- * 
+ *
  * This help file was generated from getdata.sci using help_from_sci().
- * 
+ *
  -->
 
 <refentry version="5.0-subset Scilab" xml:id="getdata" xml:lang="en"
@@ -12,13 +12,13 @@
           xmlns:svg="http://www.w3.org/2000/svg"
           xmlns:ns3="http://www.w3.org/1999/xhtml"
           xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:scilab="http://www.scilab.org"
           xmlns:db="http://docbook.org/ns/docbook">
 
-
   <refnamediv>
-    <refname>getdata</refname><refpurpose>Returns a dataset.</refpurpose>
+    <refname>getdata</refname>
+    <refpurpose>Returns a dataset.</refpurpose>
   </refnamediv>
-
 
 
 <refsynopsisdiv>
@@ -94,7 +94,7 @@ The following is the list of datasets available:
 1  Phosphorus
 2  Scottish Hill Race
 3  Salary Survey
-4  Health Club Data
+4  Health Club
 5  Brain and Body Weight
 6  Cement
 7  Colon Cancer
