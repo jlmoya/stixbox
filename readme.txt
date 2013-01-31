@@ -61,7 +61,6 @@ Dependencies
 
  * This module depends on Scilab (v>=5.4).
  * This module depends on the "apifun" module.
- * This module depends on the "assert" module.
  * This module depends on the "helptbx" module.
  * This module depends on the "distfun" module (v>=0.6).
 
