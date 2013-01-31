@@ -1,6 +1,6 @@
 changelog of the Stixbox Toolbox
 
-stixbox (not released yet)
+stixbox (2.0)
     * Moved rboot to Misc help section
 	* Removed std function: use Scilab's stdev instead.
 To update your code, please use the following rules.
