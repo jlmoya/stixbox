@@ -19,6 +19,7 @@ mprintf("Updating stixbox/misc\n");
 helpdir = fullfile(cwd,"misc");
 funmat = [
   "gammainc"
+  "quantile"
   ];
 macrosdir = cwd +"../../macros";
 demosdir = [];
@@ -30,6 +31,7 @@ mprintf("Updating stixbox/graphics\n");
 helpdir = fullfile(cwd,"graphics");
 funmat = [
   "histo"
+  "qqplot"
   "stairs"
   ];
 macrosdir = cwd +"../../macros";

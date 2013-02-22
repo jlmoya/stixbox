@@ -38,7 +38,6 @@ Features
    * cov : Covariance matrix 
    * covboot : Bootstrap estimate of the variance of a parameter estimate 
    * covjack : Jackknife estimate of the variance of a parameter estimate 
-   * gammainc : The incomplete gamma function 
    * polyfit : Polynomial curve fitting 
    * polyval : Polynomial evaluation 
    * quantile : Empirical quantile (percentile). 
@@ -67,7 +66,6 @@ Dependencies
 TODO
 -----
 
- * In Stixbox v1.7, remove std and bincoef functions.
  * Create unit tests for all functions.
  * Add examples where necessary.
  * Put the help content into the Scilab macros, and generate the help with help_from_sci.
@@ -75,13 +73,14 @@ TODO
  * Merge the stixbox/cov and Scilab/covar functions.
  * Remove the emulation functions mtlb_*.
  * Use apifun where appropriate.
- * Rename all functions into stixbox_*. The incredible function names "pt", "rf", etc... are not acceptable.
- * Update the stixtest.dem script. Display a listbox with all the available distribution functions instead of letting the user type "Enter" in the console.
- * What is the difference between Stixbox/histohisto and Scilab/histplot ? Stixbox/histo returns the number of items in each class, and not Scilab/histplot. In Scilab/histplot, the number of classes is mandatory, it is optional in Stixbox/histo.
+ * Update the stixtest.dem script. 
+   Display a listbox with all the available distribution functions instead 
+   of letting the user type "Enter" in the console.
+ * What is the difference between Stixbox/histo and Scilab/histplot ? 
+   Stixbox/histo returns the number of items in each class, and not Scilab/histplot. 
+   In Scilab/histplot, the number of classes is mandatory, it is optional in Stixbox/histo.
  * What is the difference between std and st_deviation ?
- * Create the dexp function for the exponential PDF, pexp for the exponential CDF and qexp for the exponential iCDF.
  * Separate rexpweib into rexp and rweib
- * Create geopdf, geocdf and geoinv for Geometric distribution (only geornd exists)
 
 
 Bibliography
@@ -109,9 +108,4 @@ Licence
 This toolbox is released under the CeCILL_V2 licence :
 
 http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
-
-
-
-
-
 

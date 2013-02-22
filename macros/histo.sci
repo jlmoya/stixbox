@@ -1,3 +1,4 @@
+// Copyright (C) 2013 - Michael Baudin
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
 // Copyright (C) 1993 - 1995 - Anders Holtsberg
 // Copyright (C) 1998 - 2000 - Mathematique Universite de Paris-Sud - Jean Coursol
@@ -39,30 +40,39 @@ function [h,edge]=histo(x,n,odd,scale,sym)
   // computed in histo, while it is the first argument of histplot.
   //
   // Examples
-  // x = rchisq(1000,3);
+  // x=distfun_chi2rnd(3,1000,1);
   // scf();
   // [h,edge]=histo(x);
   //
   // // Sets the approximate number of classes
-  // clf();
+  // scf();
   // histo(x,10);
   //
   // // See how the edges moves when we configure the odd argument
-  // clf(); histo(x,[],1);
-  // clf(); histo(x,[],10);
-  // clf(); histo(x,[],100);
+  // scf(); 
+  // histo(x,[],1);
+  // scf(); 
+  // histo(x,[],10);
+  // scf(); 
+  // histo(x,[],100);
   //
   // // See without scaling
-  // clf(); histo(x,[],[],0);
+  // scf(); 
+  // histo(x,[],[],0);
   // // See with scaling
-  // clf(); histo(x,[],[],1);
+  // scf(); 
+  // histo(x,[],[],1);
   //
   // // See various colors and styles
-  // clf();histo(x,[],[],[],1);
-  // clf();histo(x,[],[],[],2);
-  // clf();histo(x,[],[],[],3);
+  // scf();
+  // histo(x,[],[],[],1);
+  // scf();
+  // histo(x,[],[],[],2);
+  // scf();
+  // histo(x,[],[],[],3);
   //
   // Authors
+  // Copyright (C) 2013 - Michael Baudin
   // Copyright (C) 2010 - DIGITEO - Michael Baudin
   // Copyright (C) 1993 - 1995 - Anders Holtsberg
   // Copyright (C) 1998 - 2000 - Mathematique Universite de Paris-Sud - Jean Coursol

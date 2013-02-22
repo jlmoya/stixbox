@@ -8,7 +8,7 @@
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
 
-x = rchisq(1000,3);
+x=distfun_chi2rnd(3,1000,1);
 scf();
 [h,edge]=histo(x);
 assert_checkequal ( typeof(h) , "constant" );
