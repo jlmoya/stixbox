@@ -1,4 +1,4 @@
-// Copyright (C) 2012 - Michael Baudin
+// Copyright (C) 2012-2013 - Michael Baudin
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
 //
 // This file must be used under the terms of the CeCILL.
@@ -45,3 +45,7 @@ histo(x,[],[],[],2);
 clf(); 
 histo(x,[],[],[],3);
 
+//
+X = rand(100,1);
+edges = 0:0.2:1.; 
+histo(X,edges);

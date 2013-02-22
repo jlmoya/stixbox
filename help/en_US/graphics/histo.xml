@@ -24,11 +24,14 @@
 <refsynopsisdiv>
    <title>Calling Sequence</title>
    <synopsis>
-   [h,edge]=histo(x)
-   [h,edge]=histo(x,n)
-   [h,edge]=histo(x,n,odd)
-   [h,edge]=histo(x,n,odd,scale)
-   [h,edge]=histo(x,n,odd,scale,sym)
+   histo(x)
+   histo(x)
+   histo(x,n)
+   histo(x,n,odd)
+   histo(x,n,odd,scale)
+   histo(x,n,odd,scale,sym)
+   h=histo(...)
+   [h,edge]=histo(...)
    
    </synopsis>
 </refsynopsisdiv>
@@ -39,7 +42,7 @@
    <varlistentry><term>x :</term>
       <listitem><para> datas</para></listitem></varlistentry>
    <varlistentry><term>n :</term>
-      <listitem><para> approximate number of bins (default n = ceil(4*sqrt(sqrt(size(x,'*')))) )</para></listitem></varlistentry>
+      <listitem><para> the approximate number of bins (default n = ceil(4*sqrt(sqrt(size(x,'*')))) ). If n is not a scalar, it contains the edges of the classes, in increasing order.</para></listitem></varlistentry>
    <varlistentry><term>odd :</term>
       <listitem><para> set to 0 or 1 for placement of bins. Least significant digit of bin width will always be 1, 2 or 5. (default odd = 0)</para></listitem></varlistentry>
    <varlistentry><term>scale :</term>
@@ -83,6 +86,11 @@ scf();
 // Sets the approximate number of classes
 scf();
 histo(x,10);
+
+// Set the edges
+X = rand(100,1);
+edges = 0:0.2:1.;
+histo(X,edges);
 
 // See how the edges moves when we configure the odd argument
 scf();
