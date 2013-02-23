@@ -37,7 +37,7 @@ checkdensity(X,f,xi,atol);
 N=1000;
 distfun_seedset(0);
 X=distfun_normrnd(0,1,N,1);
-[f,xi,u]=ksdensity(X,0.5);
+[f,xi,u]=ksdensity(X,"width",0.5);
 assert_checkequal(u,0.5);
 atol=0.2;
 checkdensity(X,f,xi,atol);
@@ -45,7 +45,7 @@ checkdensity(X,f,xi,atol);
 N=1000;
 distfun_seedset(0);
 X=distfun_normrnd(0,1,N,1);
-[f,xi,u]=ksdensity(X,[],[],[],500);
+[f,xi,u]=ksdensity(X,"npoints",500);
 assert_checkequal(size(f),[500 1]);
 assert_checkequal(size(xi),[500 1]);
 atol=0.1;
@@ -56,14 +56,14 @@ atol=0.2;
 distfun_seedset(0);
 X=distfun_normrnd(0,1,N,1);
 //
-[f,xi,u]=ksdensity(X,[],[],1);
+[f,xi,u]=ksdensity(X,"kernel","normal");
 checkdensity(X,f,xi,atol);
 //
-[f,xi,u]=ksdensity(X,[],[],2);
+[f,xi,u]=ksdensity(X,"kernel","triangle");
 checkdensity(X,f,xi,atol);
 //
-[f,xi,u]=ksdensity(X,[],[],3);
+[f,xi,u]=ksdensity(X,"kernel","biweight");
 checkdensity(X,f,xi,atol);
 //
-[f,xi,u]=ksdensity(X,[],[],4);
+[f,xi,u]=ksdensity(X,"kernel","epanechnikov");
 checkdensity(X,f,xi,atol);
