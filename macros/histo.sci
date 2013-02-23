@@ -45,18 +45,20 @@ function [h,edge]=histo(x,n,odd,scale,sym)
     // Examples
     // x=distfun_chi2rnd(3,1000,1);
     // scf();
-    // [h,edge]=histo(x);
+    // histo(x);
+    // xtitle("Chi-Square random numbers","X","Frequency")
     //
     // // Sets the approximate number of classes
     // scf();
     // histo(x,10);
     //
     // // Set the edges
-    // X = rand(100,1);
+    // X=distfun_unifrnd(1000,1,0,1);
     // edges = 0:0.2:1.; 
     // histo(X,edges);
     //
-    // // See how the edges moves when we configure the odd argument
+    // // See how the edges moves when we configure 
+    // // the odd argument
     // scf(); 
     // histo(x,[],1);
     // scf(); 
@@ -112,6 +114,7 @@ function [h,edge]=histo(x,n,odd,scale,sym)
 
     // Compute the limits
     if (size(n,"*")>1) then
+        // n represents the edges.
         n=n(:)
         n=gsort(n,"g","i")
         limits=n

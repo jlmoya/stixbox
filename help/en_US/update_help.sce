@@ -33,6 +33,7 @@ funmat = [
   "histo"
   "qqplot"
   "stairs"
+  "plotmatrix"
   ];
 macrosdir = cwd +"../../macros";
 demosdir = [];
