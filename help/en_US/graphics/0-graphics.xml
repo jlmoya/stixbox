@@ -153,9 +153,9 @@ xtitle("Chi-Square random numbers","X","Frequency")
     <title>QQ-plot</title>
 
     <para>
-      In the script below, we create a sample of 10000 random numbers from the
-      chi-square distribution with 3 degrees of freedom.
-      Then we plot the histogram.
+      In the script below, we create two samples of 100 random numbers from the
+      Poisson distribution.
+      Then we create the QQ-plot.
     </para>
 
     <programlisting role="example">
@@ -164,8 +164,7 @@ x = distfun_poissrnd(10,100,1);
 y = distfun_poissrnd(5,100,1);
 scf();
 qqplot(x,y);
-xtitle("n=100",..
-"Quantile Poiss(10)","Quantile Poiss(5)");
+xtitle("n=100","Quantile Poiss(10)","Quantile Poiss(5)");
 ]]>
     </programlisting>
 

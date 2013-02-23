@@ -23,6 +23,7 @@ Features
    * linreg : Linear or polynomial regression 
    * pairs : Pairwise scatter plots 
    * plotsym : Plot with symbols 
+   * plotmatrix : Plot an X vx Y scatter plot matrix
    * qqnorm : Normal probability paper 
    * qqplot : Plot empirical quantile vs empirical quantile 
    * stairs : Plots the Empirical Cumulated Distribution.
