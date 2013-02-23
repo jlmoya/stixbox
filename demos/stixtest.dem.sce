@@ -1,3 +1,4 @@
+// Copyright (C) 2013 - Michael Baudin
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
 // Copyright (C) 1993 - 1995 - Anders Holtsberg
 // Copyright (C) 1998 - 2000 - Mathematique Universite de Paris-Sud - Jean Coursol
@@ -9,28 +10,20 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-// STIXTEST Demonstrate more stixbox routines.
-
-
 // Create a new graphic window (avoid interacting with the demo window)
 scf();
 disp('Compare the exact CDF and the empirical CDF for various distributions.');
-disp('When paused with -->halt() enter return key to continue')
-halt()
-n=10000;
-y=1:10000;
-z=y/2000;
-y=y/10000;
-modele='exp';
-for lambda=1:2
-  clf()
-  x=-gsort(-rexpweib(n,lambda));  
-  F=1-exp(-lambda*z);
-  stairs(x,y);
-  plot(z,F)
-  legend(["Exact CDF" "Empirical CDF"])
-  title(modele+" lambda=" + string(lambda));
-  halt()
+n=100;
+for lambda=1:4
+    subplot(2,2,lambda)
+    x=distfun_exprnd(lambda,n,1);
+    x=gsort(x,"g","i");
+    F=distfun_expcdf(x,lambda);
+    stairs(x,(0:n-1)/n);
+    plot(x,F)
+    legend(["Exact" "Empirical"]);
+    str="$\lambda=" + string(lambda)+"$";
+    xtitle(str,"x","P(X<x)");
 end
 
 //

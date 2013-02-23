@@ -1,3 +1,4 @@
+// Copyright (C) 2013 - Michael Baudin
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
 // Copyright (C) 1993 - 1995 - Anders Holtsberg
 // Copyright (C) 1998 - 2000 - Mathematique Universite de Paris-Sud - Jean Coursol
@@ -47,8 +48,8 @@ disp("deviation.")
 
 disp("mean(X)")
 disp(mean(X))
-disp("std(X)/sqrt(n)")
-disp(std(X)/sqrt(n))
+disp("st_deviation(X)/sqrt(n)")
+disp(st_deviation(X)/sqrt(n))
 disp("stdjack(X,""mean"")")
 disp(stdjack(X,"mean"))
 disp("stdboot(X,""mean"")")
@@ -118,12 +119,12 @@ disp("distribution for some quantity. One might have a look at the")
 disp("distribution for it. The confidence interval for the standard")
 disp("deviation of X will serve as an example.")
  
-[Imb,T] = ciboot(X,"std",[],0.9,1000);
+[Imb,T] = ciboot(X,"st_deviation",[],0.9,1000);
 Imb = Imb
 
 halt()
 
-disp("A histogram of the bootstrapped distribution of T (=std(X))")
+disp("A histogram of the bootstrapped distribution of T (=st_deviation(X))")
 disp("and a kernel density estimate looks like this.")
 
 clf() 

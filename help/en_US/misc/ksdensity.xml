@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ *
+ * This help file was generated from ksdensity.sci using help_from_sci().
+ *
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="ksdensity" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:scilab="http://www.scilab.org"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+  <refnamediv>
+    <refname>ksdensity</refname>
+    <refpurpose>Kernel smoothing density estimate</refpurpose>
+  </refnamediv>
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   ksdensity(x)
+   ksdensity(x,u)
+   ksdensity(x,u,positive)
+   ksdensity(x,u,positive,akernel)
+   ksdensity(x,u,positive,akernel,gridsize)
+   f=ksdensity(...)
+   [f,xi]=ksdensity(...)
+   [f,xi,u]=ksdensity(...)
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>x :</term>
+      <listitem><para> a n-by-1 matrix of doubles, the data</para></listitem></varlistentry>
+   <varlistentry><term>u :</term>
+      <listitem><para> a 1-by-1 matrix of doubles, positive, the width of the kernel (default=Silverman). On output, u is the kernel width used in the plot.</para></listitem></varlistentry>
+   <varlistentry><term>positive :</term>
+      <listitem><para> a 1-by-1 matrix of doubles, integer value, set to 1 if the outcomes are positive, set to 0 if negative values of X are possible (default=0). Available values are positive=0, 1.</para></listitem></varlistentry>
+   <varlistentry><term>akernel :</term>
+      <listitem><para> a 1-by-1 matrix of doubles, integer value, the kernel to use (default=1). Available kernels are 1 (Gaussian), 2 (Epanechnikov), 3 (Biweight), 4 (Triangular)</para></listitem></varlistentry>
+   <varlistentry><term>gridsize :</term>
+      <listitem><para> a 1-by-1 matrix of doubles, positive, the number of points in the density estimate (default=100)</para></listitem></varlistentry>
+   <varlistentry><term>f :</term>
+      <listitem><para> a m-by-1 matrix of doubles, the density estimate</para></listitem></varlistentry>
+   <varlistentry><term>xi :</term>
+      <listitem><para> a m-by-1 matrix of doubles, the corresponding values of X</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+Compute a kernel density estimate of the data.
+   </para>
+   <para>
+The available kernels are:
+   </para>
+   <para>
+<itemizedlist>
+<listitem><para>
+akernel=1 : Gaussian (the default)
+</para></listitem>
+<listitem><para>
+akernel=2 : Epanechnikov
+</para></listitem>
+<listitem><para>
+akernel=3 : Biweight
+</para></listitem>
+<listitem><para>
+akernel=4 : Triangular
+</para></listitem>
+</itemizedlist>
+   </para>
+   <para>
+The Silverman rule for the width u of the kernel is:
+   </para>
+   <para>
+<latex>
+u=1.06\hat{\sigma} n^{-1/5},
+</latex>
+   </para>
+   <para>
+where <latex>\hat{\sigma}</latex> is the empirical standard
+deviation, and n is the size of the sample.
+   </para>
+   <para>
+On output, <literal>xi</literal> and <literal>f</literal> contain
+the kernel density estimate of the data.
+For i=1,2,...,gridsize, f(i) is the estimate
+of the probability density at xi(i).
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+X=distfun_normrnd(0,1,1000,1);
+[f,xi,u]=ksdensity(X);
+gh=scf();
+histo(X,[],[],1);
+plot(xi,f,"r-");
+xtitle("Kernel density estimate","X","Density");
+legend(["Data","PDF estimate"]);
+
+// Set the kernel width
+X=distfun_normrnd(0,1,1000,1);
+[f,xi,u]=ksdensity(X,0.5);
+scf();
+plot(xi,f,"r-");
+
+// Set the number of points
+X=distfun_normrnd(0,1,1000,1);
+[f,xi,u]=ksdensity(X,[],[],[],500);
+scf();
+histo(X,[],[],1);
+plot(xi,f,"r-");
+
+// Set the kernel
+scf();
+X=distfun_normrnd(0,1,1000,1);
+//
+subplot(2,2,1);
+histo(X,[],[],1);
+[f,xi,u]=ksdensity(X,[],[],1);
+plot(xi,f,"r-");
+xtitle("Gaussian Density Estimate","X","Density")
+legend(["Data","PDF estimate"]);
+//
+subplot(2,2,2);
+histo(X,[],[],1);
+[f,xi,u]=ksdensity(X,[],[],2);
+plot(xi,f,"r-");
+xtitle("Epanechnikov Density Estimate","X","Density")
+legend(["Data","PDF estimate"]);
+//
+subplot(2,2,3);
+histo(X,[],[],1);
+[f,xi,u]=ksdensity(X,[],[],3);
+plot(xi,f,"r-");
+xtitle("Biweight Density Estimate","X","Density")
+legend(["Data","PDF estimate"]);
+//
+subplot(2,2,4);
+histo(X,[],[],1);
+[f,xi,u]=ksdensity(X,[],[],4);
+plot(xi,f,"r-");
+xtitle("Triangular Density Estimate","X","Density")
+legend(["Data","PDF estimate"]);
+
+   ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Copyright (C) 2013 - Michael Baudin</member>
+   <member>Copyright (C) 2010 - DIGITEO - Michael Baudin</member>
+   <member>Copyright (C) 1993 - 1995 - Anders Holtsberg</member>
+   </simplelist>
+</refsection>
+</refentry>

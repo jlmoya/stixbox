@@ -47,9 +47,9 @@ function plotmatrix(varargin)
     // // Example 1
     // // Plot Y versus X
     // m=1000;
-    // x1=grand(m,1,"def");
-    // x2=grand(m,1,"def");
-    // x3=grand(m,1,"def");
+    // x1=distfun_unifrnd(0,1,m,1);
+    // x2=distfun_unifrnd(0,1,m,1);
+    // x3=distfun_unifrnd(0,1,m,1);
     // y1=2*x1.*x2+x3;
     // y2=-3*x1+x2.^2-2*x3;
     // y3=sin(x1)-3*x2+3*x3;
@@ -81,8 +81,8 @@ function plotmatrix(varargin)
     // // Example 2
     // // Plot Y versus X
     // m=1000;
-    // x1=grand(m,1,"nor",0,1);
-    // x2=grand(m,1,"def")*2-1;
+    // x1=distfun_normrnd(0,1,m,1);
+    // x2=distfun_unifrnd(-1,1,m,1);
     // y1=x1.^2+x2;
     // y2=-3*x1+x2.^2;
     // y3=x1-3*exp(x2);
@@ -102,9 +102,9 @@ function plotmatrix(varargin)
     // // Example 3
     // // Plot X versus X
     // m=1000;
-    // x1=grand(m,1,"def");
-    // x2=grand(m,1,"def");
-    // x3=grand(m,1,"def");
+    // x1=distfun_unifrnd(0,1,m,1);
+    // x2=distfun_unifrnd(0,1,m,1);
+    // x3=distfun_unifrnd(0,1,m,1);
     // y1=2*x1.*x2+x3;
     // y2=-3*x1+x2.^2-2*x3;
     // y3=sin(x1)-3*x2+3*x3;

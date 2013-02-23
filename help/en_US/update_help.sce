@@ -20,6 +20,7 @@ helpdir = fullfile(cwd,"misc");
 funmat = [
   "gammainc"
   "quantile"
+  "ksdensity"
   ];
 macrosdir = cwd +"../../macros";
 demosdir = [];
