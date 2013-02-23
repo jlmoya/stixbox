@@ -124,22 +124,6 @@ Imb = Imb
 
 halt()
 
-disp("A histogram of the bootstrapped distribution of T (=st_deviation(X))")
-disp("and a kernel density estimate looks like this.")
-
-clf() 
-subplot(211)
-histo(T);
-subplot(212)
-plotdens(T);
-
-disp("One might plot the histogram on top of the kernel density")
-disp("estimate also.")
-halt()
-histo(T,[],0,1,1);
-
-halt()
-
 disp("================= LINEAR REGRESSION ======================")
 // 
 disp("A standard linear regression looks like this.")

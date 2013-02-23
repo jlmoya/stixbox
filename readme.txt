@@ -22,7 +22,6 @@ Features
    * identify : Identify points on a plot by clicking with the mouse 
    * linreg : Linear or polynomial regression 
    * pairs : Pairwise scatter plots 
-   * plotdens : Draw a nonparametric density estimate 
    * plotsym : Plot with symbols 
    * qqnorm : Normal probability paper 
    * qqplot : Plot empirical quantile vs empirical quantile 
@@ -38,6 +37,7 @@ Features
    * cov : Covariance matrix 
    * covboot : Bootstrap estimate of the variance of a parameter estimate 
    * covjack : Jackknife estimate of the variance of a parameter estimate 
+   * ksdensity : Kernel smoothing density estimate
    * polyfit : Polynomial curve fitting 
    * polyval : Polynomial evaluation 
    * quantile : Empirical quantile (percentile). 
