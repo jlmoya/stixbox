@@ -12,6 +12,8 @@ stixbox (not released yet)
 	  and failed.
 	* Created ksdensity function, compatible with Matlab.
 	  This is a replacement for the removed "plotdens" function.
+	* For plotsym : clarified help page, implementation, 
+	  added examples, added unit tests.
 
 stixbox (2.1)
     * Fixed bug #1025 : qqplot had no example

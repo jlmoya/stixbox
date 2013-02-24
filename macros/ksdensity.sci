@@ -21,7 +21,7 @@ function [f,xi,u]=ksdensity(varargin)
     //   f=ksdensity(...)
     //   [f,xi]=ksdensity(...)
     //   [f,xi,u]=ksdensity(...)
-    //             
+    //
     // Parameters
     // x : a n-by-1 matrix of doubles, the data
     // xi : a npoints-by-1 matrix of doubles, the points where the density is estimated

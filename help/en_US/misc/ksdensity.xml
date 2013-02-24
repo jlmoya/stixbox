@@ -141,6 +141,34 @@ plot(xi,f,"r-");
 xtitle("Triangular Density Estimate","X","Density")
 legend(["Data","PDF estimate"]);
 
+// Set the kernel width
+X=distfun_normrnd(0,1,1000,1);
+scf();
+//
+[f,xi,u]=ksdensity(X,"width",0.1);
+subplot(2,2,1)
+histo(X,[],[],1);
+plot(xi,f,"r-");
+xtitle("width=0.1")
+//
+[f,xi,u]=ksdensity(X,"width",0.25);
+subplot(2,2,2)
+histo(X,[],[],1);
+plot(xi,f,"r-");
+xtitle("width=0.25")
+//
+[f,xi,u]=ksdensity(X,"width",0.5);
+subplot(2,2,3)
+histo(X,[],[],1);
+plot(xi,f,"r-");
+xtitle("width=0.5")
+//
+[f,xi,u]=ksdensity(X,"width",1.);
+subplot(2,2,4)
+histo(X,[],[],1);
+plot(xi,f,"r-");
+xtitle("width=1.")
+
    ]]></programlisting>
 </refsection>
 

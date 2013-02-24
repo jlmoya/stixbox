@@ -1,51 +1,150 @@
-<?xml version="1.0" encoding="iso-8859-1"?>
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" version="5.0-subset Scilab" xml:lang="en" xml:id="plotsym"><info><pubdate>Nov 2001  </pubdate></info><refnamediv><refname>plotsym</refname><refpurpose> Plot with symbols  </refpurpose></refnamediv>
-  
-  
-  
-  
-  
-  <refsynopsisdiv><title>Calling Sequence</title><synopsis>plotsym(x,y,S)
-plotsym(x,y,s,S,c,C,symsize)</synopsis></refsynopsisdiv>
-  <refsection><title>Description</title>
-  <para>
-    Plot with symbols
-    Input S is one of the following
-  </para>
-  <programlisting><![CDATA[
-   's'  square           
-          'd'  diamond
-          't'  triangle
-   'i'  inverted triangle
-   'l'  left triangle
-   'r'  right triangle
-   'c'  circle
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ *
+ * This help file was generated from plotsym.sci using help_from_sci().
+ *
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="plotsym" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:scilab="http://www.scilab.org"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+  <refnamediv>
+    <refname>plotsym</refname>
+    <refpurpose>Plot with symbols</refpurpose>
+  </refnamediv>
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   plotsym(x,y)
+   plotsym(x,y,s)
+   plotsym(x,y,s,symtable,clrtable)
+   plotsym(x,y,s,symtable,clrtable,symsize)
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>x :</term>
+      <listitem><para> a n-by-1 matrix of doubles, the x-coordinate of the data</para></listitem></varlistentry>
+   <varlistentry><term>y :</term>
+      <listitem><para> a n-by-1 matrix of doubles, the y-coordinate of the data</para></listitem></varlistentry>
+   <varlistentry><term>s :</term>
+      <listitem><para> a n-by-1 matrix of doubles, integer value, &gt;=1, the symbol of the data</para></listitem></varlistentry>
+   <varlistentry><term>symtable :</term>
+      <listitem><para> a n-by-1 matrix of string, the symbol table (default="stcidlr")</para></listitem></varlistentry>
+   <varlistentry><term>clrtable :</term>
+      <listitem><para> a n-by-1 matrix of string, the color table (default="rbgcmywk"). If a single color is given (e.g.clrtable="r"), then the same color is used for all symbols.</para></listitem></varlistentry>
+   <varlistentry><term>symsize :</term>
+      <listitem><para>  a 1-by-1 or n-by-1 matrix of doubles, integer value, the symbol sizes (default=ones(n,1)). If a scalar is given, the same size is used for all symbols.</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+Create a scatter plot with various symbols, colors and sizes.
+   </para>
+   <para>
+The argument s is vector that contains category marker that
+is plotted with symbol from text string symtable, i.e element i is
+plotted with symbol symtable(s(i)).
+   </para>
+   <para>
+symtable is a string with content:
+<screen>
+"s"  square (1)
+"t"  triangle (2)
+"c"  circle (3)
+"d"  diamond (4)
+"i"  inverted triangle (5)
+"l"  left triangle (6)
+"r"  right triangle (7)
+</screen>
+   </para>
+   <para>
+clrtable is a matrix of strings with content:
+<screen>
+"r"  red (1)
+"b"  blue (2)
+"g"  green (3)
+"c"  cyan (4)
+"m"  magenta (5)
+"y"  yellow (6)
+"w"  white (7)
+"k"  black (8)
+</screen>
+   </para>
+   <para>
+The input symsize defines the symbol size relative to the
+default size which is 1.
+It may be a scalar, which is then applied to all symbols, or a
+vector, one for each symbol.
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+m = 12;
+x = [
+distfun_normrnd(0,1,m,1)
+distfun_normrnd(2,1,m,1)
+distfun_normrnd(4,1,m,1)
+];
+y = [
+distfun_normrnd(0,1,m,1)
+distfun_normrnd(4,1,m,1)
+distfun_normrnd(3,1,m,1)
+];
+S = [
+ones(m,1)
+2*ones(m,1)
+3*ones(m,1)
+];
+// Only red squares
+scf();
+plotsym(x,y);
+xtitle("","X","Y");
+// With 3 colors, and 3 shapes
+scf();
+plotsym(x,y,S);
+xtitle("","X","Y");
+// With squares ("s"), triangles ("s"),
+// circles ("c"), in blue ("b")
+scf();
+plotsym(x,y,S,"stc","b")
+xtitle("","X","Y");
+// Change the colormap
+h=scf();
+plotsym(x,y,S);
+h.color_map=autumncolormap(3);
+
+// Set the symbol size
+scf();
+plotsym(x,y,S,[],[],0.5)
+
    ]]></programlisting>
-  <para>
-    In the longer call s is vector that contains category marker that is
-    plotted with symbol from text string S, i.e element i is plotted with
-    symbol S(s(i)), c is vector for colormarking, and C is corresponding
-    string of 'rgbcymwk' in permuted order. If C is omitted then c is
-    taken as a colour in itself. The colors may then be changed by calling
-    colormap. The input symsize defines the symbol size relative to the
-    default size which is 1. It may be a scalar, which is then applied to
-    all symbols, or a vector, one for each symbol.
-  </para>
-  <para>
-    Examples:
-  </para>
-  <programlisting><![CDATA[
-   plotsym(x,y,z,'st','rb')
-   ]]></programlisting>
-  <para>
-    Points x,y are plotted with red squares (z=1) or blue triangles (z=2).
-  </para>
-  <programlisting><![CDATA[
-   plotsym(x,y,'s',z,2)
-   ]]></programlisting>
-  <para>
-    Points x,y are plotted with squares of twice the standard size, filled
-    with colors according to value in z and current colormap.
-  </para>
-  </refsection>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Copyright (C) 2013 - Michael Baudin</member>
+   <member>Copyright (C) 2010 - DIGITEO - Michael Baudin</member>
+   <member>Copyright (C) 1993 - 1995 - Anders Holtsberg</member>
+   </simplelist>
+</refsection>
 </refentry>
