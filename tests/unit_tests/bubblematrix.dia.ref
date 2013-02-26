@@ -56,36 +56,10 @@ R=[
 0.    0.    0.    4.    1.    1.    0.    0.
 0.    0.    0.    4.    3.    1.    4.    1.
 ];
-// Print the table
-disp([["";eventLabels],[weightLabels;string(R')]])
- 
-!                  <150  150-175  175-200  >200  !
-!                                                !
-!LW_double_sculls  0     2        0        0     !
-!                                                !
-!LW_four           0     4        0        0     !
-!                                                !
-!coxswain          1     0        0        0     !
-!                                                !
-!eight             0     0        4        4     !
-!                                                !
-!four              0     0        1        3     !
-!                                                !
-!pair              0     0        1        1     !
-!                                                !
-!quad              0     0        0        4     !
-!                                                !
-!single_sculls     0     0        0        1     !
 // Set the color (2="blue"), the radius (=0.5).
 h=scf();
-m=size(R,"c")
- m  =
- 
-    8.  
-n=size(R,"r")
- n  =
- 
-    4.  
+m=size(R,"c");
+n=size(R,"r");
 bubblematrix(1:n,1:m,R,2,0.2);
 xtitle("Area=Number of Athletes","Weigth Cat.","Event")
 h.children.axes_visible=["off","off","off"];

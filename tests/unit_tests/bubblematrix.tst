@@ -55,12 +55,10 @@ R=[
 0.    0.    0.    4.    1.    1.    0.    0.
 0.    0.    0.    4.    3.    1.    4.    1.
 ];
-// Print the table
-disp([["";eventLabels],[weightLabels;string(R')]])
 // Set the color (2="blue"), the radius (=0.5).
 h=scf();
-m=size(R,"c")
-n=size(R,"r")
+m=size(R,"c");
+n=size(R,"r");
 bubblematrix(1:n,1:m,R,2,0.2);
 xtitle("Area=Number of Athletes","Weigth Cat.","Event")
 h.children.axes_visible=["off","off","off"];
