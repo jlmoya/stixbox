@@ -72,6 +72,15 @@ function plotsym(varargin)
     //
     // Any argument equal to the empty matrix [] is replaced 
     // by its default value.
+	//
+	// Caution : the symsize argument can be used to convey information, 
+	// but this might be leading to wrong results. 
+	// If this parameter is used as the radius of a circle, the area 
+	// depends on the square of the radius. 
+	// Hence, the area is a nonlinear function of the radius, 
+	// which might lead to false conclusions: larger values of the radius 
+	// leads to much larger values of the area. 
+	// To do this, please use the bubblechart function instead.
     //
     // Examples
     // m = 12;

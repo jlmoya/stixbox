@@ -92,6 +92,33 @@ It may be a scalar, which is then applied to all symbols, or a
 vector, one for each symbol.
    </para>
    <para>
+There must be at least as many symbols in <literal>symboltable</literal>
+as there are different symbols in <literal>s</literal>.
+If there are not enough symbols, the error
+   </para>
+   <para>
+<screen>
+Not enough symbols in symboltable.
+</screen>
+   </para>
+   <para>
+is produced.
+   </para>
+   <para>
+Any argument equal to the empty matrix [] is replaced
+by its default value.
+   </para>
+   <para>
+Caution : the symsize argument can be used to convey information,
+but this might be leading to wrong results.
+If this parameter is used as the radius of a circle, the area
+depends on the square of the radius.
+Hence, the area is a nonlinear function of the radius,
+which might lead to false conclusions: larger values of the radius
+leads to much larger values of the area.
+To do this, please use the bubblechart function instead.
+   </para>
+   <para>
 </para>
 </refsection>
 
@@ -131,10 +158,24 @@ xtitle("","X","Y");
 h=scf();
 plotsym(x,y,S);
 h.color_map=autumncolormap(3);
-
 // Set the symbol size
 scf();
-plotsym(x,y,S,[],[],0.5)
+plotsym(x,y,S,[],[],0.5);
+
+// Salary Survey
+// Source: Chatterjee, S. and Hadi, A. S. (1988), p. 88
+[x,txt] = getdata(3);
+scf();
+// Sex (1 = male, 0 = female)
+// Add +1, to get : 2=male, 1=female,
+// which maps to symbols.
+gender=x(:,2)+1;
+// Scale performance (from 1 to 5)
+// into a size from 0.2 to 2.
+perf=2*x(:,5)/5;
+plotsym(x(:,6),x(:,3),gender,[],[],perf);
+xtitle("Females:red square, Males:blue triangle, Size is performance",..
+"Monthly salary ($)","Number of years with the company");
 
    ]]></programlisting>
 </refsection>

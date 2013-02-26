@@ -18,7 +18,6 @@ mprintf("Working dir = %s\n",cwd);
 mprintf("Updating stixbox/misc\n");
 helpdir = fullfile(cwd,"misc");
 funmat = [
-  "gammainc"
   "quantile"
   "ksdensity"
   ];
@@ -36,6 +35,8 @@ funmat = [
   "stairs"
   "plotmatrix"
   "plotsym"
+  "bubblechart"
+  "bubblematrix"
   ];
 macrosdir = cwd +"../../macros";
 demosdir = [];

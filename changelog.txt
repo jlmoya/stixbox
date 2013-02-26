@@ -14,6 +14,7 @@ stixbox (not released yet)
 	  This is a replacement for the removed "plotdens" function.
 	* For plotsym : clarified help page, implementation, 
 	  added examples, added unit tests.
+	* Created new bubblechart, bubblematrix functions.
 
 stixbox (2.1)
     * Fixed bug #1025 : qqplot had no example
