@@ -33,7 +33,7 @@ function bubblechart(varargin)
     //
     // The radius are scaled, so that the bubbles have a radius proportionnal 
     // to maxR. 
-    // Reduce this parameter if the bubbles are too large, perhaps 
+    // Reduce this parameter if the bubbles are too large,  
     // hiding other bubbles. 
     //
     // If scale is true, then scales the circles into ellipses, 
@@ -62,7 +62,7 @@ function bubblechart(varargin)
     // in a 2D plot. 
     // But be warned that some users do not perceive the color :
     // this is "color blindness" (8% of males, 0.5% of females, 
-    // according to Wikipedia).
+    // according to Wikipedia [2]).
     //
     // One problem solved by the bubblechart function is that 
     // the area of the bubble is proportionnal to the Z value. 
@@ -73,8 +73,7 @@ function bubblechart(varargin)
     // lead to wrong conclusion. 
     //
     // Examples
-    // // Source:
-    // // https://developers.google.com/chart/interactive/docs/gallery/bubblechart
+    // // Source: [7]
     // // "Life Expectancy", "Fertility Rate", "Population"
     // data=[ 
     // 80.66, 1.67, 33739900
@@ -157,7 +156,7 @@ function bubblechart(varargin)
     // h.color_map = rainbowcolormap(3);
     // bubblechart(data,legen,-fill)
     //
-    // // http://office.microsoft.com/en-us/excel-help/creating-a-bubble-chart-HA001117076.aspx
+    // // Reference : [3]
     // data =[
     // 14 12200 15
     // 20 60000 23
@@ -170,7 +169,7 @@ function bubblechart(varargin)
     // legen=string(1:3);
     // bubblechart(data,legen)
     //
-    // // http://www.techrepublic.com/blog/msoffice/add-data-labels-to-your-excel-bubble-charts/513
+    // // Reference : [4]
     // data =[
     // 10 10 100
     // 5 5 75
@@ -202,8 +201,7 @@ function bubblechart(varargin)
     // legend(legen,"in_upper_left");
     //
     //
-    // // Source http://www.bubblechartpro.com/bubble-chart-of-americas-10-richest-colleges/
-    // // http://finance.yahoo.com/news/the-10-richest-colleges-in-america.html
+    // // Reference [5-6]
     // legen=[
     // "Harvard University"
     // "Yale University"
@@ -237,7 +235,8 @@ function bubblechart(varargin)
     // // The color is the rank
     // h=scf();
     // xtitle("Area of bubble : Number of Students Fall 2011",..
-    // "Undergraduate tuition ($Thousands)","2011 endowment funds ($ Billions)")
+    // "Undergraduate tuition ($$Thousands)",..
+    // "2011 endowment funds ($ Billions)")
     // h.color_map = rainbowcolormap(10);
     // tags=string((1:10)');
     // bubblechart(data,tags,[],4)
@@ -247,8 +246,13 @@ function bubblechart(varargin)
     // Copyright (C) 2013 - Michael Baudin
     //
     // Bibliography
-    // http://en.wikipedia.org/wiki/Bubble_chart
-    // http://en.wikipedia.org/wiki/Color_blindness
+    // [1] Bubble chart, http://en.wikipedia.org/wiki/Bubble_chart
+    // [2] Color blindness, http://en.wikipedia.org/wiki/Color_blindness
+    // [3] Creating a bubble chart, http://office.microsoft.com/en-us/excel-help/creating-a-bubble-chart-HA001117076.aspx
+    // [4] Add data labels to your Excel bubble charts, Mary Ann Richardson, 2008, http://www.techrepublic.com/blog/msoffice/add-data-labels-to-your-excel-bubble-charts/513
+    // [5] Bubble Chart of America’s 10 Richest Colleges, Posted on May 10, 2012 by George F Huhn, http://www.bubblechartpro.com/bubble-chart-of-americas-10-richest-colleges/
+    // [6] The 10 Richest Colleges in America, http://finance.yahoo.com/news/the-10-richest-colleges-in-america.html
+    // [7] Google Chart Tools, Visualization: Bubble Chart, https://developers.google.com/chart/interactive/docs/gallery/bubblechart
     // 
     function bounds=plotEllipse(x,y,a,b,fill)
         // Plot an ellipse

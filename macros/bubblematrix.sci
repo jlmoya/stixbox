@@ -46,13 +46,6 @@ function bubblematrix(varargin)
     // replaced by its default value.
     //
     // Examples
-    // // Create a matrix bubble chart
-    // n=5;
-    // R=rand(n,n);
-    // h=scf();
-    // xtitle("Random numbers [0,1]")
-    // bubblematrix(1:n,1:n,R,-2,0.5)
-    //
     // // A matrix of bubbles
     // Z = [
     // 53.    35.    34.    34.    28.    28.    19.  
@@ -64,6 +57,7 @@ function bubblematrix(varargin)
     // ];
     // X=1:6;
     // Y=1:7;
+    // // With default settings
     // scf();
     // bubblematrix(X,Y,Z);
     // // Set the color (2="blue"), the radius (=0.5).
@@ -75,9 +69,15 @@ function bubblematrix(varargin)
     // drawaxis(x=X,y=0.2,dir="d",tics="v",val=string(X))
     // // Draw Y axis
     // drawaxis(x=0.3,y=Y,dir="l",tics="v",val=string(Y))
-    // //
-    // // Reference
-    // // http://www.stat.yale.edu/Courses/1997-98/101/catdat.htm
+    //
+    // // Bubbles with random area
+    // n=5;
+    // R=distfun_unifrnd(0,1,n,n);
+    // h=scf();
+    // xtitle("Random numbers [0,1]")
+    // bubblematrix(1:n,1:n,R,-2,0.5)
+    //
+    // // Reference : [1]
     // weightLabels=["<150" "150-175" "175-200" ">200"]
     // eventLabels=[
     // "LW_double_sculls"
@@ -125,6 +125,9 @@ function bubblematrix(varargin)
     // 
     // Authors
     // Copyright (C) 2013 - Michael Baudin
+    //
+    // Bibliography
+    // [1] Categorical Data, Michelle Lacey, Yale University, Department of Statistics, http://www.stat.yale.edu/Courses/1997-98/101/catdat.htm
     // 
 
     [lhs,rhs]=argn()
