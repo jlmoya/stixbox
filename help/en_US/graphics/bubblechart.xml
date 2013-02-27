@@ -41,7 +41,7 @@
    <varlistentry><term>legen :</term>
       <listitem><para> a n-by-1 matrix of strings, the labels of each data (default legend=[])</para></listitem></varlistentry>
    <varlistentry><term>fill :</term>
-      <listitem><para> a 1-by-1 or n-by-1 matrix of doubles, integer value, the color (default fill=1:n)</para></listitem></varlistentry>
+      <listitem><para> a 1-by-1 or n-by-1 matrix of doubles, integer value, the color (default fill=2)</para></listitem></varlistentry>
    <varlistentry><term>maxR :</term>
       <listitem><para> a 1-by-1 matrix of doubles, positive, the maximum radius (default maxR=1)</para></listitem></varlistentry>
    <varlistentry><term>scale :</term>
@@ -62,7 +62,7 @@ proportionnal to z.
    <para>
 The radius are scaled, so that the bubbles have a radius proportionnal
 to maxR.
-Reduce this parameter if the bubbles are too large, perhaps
+Reduce this parameter if the bubbles are too large,
 hiding other bubbles.
    </para>
    <para>
@@ -167,7 +167,7 @@ bubblechart(data,legen,1:10)
 h=scf();
 h.color_map = rainbowcolormap(10);
 xtitle("","Life Expectancy", "Fertility Rate")
-bubblechart(data)
+bubblechart(data,[],1:10)
 legend(legen,"in_upper_right");
 
 // Change the color depending on the world zone
@@ -231,16 +231,15 @@ h=scf();
 xtitle("Salary Study","Years with Firm",...
 "% Salary Increase");
 h.color_map = rainbowcolormap(6);
-bubblechart(data,legen)
+bubblechart(data,legen,1:6)
 //
 // With a separate legend
 h=scf();
 xtitle("Salary Study","Years with Firm",...
 "% Salary Increase");
 h.color_map = rainbowcolormap(6);
-bubblechart(data)
+bubblechart(data,[],1:6)
 legend(legen,"in_upper_left");
-
 
 // Reference [5-6]
 legen=[
@@ -276,11 +275,11 @@ data(:,3)=data(:,3)/1.e3;
 // The color is the rank
 h=scf();
 xtitle("Area of bubble : Number of Students Fall 2011",..
-"Undergraduate tuition ($$Thousands)",..
+"Undergraduate tuition ($ Thousands)",..
 "2011 endowment funds ($ Billions)")
 h.color_map = rainbowcolormap(10);
 tags=string((1:10)');
-bubblechart(data,tags,[],4)
+bubblechart(data,tags,1:10,4)
 legend(tags+":"+legen,"in_upper_left");
 
    ]]></programlisting>

@@ -19,7 +19,7 @@ function bubblechart(varargin)
     // Parameters
     //   data : a n-by-3 matrix of doubles, the X, Y and Z data
     //   legen : a n-by-1 matrix of strings, the labels of each data (default legend=[])
-    //   fill : a 1-by-1 or n-by-1 matrix of doubles, integer value, the color (default fill=1:n)
+    //   fill : a 1-by-1 or n-by-1 matrix of doubles, integer value, the color (default fill=2)
     //   maxR : a 1-by-1 matrix of doubles, positive, the maximum radius (default maxR=1)
     //   scale : a boolean, set to %f to disable scaling (default scale=%t)
     //
@@ -126,7 +126,7 @@ function bubblechart(varargin)
     // h=scf();
     // h.color_map = rainbowcolormap(10);
     // xtitle("","Life Expectancy", "Fertility Rate")
-    // bubblechart(data)
+    // bubblechart(data,[],1:10)
     // legend(legen,"in_upper_right");
     //
     // // Change the color depending on the world zone
@@ -190,16 +190,15 @@ function bubblechart(varargin)
     // xtitle("Salary Study","Years with Firm",...
     // "% Salary Increase");
     // h.color_map = rainbowcolormap(6);
-    // bubblechart(data,legen)
+    // bubblechart(data,legen,1:6)
     // //
     // // With a separate legend
     // h=scf();
     // xtitle("Salary Study","Years with Firm",...
     // "% Salary Increase");
     // h.color_map = rainbowcolormap(6);
-    // bubblechart(data)
+    // bubblechart(data,[],1:6)
     // legend(legen,"in_upper_left");
-    //
     //
     // // Reference [5-6]
     // legen=[
@@ -235,11 +234,11 @@ function bubblechart(varargin)
     // // The color is the rank
     // h=scf();
     // xtitle("Area of bubble : Number of Students Fall 2011",..
-    // "Undergraduate tuition ($$Thousands)",..
+    // "Undergraduate tuition ($ Thousands)",..
     // "2011 endowment funds ($ Billions)")
     // h.color_map = rainbowcolormap(10);
     // tags=string((1:10)');
-    // bubblechart(data,tags,[],4)
+    // bubblechart(data,tags,1:10,4)
     // legend(tags+":"+legen,"in_upper_left");
     // 
     // Authors
@@ -310,7 +309,7 @@ function bubblechart(varargin)
     data = varargin ( 1 )
     n=size(data,"r")
     legen = apifun_argindefault(varargin,2,[])
-    fill = apifun_argindefault(varargin,3,1:n)
+    fill = apifun_argindefault(varargin,3,2)
     maxR = apifun_argindefault(varargin,4,1)
     scale = apifun_argindefault(varargin,5,%t)
     //

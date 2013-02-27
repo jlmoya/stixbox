@@ -42,7 +42,7 @@
    <varlistentry><term>Z :</term>
       <listitem><para> a nx-by-ny matrix of doubles, the Z coordinates</para></listitem></varlistentry>
    <varlistentry><term>fill :</term>
-      <listitem><para> a 1-by-1 or n-by-1 matrix of doubles, integer value, the color (default fill=1:n)</para></listitem></varlistentry>
+      <listitem><para> a 1-by-1 or n-by-1 matrix of doubles, integer value, the color (default fill=2)</para></listitem></varlistentry>
    <varlistentry><term>maxR :</term>
       <listitem><para> a 1-by-1 matrix of doubles, positive, the maximum radius (default maxR=1)</para></listitem></varlistentry>
    <varlistentry><term>scale :</term>
@@ -84,13 +84,6 @@ replaced by its default value.
 <refsection>
    <title>Examples</title>
    <programlisting role="example"><![CDATA[
-// Create a matrix bubble chart
-n=5;
-R=rand(n,n);
-h=scf();
-xtitle("Random numbers [0,1]")
-bubblematrix(1:n,1:n,R,-2,0.5)
-
 // A matrix of bubbles
 Z = [
 53.    35.    34.    34.    28.    28.    19.
@@ -102,6 +95,7 @@ Z = [
 ];
 X=1:6;
 Y=1:7;
+// With default settings
 scf();
 bubblematrix(X,Y,Z);
 // Set the color (2="blue"), the radius (=0.5).
@@ -113,9 +107,15 @@ h.children.axes_visible=["off","off","off"];
 drawaxis(x=X,y=0.2,dir="d",tics="v",val=string(X))
 // Draw Y axis
 drawaxis(x=0.3,y=Y,dir="l",tics="v",val=string(Y))
-//
-// Reference
-// http://www.stat.yale.edu/Courses/1997-98/101/catdat.htm
+
+// Bubbles with random area
+n=5;
+R=distfun_unifrnd(0,1,n,n);
+h=scf();
+xtitle("Random numbers [0,1]")
+bubblematrix(1:n,1:n,R,-2,0.5)
+
+// Reference : [1]
 weightLabels=["<150" "150-175" "175-200" ">200"]
 eventLabels=[
 "LW_double_sculls"
@@ -169,5 +169,10 @@ xtitle("Area: z=cos(x)sin(y), blue:z>0, green:z<0","x","y")
    <simplelist type="vert">
    <member>Copyright (C) 2013 - Michael Baudin</member>
    </simplelist>
+</refsection>
+
+<refsection>
+   <title>Bibliography</title>
+   <para>[1] Categorical Data, Michelle Lacey, Yale University, Department of Statistics, http://www.stat.yale.edu/Courses/1997-98/101/catdat.htm</para>
 </refsection>
 </refentry>
