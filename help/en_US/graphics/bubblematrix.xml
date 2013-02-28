@@ -42,7 +42,7 @@
    <varlistentry><term>Z :</term>
       <listitem><para> a nx-by-ny matrix of doubles, the Z coordinates</para></listitem></varlistentry>
    <varlistentry><term>fill :</term>
-      <listitem><para> a 1-by-1 or n-by-1 matrix of doubles, integer value, the color (default fill=2)</para></listitem></varlistentry>
+      <listitem><para> a 1-by-1 or n-by-1 matrix of doubles, integer value, the color (default fill=4)</para></listitem></varlistentry>
    <varlistentry><term>maxR :</term>
       <listitem><para> a 1-by-1 matrix of doubles, positive, the maximum radius (default maxR=1)</para></listitem></varlistentry>
    <varlistentry><term>scale :</term>

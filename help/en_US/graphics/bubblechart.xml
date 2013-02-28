@@ -41,7 +41,7 @@
    <varlistentry><term>legen :</term>
       <listitem><para> a n-by-1 matrix of strings, the labels of each data (default legend=[])</para></listitem></varlistentry>
    <varlistentry><term>fill :</term>
-      <listitem><para> a 1-by-1 or n-by-1 matrix of doubles, integer value, the color (default fill=2)</para></listitem></varlistentry>
+      <listitem><para> a 1-by-1 or n-by-1 matrix of doubles, integer value, the color (default fill=4)</para></listitem></varlistentry>
    <varlistentry><term>maxR :</term>
       <listitem><para> a 1-by-1 matrix of doubles, positive, the maximum radius (default maxR=1)</para></listitem></varlistentry>
    <varlistentry><term>scale :</term>
@@ -92,7 +92,7 @@ area has a larger Z-value, without a possibility
 of confusion.
    </para>
    <para>
-Moreover, if the color is used, a 4D data can be presented
+If the color is used, a 4D data can be presented
 in a 2D plot.
 But be warned that some users do not perceive the color :
 this is "color blindness" (8% of males, 0.5% of females,
@@ -106,6 +106,13 @@ and the data.
 If, instead, the radius was used, then the relationship
 between the area and Z would be nonlinear, which can potentially
 lead to wrong conclusion.
+   </para>
+   <para>
+A potential problem with bubble charts is that they
+consume a significant amount of ink when we print them.
+This is why the default value of the fill argument was
+chosen to be as nice as possible, with a reasonable
+level of ink.
    </para>
    <para>
 </para>

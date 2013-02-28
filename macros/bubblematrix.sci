@@ -19,7 +19,7 @@ function bubblematrix(varargin)
     //   X : a nx-by-1 or 1-by-nx matrix of doubles, the X coordinates
     //   Y : a ny-by-1 or 1-by-ny matrix of doubles, the Y coordinates
     //   Z : a nx-by-ny matrix of doubles, the Z coordinates
-    //   fill : a 1-by-1 or n-by-1 matrix of doubles, integer value, the color (default fill=2)
+    //   fill : a 1-by-1 or n-by-1 matrix of doubles, integer value, the color (default fill=4)
     //   maxR : a 1-by-1 matrix of doubles, positive, the maximum radius (default maxR=1)
     //   scale : a boolean, set to %f to disable scaling (default scale=%t)
     //
@@ -139,7 +139,7 @@ function bubblematrix(varargin)
     Z = varargin ( 3 )
     nx=size(Z,"r")
     ny=size(Z,"c")
-    fill = apifun_argindefault(varargin,4,2)
+    fill = apifun_argindefault(varargin,4,4)
     maxR = apifun_argindefault(varargin,5,1)
     scale = apifun_argindefault(varargin,6,%t)
     //

@@ -19,7 +19,7 @@ function bubblechart(varargin)
     // Parameters
     //   data : a n-by-3 matrix of doubles, the X, Y and Z data
     //   legen : a n-by-1 matrix of strings, the labels of each data (default legend=[])
-    //   fill : a 1-by-1 or n-by-1 matrix of doubles, integer value, the color (default fill=2)
+    //   fill : a 1-by-1 or n-by-1 matrix of doubles, integer value, the color (default fill=4)
     //   maxR : a 1-by-1 matrix of doubles, positive, the maximum radius (default maxR=1)
     //   scale : a boolean, set to %f to disable scaling (default scale=%t)
     //
@@ -58,7 +58,7 @@ function bubblechart(varargin)
     // area has a larger Z-value, without a possibility 
     // of confusion.
     //
-    // Moreover, if the color is used, a 4D data can be presented 
+    // If the color is used, a 4D data can be presented 
     // in a 2D plot. 
     // But be warned that some users do not perceive the color :
     // this is "color blindness" (8% of males, 0.5% of females, 
@@ -71,6 +71,12 @@ function bubblechart(varargin)
     // If, instead, the radius was used, then the relationship 
     // between the area and Z would be nonlinear, which can potentially 
     // lead to wrong conclusion. 
+    //
+    // A potential problem with bubble charts is that they 
+    // consume a significant amount of ink when we print them. 
+    // This is why the default value of the fill argument was 
+    // chosen to be as nice as possible, with a reasonable 
+    // level of ink.
     //
     // Examples
     // // Source: [7]
@@ -309,7 +315,7 @@ function bubblechart(varargin)
     data = varargin ( 1 )
     n=size(data,"r")
     legen = apifun_argindefault(varargin,2,[])
-    fill = apifun_argindefault(varargin,3,2)
+    fill = apifun_argindefault(varargin,3,4)
     maxR = apifun_argindefault(varargin,4,1)
     scale = apifun_argindefault(varargin,5,%t)
     //
