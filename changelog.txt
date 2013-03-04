@@ -15,6 +15,26 @@ stixbox (not released yet)
 	* For plotsym : clarified help page, implementation, 
 	  added examples, added unit tests.
 	* Created new bubblechart, bubblematrix functions.
+	* Created a "Polynomials" section.
+	  Added examples to polyfit.
+	  Added examples to polyval.
+	* Changed implementation of polyval to better handle 
+	  ill-conditionned matrices, so that we can have a workaround 
+	  for bug : http://bugzilla.scilab.org/show_bug.cgi?id=9196
+	  We use the linalg module, and the linalg_dgesv function.
+	* Changed order of powers p in the argument of polyfit, 
+	  in order to 
+	   * make the call consistent with polyeval, 
+	   * make the function compatible with Matlab.
+	  This breaks the backward compatibility. 
+	  To update your code, please replace :
+	  
+p = polyfit(x,y,n)
+
+with 
+
+p = polyfit(x,y,n)
+p=p($:-1:1)
 
 stixbox (2.1)
     * Fixed bug #1025 : qqplot had no example

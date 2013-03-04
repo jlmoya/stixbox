@@ -53,4 +53,16 @@ macrosdir = cwd +"../../macros";
 demosdir = [];
 modulename = "stixbox";
 helptbx_helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename , %t );
+//
+// Generate the polynomials help
+mprintf("Updating stixbox/polynomials\n");
+helpdir = fullfile(cwd,"polynomials");
+funmat = [
+  "polyfit"
+  "polyval"
+  ];
+macrosdir = cwd +"../../macros";
+demosdir = [];
+modulename = "stixbox";
+helptbx_helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename , %t );
 

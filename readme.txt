@@ -39,12 +39,13 @@ Features
    * covboot : Bootstrap estimate of the variance of a parameter estimate 
    * covjack : Jackknife estimate of the variance of a parameter estimate 
    * ksdensity : Kernel smoothing density estimate
-   * polyfit : Polynomial curve fitting 
-   * polyval : Polynomial evaluation 
    * quantile : Empirical quantile (percentile). 
    * rboot : Simulate a bootstrap resample from a sample 
    * stdboot : Bootstrap estimate of the parameter standard deviation 
    * stdjack : Jackknife estimate of the standard deviation of a parameter estimate 
+ * Polynomials
+   * polyfit : Polynomial curve fitting 
+   * polyval : Polynomial evaluation 
  * Tests, confidence intervals and model estimation
    * ciquant : Nonparametric confidence interval for quantile 
    * cmpmod : Compare linear submodel versus larger one 
@@ -63,6 +64,7 @@ Dependencies
  * This module depends on the "apifun" module.
  * This module depends on the "helptbx" module.
  * This module depends on the "distfun" module (v>=0.6).
+ * This module depends on the "linalg" module (v>=0.3.1).
 
 TODO
 -----
