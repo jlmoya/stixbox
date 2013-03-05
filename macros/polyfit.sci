@@ -107,6 +107,7 @@ function [p,S] = polyfit(x,y,n)
     // [1] http://en.wikipedia.org/wiki/Polynomial_interpolation
     // [2] USA population : Population: 1790 to 1990, http://www.census.gov/population/censusdata/table-4.pdf
     // [3] http://www.mathworks.fr/fr/help/matlab/data_analysis/programmatic-fitting.html
+    // [4] Numerical Computing with MATLAB, Cleve Moler, 2004
     // 
 
     [lhs,rhs]=argn()

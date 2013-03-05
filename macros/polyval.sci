@@ -54,6 +54,48 @@ function [y,delta]=polyval(varargin)
     // x=matrix(x,3,4)
     // f=polyval(p,x)
     // y=sin(x)
+    //
+    // // Evaluate 95% confidence bounds, 
+    // // i.e. +/- 2*delta
+    // // Source: [1,2]
+    // cdate=(1790:10:1990)';
+    // pop=[
+    //     3.929214   
+    //     5.308483   
+    //     7.239881   
+    //     9.638453   
+    //     12.860702  
+    //     17.063353  
+    //     23.191876  
+    //     31.443321  
+    //     38.558371  
+    //     50.189209  
+    //     62.979766  
+    //     76.212168  
+    //     92.228496  
+    //     106.02154  
+    //     123.20262  
+    //     132.16457  
+    //     151.3258   
+    //     179.32317  
+    //     203.30203  
+    //     226.5422   
+    //     248.70987  
+    //  ];
+    // scf();
+    // plot(cdate,pop,"+")
+    // // Calculate fit parameters
+    // [p,S] = polyfit(cdate,pop,2);
+    // // Evaluate the fit and the prediction error estimate (delta)
+    // [pop_fit,delta] = polyval(p,cdate,S);
+    // // Plot the data, the fit, and the confidence bounds
+    // plot(cdate,pop_fit,"g-")
+    // plot(cdate,pop_fit+2*delta,"r:")
+    // plot(cdate,pop_fit-2*delta,"r:")
+    // // Annotate the plot
+    // xlabel("Census Year");
+    // ylabel("Population (millions)");
+    // title("Quadratic Polynomial Fit with Confidence Bounds")
     // 
     // Authors
     // Copyright (C) 2013 - Michael Baudin
@@ -61,7 +103,9 @@ function [y,delta]=polyval(varargin)
     // Copyright (C) 1993 - 1995 - Anders Holtsberg
     //
     // Bibliography
-    // http://en.wikipedia.org/wiki/Polynomial_interpolation
+    // [1] http://en.wikipedia.org/wiki/Polynomial_interpolation
+    // [2] http://www.mathworks.fr/fr/help/matlab/data_analysis/programmatic-fitting.html
+    // [3] Numerical Computing with MATLAB, Cleve Moler, 2004
     // 
 
     [lhs,rhs]=argn()
@@ -129,17 +173,20 @@ function [y,delta]=polyval(varargin)
         for j = nc-1:-1:1
             V(:,j) = x .* V(:,j+1);
         end
-        E = V/R;
+        // Workaround for bug #9196
+        // http://bugzilla.scilab.org/show_bug.cgi?id=9196
+        // E = V/R;
+        E = linalg_dgesv(R',V')'
         if nc==1 then
             e = sqrt(1+E .* E);
         else
-            e = sqrt(1+sum(E .* E','m')');
+            e = sqrt(1+sum(E.^2,"c")');
         end
         if degreef==0 then
             warning(msprintf(gettext("%s: zero degrees of freedom implies infinite error bounds."),"polyval"));
             delta = %inf*e;
         else
-            delta = normr/sqrt(degreef)*e;
+            delta = e*normr/sqrt(degreef)
         end
         delta = matrix(delta,m,n);
     end

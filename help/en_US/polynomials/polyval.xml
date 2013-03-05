@@ -91,6 +91,48 @@ x=matrix(x,3,4)
 f=polyval(p,x)
 y=sin(x)
 
+// Evaluate 95% confidence bounds,
+// i.e. +/- 2*delta
+// Source: [1,2]
+cdate=(1790:10:1990)';
+pop=[
+3.929214
+5.308483
+7.239881
+9.638453
+12.860702
+17.063353
+23.191876
+31.443321
+38.558371
+50.189209
+62.979766
+76.212168
+92.228496
+106.02154
+123.20262
+132.16457
+151.3258
+179.32317
+203.30203
+226.5422
+248.70987
+];
+scf();
+plot(cdate,pop,"+")
+// Calculate fit parameters
+[p,S] = polyfit(cdate,pop,2);
+// Evaluate the fit and the prediction error estimate (delta)
+[pop_fit,delta] = polyval(p,cdate,S);
+// Plot the data, the fit, and the confidence bounds
+plot(cdate,pop_fit,"g-")
+plot(cdate,pop_fit+2*delta,"r:")
+plot(cdate,pop_fit-2*delta,"r:")
+// Annotate the plot
+xlabel("Census Year");
+ylabel("Population (millions)");
+title("Quadratic Polynomial Fit with Confidence Bounds")
+
    ]]></programlisting>
 </refsection>
 
@@ -105,6 +147,8 @@ y=sin(x)
 
 <refsection>
    <title>Bibliography</title>
-   <para>http://en.wikipedia.org/wiki/Polynomial_interpolation</para>
+   <para>[1] http://en.wikipedia.org/wiki/Polynomial_interpolation</para>
+   <para>[2] http://www.mathworks.fr/fr/help/matlab/data_analysis/programmatic-fitting.html</para>
+   <para>[3] Numerical Computing with MATLAB, Cleve Moler, 2004</para>
 </refsection>
 </refentry>

@@ -150,5 +150,6 @@ xtitle("","Census Year","Population (millions)");
    <para>[1] http://en.wikipedia.org/wiki/Polynomial_interpolation</para>
    <para>[2] USA population : Population: 1790 to 1990, http://www.census.gov/population/censusdata/table-4.pdf</para>
    <para>[3] http://www.mathworks.fr/fr/help/matlab/data_analysis/programmatic-fitting.html</para>
+   <para>[4] Numerical Computing with MATLAB, Cleve Moler, 2004</para>
 </refsection>
 </refentry>
