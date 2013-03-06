@@ -65,6 +65,7 @@ Dependencies
  * This module depends on the "helptbx" module.
  * This module depends on the "distfun" module (v>=0.6).
  * This module depends on the "linalg" module (v>=0.3.1).
+ * This module depends on the "makematrix" module (v>=0.4)
 
 TODO
 -----

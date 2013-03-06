@@ -132,11 +132,9 @@ function [p,S] = polyfit(x,y,n)
     x=x(:)
     y=y(:)
     //
-    vander = zeros(nx,n+1);
-    vander(:,n+1) = ones(nx,1);
-    for j = n:-1:1,
-        vander(:,j) = x.*vander(:,j+1);
-    end
+    vander=makematrix_vandermonde(x,n+1)
+    // Reverse the columns
+    vander=vander(:,$:-1:1)
     [Q,R] = qr(vander,"e");
     Q = Q(:,1:size(R,2))
     R = R(1:size(R,2),:)
