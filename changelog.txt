@@ -40,6 +40,7 @@ p=p($:-1:1)
 
     * Fixed computation of confidence bound in polyval. 
 	  Added an example and a unit test of confidence interval.
+	* polyfit : computed Vandermonde matrix from makematrix.
 
 stixbox (2.1)
     * Fixed bug #1025 : qqplot had no example
