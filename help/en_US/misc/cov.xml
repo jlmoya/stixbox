@@ -88,6 +88,9 @@ Cov(X,Y)=E((X-E(X))(Y-E(Y))^T)
 where E is the expectation.
    </para>
    <para>
+This function is compatible with Matlab.
+   </para>
+   <para>
 </para>
 </refsection>
 

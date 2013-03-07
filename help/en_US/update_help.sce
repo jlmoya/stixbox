@@ -19,6 +19,7 @@ mprintf("Updating stixbox/misc\n");
 helpdir = fullfile(cwd,"misc");
 funmat = [
   "cov"
+  "corrcoef"
   "quantile"
   "ksdensity"
   ];
