@@ -42,6 +42,7 @@ function plotmatrix(varargin)
     // If only X is specified, plots the columns of X versus the columns of X, 
     // and replaces the diagonal with histograms. 
     // This creates a square matrix of plots with ninput columns and ninput rows.
+    // The plotmatrix function is partly compatible with Matlab.
     //
     // Examples
     // // Example 1

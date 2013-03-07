@@ -48,6 +48,8 @@ function R=corrcoef(varargin)
     //
     // for i,j=1,2,...,nbvar.
     //
+    // The corrcoef function is compatible with Matlab.
+    //
     // Examples
     // // Source : [1], Example 2.6a
     // x = [24.2;22.7;30.5;28.6;25.5;32;28.6;26.5;25.3;26;24.4;24.8;20.6;..

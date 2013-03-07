@@ -57,6 +57,9 @@ An extrapolation of this line below the first and over the third
 quantile is performed, and plot as a red dotted line.
    </para>
    <para>
+The qqplot function is partly compatible with Matlab.
+   </para>
+   <para>
 </para>
 </refsection>
 

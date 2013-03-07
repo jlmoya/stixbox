@@ -45,6 +45,8 @@ p=p($:-1:1)
 	  Added examples in the help page.
 	  Added a unit test.
 	  cov is now compatible with Matlab.
+	* Created new corrcoef function.
+	  corrcoef is compatible with Matlab.
 
 stixbox (2.1)
     * Fixed bug #1025 : qqplot had no example

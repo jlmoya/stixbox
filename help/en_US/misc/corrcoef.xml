@@ -79,6 +79,9 @@ R(i,j) = \frac{C(i,j)}{\sqrt{C(i,i)C(j,j)}}
 for i,j=1,2,...,nbvar.
    </para>
    <para>
+The corrcoef function is compatible with Matlab.
+   </para>
+   <para>
 </para>
 </refsection>
 
@@ -111,6 +114,25 @@ R = corrcoef ( x , y )
 // between the variables
 scf();
 plot(x,y,"bo")
+
+// See with one argument
+[X,txt] = getdata(1);
+R=corrcoef(X)
+expected=[
+1.           0.4615668    0.6934031
+0.4615668    1.           0.3544662
+0.6934031    0.3544662    1.
+];
+
+// Compute a correlation matrix
+// X is uncorrelated
+X = distfun_normrnd(0,1,30,4);
+// Put some correlation
+X(:,4) = sum(X,"c");
+R=corrcoef(X)
+// See that X4 is correlated with other Xi,
+// since the 4th column and 4th row have higher
+// values.
 
    ]]></programlisting>
 </refsection>

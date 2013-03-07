@@ -31,6 +31,8 @@ function qqplot(x,y,ps)
     // An extrapolation of this line below the first and over the third
     // quantile is performed, and plot as a red dotted line.
     //
+    // The qqplot function is partly compatible with Matlab.
+    //
     // Examples
     // // Experiment A
     // x = distfun_poissrnd(10,100,1);
