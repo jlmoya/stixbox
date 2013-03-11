@@ -370,7 +370,7 @@ function [B,bint,r,rint,stats,fullstats] = regres(varargin)
     // F statistics
     fullstats.F = fullstats.RegressionMean/fullstats.ResidualMean
     // Compute the p-value
-    [ignored,Q]=cdff("PQ",fullstats.F,n,m-n-1)
+    Q=distfun_fcdf(fullstats.F,n,m-n-1,%f)
     fullstats.pval = Q
     // The covariance matrix : C
     // CC is mathematically equal to inv(X'*X)
@@ -384,9 +384,8 @@ function [B,bint,r,rint,stats,fullstats] = regres(varargin)
     fullstats.R2 = 1-fullstats.ResidualSS/SYY
     // Compute 100*(1-level) confidence interval
     level = 0.05
-    P = 1-level/2
     Q = level/2
-    T=cdft("T",m-n-1,P,Q)
+    T=distfun_tinv(Q,m-n-1,%f)
     Bsig = T*sqrt (C)
     bint(:,1) = B-Bsig
     bint(:,2) = B+Bsig
