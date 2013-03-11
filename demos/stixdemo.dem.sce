@@ -124,24 +124,6 @@ Imb = Imb
 
 halt()
 
-disp("================= LINEAR REGRESSION ======================")
-// 
-disp("A standard linear regression looks like this.")
-
-X = rand(30,1,"n");
-Y = 2+3*X+rand(30,1,"n");
-clf();
-linreg(Y,X);
-ax=gca();ax.grid=[1 1];
-
-halt()
-
-// Strike any key to continue.
-disp("You may identify observations here too.")
-disp("Click with the mouse. End with middle button.")
- 
-identify(X,Y,1)
-
 disp("==========================================================")
 disp("DATA MATERIALS")
 //

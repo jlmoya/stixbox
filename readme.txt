@@ -20,8 +20,6 @@ Features
  * Graphics
    * histo : plot a histogram 
    * identify : Identify points on a plot by clicking with the mouse 
-   * linreg : Linear or polynomial regression 
-   * pairs : Pairwise scatter plots 
    * plotsym : Plot with symbols 
    * plotmatrix : Plot an X vx Y scatter plot matrix
    * qqnorm : Normal probability paper 
@@ -40,6 +38,8 @@ Features
    * covjack : Jackknife estimate of the variance of a parameter estimate 
    * ksdensity : Kernel smoothing density estimate
    * quantile : Empirical quantile (percentile). 
+   * regres : Multiple linear regression
+   * regresprint : Print linear regression
    * rboot : Simulate a bootstrap resample from a sample 
    * stdboot : Bootstrap estimate of the parameter standard deviation 
    * stdjack : Jackknife estimate of the standard deviation of a parameter estimate 
