@@ -22,6 +22,8 @@ funmat = [
   "corrcoef"
   "quantile"
   "ksdensity"
+  "regres"
+  "regresprint"
   ];
 macrosdir = cwd +"../../macros";
 demosdir = [];

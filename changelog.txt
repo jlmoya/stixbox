@@ -53,6 +53,38 @@ p=p($:-1:1)
 	  The stairs(y) calling sequence is available.
 	  Added a unit test.
 	  Added several examples in the help page.
+	* Added the regres function, which performs multiple linear 
+	  regression. 
+	  This function is compatible with Matlab. 
+	  This function is similar to the "lm" function in R.
+	  The regres function was first available in the scidoe module. 
+	  The "regres" function name was chosen because "regress" 
+      already exists in Scilab, but Scilab's "regress" is not Matlab-compatible, 
+	  and has much less features.
+	* Added the regresprint function, which prints the 
+	  analysis of variance table.
+	  This function is similar to the "anova" function in R.
+	* Removed the linreg function. 
+	  This was done for the following reasons:
+	  * linreg did not work.
+	  * linreg was not compatible with Matlab.
+	  * linreg had no examples in the help page.
+	  * linreg had poorly documented input arguments.
+	  * linreg had no unit tests.
+	  * linreg did both graphics and computations, which was  
+	    a poor design choice.
+      * linreg was univariate, while regress is multivariate.
+	To update your legacy code, please replace:
+
+linreg(Y,X)
+
+with
+
+B = scidoe_regress(Y,[ones(X),X]);
+plot(X,B(1)*ones(X)+B(2)*X,"r-")
+
+    But this is unlikely, since linreg did not work (at least, 
+	the demo did not).
 
 stixbox (2.1)
     * Fixed bug #1025 : qqplot had no example
