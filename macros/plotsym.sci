@@ -32,7 +32,7 @@ function plotsym(varargin)
     //  is plotted with symbol from text string symtable, i.e element i is
     //  plotted with symbol symtable(s(i)).
     //
-    // symtable is a string with content:
+    // <literal>symtable</literal> is a string with content:
     // <screen> 
     //  "s"  square (1)
     //  "t"  triangle (2)
@@ -43,7 +43,7 @@ function plotsym(varargin)
     //  "r"  right triangle (7)
     // </screen> 
     //
-    // clrtable is a matrix of strings with content:
+    // <literal>clrtable</literal> is a matrix of strings with content:
     // <screen> 
     //  "r"  red (1)
     //  "b"  blue (2)
@@ -55,7 +55,7 @@ function plotsym(varargin)
     //  "k"  black (8)
     // </screen> 
     // 
-    // The input symsize defines the symbol size relative to the 
+    // The input <literal>symsize</literal> defines the symbol size relative to the 
     // default size which is 1.
     // It may be a scalar, which is then applied to all symbols, or a
     // vector, one for each symbol. 
