@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ *
+ * This help file was generated from ciboot.sci using help_from_sci().
+ *
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="ciboot" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:scilab="http://www.scilab.org"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+  <refnamediv>
+    <refname>ciboot</refname>
+    <refpurpose>Bootstrap confidence intervals</refpurpose>
+  </refnamediv>
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   ci = ciboot(x,'T',method,C,B)
+   [ci,y] = ciboot(x,'T',method,C,B)
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>x :</term>
+      <listitem><para> a matrix of doubles</para></listitem></varlistentry>
+   <varlistentry><term>"T" :</term>
+      <listitem><para> a function</para></listitem></varlistentry>
+   <varlistentry><term>method :</term>
+      <listitem><para> a 1-by-1 matrix of doubles, integer, the method to use. Available methods are 1,2,3,4,5,6 (default method=5). See below for details.</para></listitem></varlistentry>
+   <varlistentry><term>C :</term>
+      <listitem><para> a 1-by-1 matrix of doubles, the confidence level (default C=0.9)</para></listitem></varlistentry>
+   <varlistentry><term>B :</term>
+      <listitem><para> a 1-by-1 matrix of doubles, the number of bootstrap resamples (default B depends on the method)</para></listitem></varlistentry>
+   <varlistentry><term>ci :</term>
+      <listitem><para> a m-by-3 matrix of doubles, the confidence interval for the parameter estimate. ci(:,1) is the lower bound, ci(:,2) is the estimate, ci(:,3) is the upper bound. Each row in ci represents a component of the parameter estimate.</para></listitem></varlistentry>
+   <varlistentry><term>y :</term>
+      <listitem><para> a m-by-B matrix of doubles, the parameter estimates of the resamples</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+Compute a bootstrap confidence interval for T(X) with level
+C.
+   </para>
+   <para>
+The available values of <literal>method</literal> are the following.
+For each method, we indicate the default value of B.
+   </para>
+   <para>
+<itemizedlist>
+<listitem><para>
+method=1.  Normal approximation (std is bootstrap).
+Default B=500.
+</para></listitem>
+<listitem><para>
+method=2.  Simple bootstrap principle (bad, don't use).
+Default B=500.
+</para></listitem>
+<listitem><para>
+method=3.  Studentized, std is computed via jackknife (If T is
+"mean" this done the fast way via the <literal>test1b</literal>).
+Default B=200.
+</para></listitem>
+<listitem><para>
+method=4.  Studentized, std is 30 samples' bootstrap.
+Default B=200.
+</para></listitem>
+<listitem><para>
+method=5.  Efron's percentile method (default).
+Default B=500.
+</para></listitem>
+<listitem><para>
+method=6.  Efron's percentile method with bias correction (BC).
+Default B=500.
+</para></listitem>
+</itemizedlist>
+   </para>
+   <para>
+Often T(X) is a single number (e.g. the mean) but it may also
+be a vector or a even a matrix (e.g. the covariance matrix).
+Every row of the result ci is of the form
+<screen>
+[LeftLimit, PointEstimate, RightLimit]
+</screen>
+and the corresponding element of T(X) is found by noting
+that
+<screen>
+t = T(X);
+t = t(:);
+</screen>
+is used in the routine.
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+// Estimate a 90% confidence interval for the empirical
+// standard deviation
+n = 20;
+Y=distfun_chi2rnd(3,n,1);
+U=distfun_unifrnd(0,1,n,1);
+X = Y+3*U;
+s=stdev(X)
+ci=ciboot(X,"stdev")
+[ci,y] = ciboot(X,"stdev",[],0.9,1000);
+size(y)
+
+X = distfun_unifrnd(0,1,13,2)
+// Estimate the covariance
+C = cov(X)
+// Estimate a 90% confidence interval
+ci = ciboot(X,"cov")
+
+// Test all methods
+n = 20;
+X=distfun_chi2rnd(3,n,1);
+ci=ciboot(X,"mean",1)
+ci=ciboot(X,"mean",2)
+ci=ciboot(X,"mean",3)
+ci=ciboot(X,"mean",4)
+ci=ciboot(X,"mean",5)
+ci=ciboot(X,"mean",6)
+
+   ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>See also</title>
+   <simplelist type="inline">
+   <member><link linkend="stdboot">stdboot</link></member>
+   <member><link linkend="stdjack">stdjack</link></member>
+   </simplelist>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Copyright (C) 2013 - Michael Baudin</member>
+   <member>Copyright (C) 2010 - DIGITEO - Michael Baudin</member>
+   <member>Copyright (C) 1993 - 1995 - Anders Holtsberg</member>
+   </simplelist>
+</refsection>
+</refentry>

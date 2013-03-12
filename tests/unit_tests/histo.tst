@@ -44,8 +44,8 @@ clf();
 histo(x,[],[],[],2);
 clf(); 
 histo(x,[],[],[],3);
-
 //
-X = rand(100,1);
+X = distfun_unifrnd(0,1,100,1);
 edges = 0:0.2:1.; 
+clf();
 histo(X,edges);

@@ -89,7 +89,7 @@ scf();
 histo(x,10);
 
 // Set the edges
-X=distfun_unifrnd(1000,1,0,1);
+X=distfun_unifrnd(0,1,1000,1);
 edges = 0:0.2:1.;
 histo(X,edges);
 

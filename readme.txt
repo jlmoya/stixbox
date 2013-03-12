@@ -32,20 +32,21 @@ Features
  * Miscellaneous
    * betainc : Incomplete beta function 
    * betaln : Logarithm of beta function 
-   * ciboot : Various bootstrap confidence intervals 
    * cov : Covariance matrix 
-   * covboot : Bootstrap estimate of the variance of a parameter estimate 
-   * covjack : Jackknife estimate of the variance of a parameter estimate 
    * ksdensity : Kernel smoothing density estimate
    * quantile : Empirical quantile (percentile). 
    * regres : Multiple linear regression
    * regresprint : Print linear regression
-   * rboot : Simulate a bootstrap resample from a sample 
-   * stdboot : Bootstrap estimate of the parameter standard deviation 
-   * stdjack : Jackknife estimate of the standard deviation of a parameter estimate 
  * Polynomials
    * polyfit : Polynomial curve fitting 
    * polyval : Polynomial evaluation 
+ * Resampling Techniques
+   * ciboot : Various bootstrap confidence intervals 
+   * covboot : Bootstrap estimate of the variance of a parameter estimate 
+   * covjack : Jackknife estimate of the variance of a parameter estimate 
+   * rboot : Simulate a bootstrap resample from a sample 
+   * stdboot : Bootstrap estimate of the parameter standard deviation 
+   * stdjack : Jackknife estimate of the standard deviation of a parameter estimate 
  * Tests, confidence intervals and model estimation
    * ciquant : Nonparametric confidence interval for quantile 
    * cmpmod : Compare linear submodel versus larger one 

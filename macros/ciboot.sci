@@ -1,3 +1,4 @@
+// Copyright (C) 2013 - Michael Baudin
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
 // Copyright (C) 1993 - 1995 - Anders Holtsberg
 //
@@ -8,154 +9,220 @@
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
 function [ci,y]=ciboot(x,theta,method,C,B,p1,p2,p3,p4,p5,p6,p7,p8,p9)
-ci=[];y=[];
-[nargout,nargin] = argn(0)
-//CIBOOT   Various bootstrap confidence interval.
-// 
-//	  ci = ciboot(x,'T',method,C,B)
-//	
-//	  Compute a bootstrap confidence interval for T(X) with level
-//	  C. Default for C is 0.90. Number of resamples is B, with default
-//	  that is different for different methods. The method is
-// 
-//	  1.  Normal approximation (std is bootstrap).
-//	  2.  Simple bootstrap principle (bad, don't use).
-//	  3.  Studentized, std is computed via jackknife (If T is
-//	      'mean' this done the fast way via the routine TEST1B).
-//	  4.  Studentized, std is 30 samples' bootstrap.
-//	  5.  Efron's percentile method.
-//	  6.  Efron's percentile method with bias correction (BC).
-// 
-//	  Default method is 5. Often T(X) is a number but it may also
-//	  be a vector or a even a matrix. Every row of the result ci
-//	  is of the form
-//	
-//	      [LeftLimit, PointEstimate, RightLimit]
-// 
-//	  and the corresponding element of T(X) is found by noting
-//	  that t = T(X); t = t(:); is used in the routine. Try for
-//	  example X = rand(13,2,"u"), C = cov(X), ci = ciboot(X,'cov').
-// 
-//	  See also STDBOOT and STDJACK.
- 
-       
+    // Bootstrap confidence intervals
+    //  
+    // Calling Sequence
+    // ci = ciboot(x,'T',method,C,B)
+    // [ci,y] = ciboot(x,'T',method,C,B)
+    //
+    // Parameters
+    // x : a matrix of doubles
+    // "T" : a function
+    // method : a 1-by-1 matrix of doubles, integer, the method to use. Available methods are 1,2,3,4,5,6 (default method=5). See below for details.
+    // C : a 1-by-1 matrix of doubles, the confidence level (default C=0.9)
+    // B : a 1-by-1 matrix of doubles, the number of bootstrap resamples (default B depends on the method)
+    // ci : a m-by-3 matrix of doubles, the confidence interval for the parameter estimate. ci(:,1) is the lower bound, ci(:,2) is the estimate, ci(:,3) is the upper bound. Each row in ci represents a component of the parameter estimate.
+    // y : a m-by-B matrix of doubles, the parameter estimates of the resamples
+    //
+    // Description
+    //  Compute a bootstrap confidence interval for T(X) with level
+    //  C. 
+    // 
+    // The available values of <literal>method</literal> are the following. 
+    // For each method, we indicate the default value of B.
+    //
+    // <itemizedlist>
+    //   <listitem><para>
+    //     method=1.  Normal approximation (std is bootstrap).
+    //     Default B=500.
+    //   </para></listitem>
+    //   <listitem><para>
+    //     method=2.  Simple bootstrap principle (bad, don't use). 
+    //     Default B=500.
+    //   </para></listitem>
+    //   <listitem><para>
+    //     method=3.  Studentized, std is computed via jackknife (If T is
+    //      "mean" this done the fast way via the <literal>test1b</literal>).
+    //     Default B=200.
+    //   </para></listitem>
+    //   <listitem><para>
+    //     method=4.  Studentized, std is 30 samples' bootstrap.
+    //     Default B=200.
+    //   </para></listitem>
+    //   <listitem><para>
+    //     method=5.  Efron's percentile method (default).
+    //     Default B=500.
+    //   </para></listitem>
+    //   <listitem><para>
+    //     method=6.  Efron's percentile method with bias correction (BC).
+    //     Default B=500.
+    //   </para></listitem>
+    // </itemizedlist>
+    //
+    //  Often T(X) is a single number (e.g. the mean) but it may also
+    //  be a vector or a even a matrix (e.g. the covariance matrix). 
+    //  Every row of the result ci is of the form
+    //  <screen>
+    //      [LeftLimit, PointEstimate, RightLimit]
+    //  </screen>
+    //  and the corresponding element of T(X) is found by noting
+    //  that 
+    //  <screen>
+    //  t = T(X); 
+    //  t = t(:); 
+    //  </screen>
+    //  is used in the routine. 
+    //
+    // Examples
+    // // Estimate a 90% confidence interval for the empirical 
+    // // standard deviation
+    // n = 20;
+    // Y=distfun_chi2rnd(3,n,1);
+    // U=distfun_unifrnd(0,1,n,1);
+    // X = Y+3*U;
+    // s=stdev(X)
+    // ci=ciboot(X,"stdev")
+    // [ci,y] = ciboot(X,"stdev",[],0.9,1000);
+    // size(y)
+    //
+    //  X = distfun_unifrnd(0,1,13,2)
+    // // Estimate the covariance
+    //  C = cov(X)
+    // // Estimate a 90% confidence interval
+    //  ci = ciboot(X,"cov")
+    //
+    // // Test all methods
+    // n = 20;
+    // X=distfun_chi2rnd(3,n,1);
+    // ci=ciboot(X,"mean",1)
+    // ci=ciboot(X,"mean",2)
+    // ci=ciboot(X,"mean",3)
+    // ci=ciboot(X,"mean",4)
+    // ci=ciboot(X,"mean",5)
+    // ci=ciboot(X,"mean",6)
+    //
+    // See also
+    // stdboot
+    // stdjack
+    //
+    // Authors
+    // Copyright (C) 2013 - Michael Baudin
+    // Copyright (C) 2010 - DIGITEO - Michael Baudin
+    // Copyright (C) 1993 - 1995 - Anders Holtsberg
 
- 
-if nargin<5 then
-  B = [];
-end
-if nargin<4 then
-  C = [];
-end
-if nargin<3 then
-  method = [];
-end
-arglist = [];
-for i = 6:nargin
-  arglist = arglist+',p'+string(i-5);
-end
-if min(size(x))==1 then
-  x = x(:);
-end
-if method==[] then
-  method = 5;
-end
-if C==[] then
-  C = 0.9;
-end
-alpha = (1-C)/2;
-[n,nx] = size(x);
- 
-// === 1 ================================================
- 
-if method==1 then
-  if B==[] then
-    B = 500;
-  end
-  s = evstr('stdboot(x,theta,B'+arglist+')');
-  s = s(:);
-  t0 = evstr(theta+'(x'+arglist+')');
-  t0 = t0(:);
-  z = qnorm(1-(1-C)/2);
-  ci = [t0-z*s,t0,t0+z*s];
-  return
-   
-end
- 
-// === 2 5 6 ==============================================
- 
-if method==2|method==5|method==6 then
-  if B==[] then
-    B = 500;
-  end
-  execstr('[s,y] = stdboot(x,theta,B'+arglist+')')
-  t0 = evstr(theta+'(x'+arglist+')');
-  t0 = t0(:);
-  if method==2|method==5 then
-    q = quantile(y',[alpha,1-alpha]',1);
-    if method==2 then
-      ci = [2*t0-q(2,:)',t0,2*t0-q(1,:)'];
-    else
-      ci = [q(1,:)',t0,q(2,:)'];
+    ci=[];
+    y=[];
+    [nargout,nargin] = argn(0)
+    //
+    if nargin<5 then
+        B = [];
     end
-  else
-    J = (bool2s(y<t0)+bool2s(y<=t0))/2;
-    z0 = qnorm(mtlb_sum(J)/max(size(J)));
-    beta = pnorm(qnorm([alpha,1-alpha]')+2*z0);
-    q = quantile(y',beta,1);
-    ci = [q(1,:)',t0,q(2,:)'];
-  end
-  return
-   
-end
- 
-// === 3 'mean' ===========================================
- 
-if (method==3)&(theta=='mean') then
-  if B==[] then
-    B = 1000;
-  end
-  [dummy1,ci,dummy2,y] = test1b(x,C,B);
-  return
-   
-end
- 
-// === 3 4 ================================================
- 
-if method==3|method==4 then
-  if B==[] then
-    B = 200;
-  end
-  evalstring1 = theta+'(xb'+arglist+')';
-  if method==3 then
-    evalstring2 = 'stdjack(xb,theta'+arglist+')';
-  else
-    evalstring2 = 'stdboot(xb,theta,30'+arglist+')';
-  end
-  xb = x;
-  t0 = evstr(evalstring1);
-  s0 = evstr('stdboot(xb,theta,200'+arglist+')');
-  t0 = t0(:);
-  s0 = s0(:);
-  y = zeros(mtlb_length(t0(:)),B);
-//  tic = tic;
-//  nfl = flops;
-//  fprintf(' B-i      flops\n');
-  for i = 1:B
-    xb = rboot(x);
-    tb = evstr(evalstring1);
-    sb = evstr(evalstring2);
-    tb = tb(:);
-    sb = sb(:);
-    y(:,i) = (tb-t0) ./ sb;
-//    if toc>1 then
-//      tic = tic;
-      // fprintf('%4.0f %10.0f\n',B-i,flops-nfl),
-//    end
-  end
-  q = quantile(y',[alpha,1-alpha]',1);
-  ci = [t0-s0 .* q(2,:)',t0,t0-s0 .* q(1,:)'];
-  return
-   
-end
+    if nargin<4 then
+        C = [];
+    end
+    if nargin<3 then
+        method = [];
+    end
+    arglist = [];
+    for i = 6:nargin
+        arglist = arglist+",p"+string(i-5);
+    end
+    if min(size(x))==1 then
+        x = x(:);
+    end
+    if method==[] then
+        method = 5;
+    end
+    if C==[] then
+        C = 0.9;
+    end
+    alpha = (1-C)/2;
+    [n,nx] = size(x);
+
+    // === 1 ================================================
+
+    if method==1 then
+        if B==[] then
+            B = 500;
+        end
+        s = evstr("stdboot(x,theta,B"+arglist+")");
+        s = s(:);
+        t0 = evstr(theta+"(x"+arglist+")");
+        t0 = t0(:);
+        z = distfun_norminv(1-(1-C)/2,0,1);
+        ci = [t0-z*s,t0,t0+z*s];
+        return
+
+    end
+
+    // === 2 5 6 ==============================================
+
+    if method==2|method==5|method==6 then
+        if B==[] then
+            B = 500;
+        end
+        execstr("[s,y] = stdboot(x,theta,B"+arglist+")")
+        t0 = evstr(theta+"(x"+arglist+")");
+        t0 = t0(:);
+        if method==2|method==5 then
+            q = quantile(y',[alpha,1-alpha]',1);
+            if method==2 then
+                ci = [2*t0-q(2,:)',t0,2*t0-q(1,:)'];
+            else
+                ci = [q(1,:)',t0,q(2,:)'];
+            end
+        else
+            J = (bool2s(y<t0)+bool2s(y<=t0))/2;
+            z0 = distfun_norminv(mtlb_sum(J)/max(size(J)),0,1);
+            z=distfun_norminv([alpha,1-alpha]',0,1)
+            bet = distfun_normcdf(z+2*z0,0,1);
+            q = quantile(y',bet,1);
+            ci = [q(1,:)',t0,q(2,:)'];
+        end
+        return
+
+    end
+
+    // === 3 'mean' ===========================================
+
+    if (method==3)&(theta=="mean") then
+        if B==[] then
+            B = 1000;
+        end
+        [dummy1,ci,dummy2,y] = test1b(x,C,B);
+        return
+
+    end
+
+    // === 3 4 ================================================
+
+    if method==3|method==4 then
+        if B==[] then
+            B = 200;
+        end
+        evalstring1 = theta+"(xb"+arglist+")";
+        if method==3 then
+            evalstring2 = "stdjack(xb,theta"+arglist+")";
+        else
+            evalstring2 = "stdboot(xb,theta,30"+arglist+")";
+        end
+        xb = x;
+        t0 = evstr(evalstring1);
+        s0 = evstr("stdboot(xb,theta,B"+arglist+")");
+        t0 = t0(:);
+        s0 = s0(:);
+        y = zeros(mtlb_length(t0(:)),B);
+        for i = 1:B
+            xb = rboot(x);
+            tb = evstr(evalstring1);
+            sb = evstr(evalstring2);
+            tb = tb(:);
+            sb = sb(:);
+            y(:,i) = (tb-t0) ./ sb;
+        end
+        q = quantile(y',[alpha,1-alpha]',1);
+        ci = [t0-s0 .* q(2,:)',t0,t0-s0 .* q(1,:)'];
+        return
+
+    end
 endfunction

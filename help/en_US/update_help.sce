@@ -30,6 +30,20 @@ demosdir = [];
 modulename = "stixbox";
 helptbx_helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename , %t );
 //
+// Generate the resampling help
+mprintf("Updating stixbox/resampling\n");
+helpdir = fullfile(cwd,"resampling");
+funmat = [
+  "ciboot"
+  "covboot"
+  "stdjack"
+  "stdboot"
+  ];
+macrosdir = cwd +"../../macros";
+demosdir = [];
+modulename = "stixbox";
+helptbx_helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename , %t );
+//
 // Generate the graphics help
 mprintf("Updating stixbox/graphics\n");
 helpdir = fullfile(cwd,"graphics");

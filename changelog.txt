@@ -89,6 +89,14 @@ plot(X,B(1)*ones(X)+B(2)*X,"r-")
 	  Added examples. 
 	  Added description of input arguments.
 	  Fixed a bug : the plotsymbol input argument was ignored.
+	* histo : 
+	  Fixed a bug in the example where edges are set.
+	  Fixed a bug in the code where edges are set.
+	* ciboot : 
+	  Updated the help page : added examples, parameters description.
+	  Updated the implementation to use distfun.
+	* test1b : fixed implementation by replacing the 
+	  std function with Scilab's stdev.
 
 stixbox (2.1)
     * Fixed bug #1025 : qqplot had no example

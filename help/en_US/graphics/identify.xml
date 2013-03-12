@@ -52,6 +52,7 @@
    <para>
 This routine plots x versus y and waits for mouse clicks
 to identify points.
+This allows to interactively identify the points in a plot.
    </para>
    <para>
 Click with left button on points and end with middle button.
@@ -66,6 +67,9 @@ In other words, the statement used to plot the points is
 <screen>
 plot(x,y,plotsymbol)
 </screen>
+   </para>
+   <para>
+If no point is selected, the function returns [].
    </para>
    <para>
 </para>

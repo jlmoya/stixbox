@@ -53,7 +53,7 @@ function [h,edge]=histo(x,n,odd,scale,sym)
     // histo(x,10);
     //
     // // Set the edges
-    // X=distfun_unifrnd(1000,1,0,1);
+    // X=distfun_unifrnd(0,1,1000,1);
     // edges = 0:0.2:1.; 
     // histo(X,edges);
     //
@@ -117,7 +117,7 @@ function [h,edge]=histo(x,n,odd,scale,sym)
         // n represents the edges.
         n=n(:)
         n=gsort(n,"g","i")
-        limits=n
+        limits=n'
     else
         mn = min(x);
         mx = max(x);
