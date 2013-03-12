@@ -35,6 +35,7 @@ mprintf("Updating stixbox/graphics\n");
 helpdir = fullfile(cwd,"graphics");
 funmat = [
   "histo"
+  "identify"
   "qqplot"
   "stairs"
   "plotmatrix"

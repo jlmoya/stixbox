@@ -83,8 +83,12 @@ with
 B = scidoe_regress(Y,[ones(X),X]);
 plot(X,B(1)*ones(X)+B(2)*X,"r-")
 
-    But this is unlikely, since linreg did not work (at least, 
-	the demo did not).
+      But this is unlikely, since linreg did not work (at least, 
+	  the demo did not).
+	* Updated the help page of identify.
+	  Added examples. 
+	  Added description of input arguments.
+	  Fixed a bug : the plotsymbol input argument was ignored.
 
 stixbox (2.1)
     * Fixed bug #1025 : qqplot had no example

@@ -28,16 +28,6 @@ X = Y+3*U;
 
 halt()
 
-disp("==================== IDENTIFY ====================")
-disp("The first thing to do is to plot the data.")
-disp("Now, identify the numbers of some interesting observations")
-disp("by clicking with the left mouse button on them. Quit by")
-disp("clicking with the middle mouse button.")
-  
-identify(X,Y)
- 
-halt()
-
 disp("========================================================")
 disp("      THE JACKKNIFE AND THE BOOTSTRAP ESTIMATE")
 disp("                OF STANDARD DEVIATION")
