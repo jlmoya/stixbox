@@ -24,9 +24,9 @@
 <refsynopsisdiv>
    <title>Calling Sequence</title>
    <synopsis>
-   C = covboot(X,"T")
-   C = covboot(X,"T",B)
-   [C,y] = covboot(...)
+   C=covboot(X,"T")
+   C=covboot(X,"T",B)
+   [C,y]=covboot(...)
    
    </synopsis>
 </refsynopsisdiv>
@@ -100,9 +100,7 @@ The known functions are :
 // Case where the parameter to estimate is univariate:
 // estimate a mean
 n = 20;
-Y=distfun_chi2rnd(3,n,1);
-U=distfun_unifrnd(0,1,n,1);
-X = Y+3*U;
+X=distfun_chi2rnd(3,n,1);
 mean(X)
 C=covboot(X,"mean")
 C=covboot(X,"mean",50000)
@@ -126,10 +124,15 @@ function y=mymean(X)
 y=mean(X)
 endfunction
 n = 20;
-Y=distfun_chi2rnd(3,n,1);
-U=distfun_unifrnd(0,1,n,1);
-X = Y+3*U;
+X=distfun_chi2rnd(3,n,1);
 C=covboot(X,"mymean")
+
+// Case where the parameter to estimate is multivariate:
+// estimate a rowise mean.
+// Use extra-arguments for T.
+X=distfun_chi2rnd(3,20,5);
+mean(X,"r")
+C=covboot(X,"mean",[],"r")
 
    ]]></programlisting>
 </refsection>

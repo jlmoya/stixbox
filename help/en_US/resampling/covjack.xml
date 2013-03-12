@@ -1,46 +1,97 @@
-<?xml version="1.0" encoding="iso-8859-1"?>
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" version="5.0-subset Scilab" xml:lang="en" xml:id="covjack"><info><pubdate>Nov 2001  </pubdate></info><refnamediv><refname>covjack</refname><refpurpose> Jackknife estimate of the variance of a parameter estimate  </refpurpose></refnamediv>
-  
-  
-  
-  
-  
-  <refsynopsisdiv><title>Calling Sequence</title><synopsis>C = covjack(X,'T' [,arg1,....,argn])</synopsis></refsynopsisdiv>
-  <refsection><title>Parameters</title>
- <variablelist>
-  <varlistentry>
-  <term>X  </term>
-  <listitem>
-    <para>matrix or vector. </para>
-  </listitem> 
-  </varlistentry>
-  <varlistentry>
-  <term>'T'  </term>
-  <listitem>
-    <para>string giving a function name.</para>
-  </listitem> 
-  </varlistentry>
-  <varlistentry>
-  <term>arg1,...,argn  </term>
-  <listitem>
-    <para>extra parameters given to <literal>T</literal>. </para>
-  </listitem> 
-  </varlistentry>
- </variablelist>
-  </refsection>
-  <refsection><title>Description</title>
-  <para>
-    The function computes T(X) with one observation removed at a
-    time and uses the result to compute an estimate of the variance of
-    T(X) assuming that X is a representative sample from 
-    the underlying distribution of X. If T is multidimensional then
-    the covariance matrix is estimated. Note that the jackknife
-    method does not work for some functions T that are not smooth
-    enough, the median being one example.
-  </para>
-  </refsection>
-  <refsection><title>Examples</title><programlisting role="example"><![CDATA[
-X=rand(100,1,'u');
-covjack(X,'mean')
-   ]]></programlisting></refsection>
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ *
+ * This help file was generated from covjack.sci using help_from_sci().
+ *
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="covjack" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:scilab="http://www.scilab.org"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+  <refnamediv>
+    <refname>covjack</refname>
+    <refpurpose>Jackknife estimate of the variance of a parameter estimate.</refpurpose>
+  </refnamediv>
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   C=covjack(X,"T")
+   C=covjack(X,"T",arg1,....,argn)
+   [C,y]=covjack(...)
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>X :</term>
+      <listitem><para> a matrix of doubles</para></listitem></varlistentry>
+   <varlistentry><term>T :</term>
+      <listitem><para> a function which computes the empirical estimate from X</para></listitem></varlistentry>
+   <varlistentry><term>arg1,...,argn :</term>
+      <listitem><para> extra arguments of T</para></listitem></varlistentry>
+   <varlistentry><term>C :</term>
+      <listitem><para> a 1-by-1 matrix of doubles, the estimate of the covariance matrix</para></listitem></varlistentry>
+   <varlistentry><term>y :</term>
+      <listitem><para> a m-by-n matrix of doubles, the parameter estimates of the resamples, where m is the size of the parameter estimate and n is the length of X.</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+The function computes T(X) with one observation removed at a
+time and uses the result to compute an estimate of the variance
+of T(X) assuming that X is a representative sample from
+the underlying distribution of X.
+   </para>
+   <para>
+If T is multidimensional then the covariance matrix is estimated.
+   </para>
+   <para>
+Note that the jackknife
+method does not work for some functions T that are not smooth
+enough, the median being one example.
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+X=distfun_unifrnd(0,1,100,1);
+C=covjack(X,"mean")
+// Get y
+[C,y]=covjack(X,"mean");
+size(y)
+
+// Case where the parameter to estimate is multivariate:
+// estimate a rowise mean.
+// Use extra-arguments for T.
+X=distfun_chi2rnd(3,20,5);
+mean(X,"r")
+C=covjack(X,"mean","r")
+
+   ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Copyright (C) 2013 - Michael Baudin</member>
+   <member>Copyright (C) 2010 - DIGITEO - Michael Baudin</member>
+   <member>Copyright (C) 1993 - 1995 - Anders Holtsberg</member>
+   </simplelist>
+</refsection>
 </refentry>

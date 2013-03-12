@@ -24,8 +24,9 @@
 <refsynopsisdiv>
    <title>Calling Sequence</title>
    <synopsis>
-   s = stdjack(X,"T")
-   [s,y] = stdjack(...)
+   s=stdjack(X,"T")
+   s=stdjack(X,"T",arg1,....,argn)
+   [s,y]=stdjack(...)
    
    </synopsis>
 </refsynopsisdiv>
@@ -37,10 +38,12 @@
       <listitem><para> a matrix of doubles</para></listitem></varlistentry>
    <varlistentry><term>T :</term>
       <listitem><para> a function which computes the empirical estimate from X</para></listitem></varlistentry>
+   <varlistentry><term>arg1,...,argn :</term>
+      <listitem><para> extra arguments of T</para></listitem></varlistentry>
    <varlistentry><term>s :</term>
       <listitem><para> a 1-by-1 matrix of doubles, the estimate of the standard deviation</para></listitem></varlistentry>
    <varlistentry><term>y :</term>
-      <listitem><para> a 1-by-B matrix of doubles, the values of T of the resamples</para></listitem></varlistentry>
+      <listitem><para> a 1-by-n matrix of doubles, the values of T of the resamples, where n is the size of the parameter estimate</para></listitem></varlistentry>
    </variablelist>
 </refsection>
 
@@ -63,10 +66,17 @@ sqrt(diag(covjack(X,"T")))
    <title>Examples</title>
    <programlisting role="example"><![CDATA[
 n = 20;
-Y=distfun_chi2rnd(3,n,1);
-U=distfun_unifrnd(0,1,n,1);
-X = Y+3*U;
+X=distfun_chi2rnd(3,n,1);
 s=stdjack(X,"mean")
+// Get y
+[s,y]=stdjack(X,"mean");
+size(y)
+
+// With extra arguments
+X=distfun_chi2rnd(3,50,5);
+mean(X,"r")
+[s,y]=stdjack(X,"mean","r");
+size(y)
 
    ]]></programlisting>
 </refsection>

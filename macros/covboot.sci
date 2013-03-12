@@ -11,14 +11,16 @@ function [C,y]=covboot(x,theta,B,p1,p2,p3,p4,p5,p6,p7,p8,p9)
     // Bootstrap estimate of the variance of a parameter estimate.
     //  
     // Calling Sequence
-    // C = covboot(X,"T")
-    // C = covboot(X,"T",B)
-    // [C,y] = covboot(...)
+    // C=covboot(X,"T")
+    // C=covboot(X,"T",B)
+    // C=covboot(X,"T",B,arg1,....,argn)
+    // [C,y]=covboot(...)
     //
     // Parameters
     // X : a matrix of doubles
     // T : a function which computes the empirical estimate from X. 
     // B : a 1-by-1 matrix of doubles, the number of resamples (default B=200)
+    // arg1,...,argn : extra arguments of T
     // C : a matrix of doubles, the variance-covariance matrix
     // y : a m-by-B matrix of doubles, the parameter estimates of the resamples, where m is the size of the parameter estimate.
     //
@@ -37,6 +39,14 @@ function [C,y]=covboot(x,theta,B,p1,p2,p3,p4,p5,p6,p7,p8,p9)
     // In the case where the parameter estimate has a more general 
     // shape (e.g. 2-by-2), the shape of <literal>p</literal> is reshaped 
     // into a column vector with <literal>m</literal> components. 
+    //
+    // It may happen that the function "T" require extra-arguments. 
+    // In this case, the calling sequence may be
+    // <screen>
+    // p=T(X,arg1,arg2,...)
+    // </screen>
+    // where arg1, arg2, etc... are automatically added at the end 
+    // of the calling sequence of T.
     //
     // If T is multidimensional
     // then the covariance matrix is estimated. 
@@ -64,9 +74,7 @@ function [C,y]=covboot(x,theta,B,p1,p2,p3,p4,p5,p6,p7,p8,p9)
     // // Case where the parameter to estimate is univariate:
     // // estimate a mean
     // n = 20;
-    // Y=distfun_chi2rnd(3,n,1);
-    // U=distfun_unifrnd(0,1,n,1);
-    // X = Y+3*U;
+    // X=distfun_chi2rnd(3,n,1);
     // mean(X)
     // C=covboot(X,"mean")
     // C=covboot(X,"mean",50000)
@@ -90,10 +98,13 @@ function [C,y]=covboot(x,theta,B,p1,p2,p3,p4,p5,p6,p7,p8,p9)
     //     y=mean(X)
     // endfunction
     // n = 20;
-    // Y=distfun_chi2rnd(3,n,1);
-    // U=distfun_unifrnd(0,1,n,1);
-    // X = Y+3*U;
+    // X=distfun_chi2rnd(3,n,1);
     // C=covboot(X,"mymean")
+    // 
+    // // With extra-arguments for T.
+    // X=distfun_chi2rnd(3,20,5);
+    // mean(X,"r")
+    // C=covboot(X,"mean",[],"r")
     //
     // Authors
     // Copyright (C) 2013 - Michael Baudin
@@ -109,10 +120,13 @@ function [C,y]=covboot(x,theta,B,p1,p2,p3,p4,p5,p6,p7,p8,p9)
         arglist = arglist+",p"+string(i-3);
     end
     if nargin<3 then 
-        B = 200; 
+        B=[]
     end
     if min(size(x))==1 then   
         x = x(:); 
+    end
+    if (B==[]) then
+        B = 200; 
     end
 
     // Now, for functions that are known to produce columnwise

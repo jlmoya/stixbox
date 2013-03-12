@@ -12,21 +12,44 @@ function [ci,y]=ciboot(x,theta,method,C,B,p1,p2,p3,p4,p5,p6,p7,p8,p9)
     // Bootstrap confidence intervals
     //  
     // Calling Sequence
-    // ci = ciboot(x,'T',method,C,B)
-    // [ci,y] = ciboot(x,'T',method,C,B)
+    // ci=ciboot(x,"T")
+    // ci=ciboot(x,"T",method)
+    // ci=ciboot(x,"T",method,C)
+    // ci=ciboot(x,"T",method,C,B)
+    // ci=ciboot(x,"T",method,C,B,arg1,....,argn)
+    // [ci,y]=ciboot(...)
     //
     // Parameters
     // x : a matrix of doubles
     // "T" : a function
     // method : a 1-by-1 matrix of doubles, integer, the method to use. Available methods are 1,2,3,4,5,6 (default method=5). See below for details.
-    // C : a 1-by-1 matrix of doubles, the confidence level (default C=0.9)
+    // C : a 1-by-1 matrix of doubles, the confidence level (default C=0.9, which corresponds to a 90% confidence interval)
     // B : a 1-by-1 matrix of doubles, the number of bootstrap resamples (default B depends on the method)
+    // arg1,...,argn : extra arguments of T
     // ci : a m-by-3 matrix of doubles, the confidence interval for the parameter estimate. ci(:,1) is the lower bound, ci(:,2) is the estimate, ci(:,3) is the upper bound. Each row in ci represents a component of the parameter estimate.
     // y : a m-by-B matrix of doubles, the parameter estimates of the resamples
     //
     // Description
     //  Compute a bootstrap confidence interval for T(X) with level
     //  C. 
+    //
+    // The function "T" must have the following header:
+    // <screen>
+    // p=T(X)
+    // </screen>
+    // where <literal>X</literal> is the sample or the resample 
+    // and <literal>p</literal> is a m-by-1 matrix of doubles. 
+    // In the case where the parameter estimate has a more general 
+    // shape (e.g. 2-by-2), the shape of <literal>p</literal> is reshaped 
+    // into a column vector with <literal>m</literal> components. 
+    //
+    // It may happen that the function "T" require extra-arguments. 
+    // In this case, the calling sequence may be
+    // <screen>
+    // p=T(X,arg1,arg2,...)
+    // </screen>
+    // where arg1, arg2, etc... are automatically added at the end 
+    // of the calling sequence of T.
     // 
     // The available values of <literal>method</literal> are the following. 
     // For each method, we indicate the default value of B.
@@ -74,12 +97,10 @@ function [ci,y]=ciboot(x,theta,method,C,B,p1,p2,p3,p4,p5,p6,p7,p8,p9)
     //  is used in the routine. 
     //
     // Examples
-    // // Estimate a 90% confidence interval for the empirical 
-    // // standard deviation
+    // // Estimate a 90% confidence interval for 
+    // // the empirical standard deviation
     // n = 20;
-    // Y=distfun_chi2rnd(3,n,1);
-    // U=distfun_unifrnd(0,1,n,1);
-    // X = Y+3*U;
+    // X=distfun_chi2rnd(3,n,1);
     // s=stdev(X)
     // ci=ciboot(X,"stdev")
     // [ci,y] = ciboot(X,"stdev",[],0.9,1000);
@@ -100,6 +121,11 @@ function [ci,y]=ciboot(x,theta,method,C,B,p1,p2,p3,p4,p5,p6,p7,p8,p9)
     // ci=ciboot(X,"mean",4)
     // ci=ciboot(X,"mean",5)
     // ci=ciboot(X,"mean",6)
+    //
+    // // With extra-arguments for T.
+    // X=distfun_chi2rnd(3,20,5);
+    // s=stdev(X,"r")
+    // ci=ciboot(X,"stdev",[],[],[],"r")
     //
     // See also
     // stdboot

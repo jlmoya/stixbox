@@ -36,6 +36,7 @@ helpdir = fullfile(cwd,"resampling");
 funmat = [
   "ciboot"
   "covboot"
+  "covjack"
   "stdjack"
   "stdboot"
   ];

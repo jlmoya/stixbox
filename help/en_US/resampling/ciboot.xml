@@ -24,8 +24,8 @@
 <refsynopsisdiv>
    <title>Calling Sequence</title>
    <synopsis>
-   ci = ciboot(x,'T',method,C,B)
-   [ci,y] = ciboot(x,'T',method,C,B)
+   ci=ciboot(x,"T",method,C,B)
+   [ci,y]=ciboot(...)
    
    </synopsis>
 </refsynopsisdiv>

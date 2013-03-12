@@ -97,6 +97,15 @@ plot(X,B(1)*ones(X)+B(2)*X,"r-")
 	  Updated the implementation to use distfun.
 	* test1b : fixed implementation by replacing the 
 	  std function with Scilab's stdev.
+	* Created a next "Resampling Techniques" section with:
+      * ciboot
+      * covboot
+      * covjack
+      * rboot
+      * stdboot
+      * stdjack
+	  Updated most help pages, with calling sequence, 
+	  parameter description, description and examples.
 
 stixbox (2.1)
     * Fixed bug #1025 : qqplot had no example

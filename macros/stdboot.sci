@@ -13,16 +13,39 @@ function [s,y]=stdboot(x,theta,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10)
     //  
     // Calling Sequence
     // s=stdboot(X,"T")
+    // s=stdboot(X,"T",B)
+    // s=stdboot(X,"T",B,arg1,....,argn)
     // [s,y]=stdboot(...)
     //
     // Parameters
     // X : a matrix of doubles
     // T : a function which computes the empirical estimate from X
+    // B : a 1-by-1 matrix of doubles, the number of bootstrap resamples (default B=200)
+    // arg1,...,argn : extra arguments of T
     // s : a 1-by-1 matrix of doubles, the estimate of the standard deviation
     // y : a 1-by-B matrix of doubles, the values of T of the resamples
     //
     // Description
-    // Jackknife estimate of the standard deviation of a parameter estimate.
+    // Jackknife estimate of the standard deviation of the parameter 
+    // estimate T(X).
+    // 
+    // The function "T" must have the following header:
+    // <screen>
+    // p=T(X)
+    // </screen>
+    // where <literal>X</literal> is the sample or the resample 
+    // and <literal>p</literal> is a m-by-1 matrix of doubles. 
+    // In the case where the parameter estimate has a more general 
+    // shape (e.g. 2-by-2), the shape of <literal>p</literal> is reshaped 
+    // into a column vector with <literal>m</literal> components. 
+    //
+    // It may happen that the function "T" require extra-arguments. 
+    // In this case, the calling sequence may be
+    // <screen>
+    // p=T(X,arg1,arg2,...)
+    // </screen>
+    // where arg1, arg2, etc... are automatically added at the end 
+    // of the calling sequence of T.
     //
     // The function is equal to 
     // <screen>
@@ -30,11 +53,17 @@ function [s,y]=stdboot(x,theta,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10)
     // </screen>
     //
     // Examples
+    // // Estimate the standard deviation of the 
+    // // empirical mean
     // n = 20;
-    // Y=distfun_chi2rnd(3,n,1);
-    // U=distfun_unifrnd(0,1,n,1);
-    // X = Y+3*U;
+    // X=distfun_chi2rnd(3,n,1);
     // s=stdboot(X,"mean")
+    // // Get y
+    // [s,y]=stdboot(X,"mean");
+    // size(y)
+    // // Set the number of resamples 
+    // [s,y]=stdboot(X,"mean",1000);
+    // size(y)
     //
     // Authors
     // Copyright (C) 2013 - Michael Baudin
