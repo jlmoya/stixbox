@@ -74,7 +74,10 @@ The confidence intervals are of the form
    <title>Examples</title>
    <programlisting role="example"><![CDATA[
 x=distfun_normrnd(0,1,20,1);
-pval=test1b(x)
+pval=test1b(x) // pval is close to 1
+
+x=distfun_normrnd(10,1,20,1);
+pval=test1b(x) // pval is close to 0
 
 x=distfun_chi2rnd(3,20,1);
 pval=test1b(x)

@@ -71,13 +71,11 @@ The confidence intervals are of the form
    <programlisting role="example"><![CDATA[
 x=distfun_normrnd(0,1,20,1);
 pval=test1n(x)
-// Set the confidence level
-pval=test1n(x,0.9)
-// Set the number of bootstrap samples
-pval=test1n(x,[],100)
-// Get a confidence interval for the mean
+// Get a 95% confidence interval for the mean
 [pval,cimean]=test1n(x)
-// Get a confidence interval for the standard
+// Get a 90% confidence interval for the mean
+[pval,cimean]=test1n(x,0.9)
+// Get a 95% confidence interval for the standard
 // deviation
 [pval,cimean,cistd]=test1n(x)
 

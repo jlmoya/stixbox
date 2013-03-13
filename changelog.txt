@@ -137,6 +137,9 @@ plot(X,B(1)*ones(X)+B(2)*X,"r-")
 	* Added help page and unit test for test1n.
 	  Fixed implementation : pt, qt and qchisq did not 
 	  exist anymore.
+	* Added help page and unit test for test2n.
+	  Fixed implementation : var, pt, qt and qchisq did not 
+	  exist anymore.
 
 stixbox (2.1)
     * Fixed bug #1025 : qqplot had no example

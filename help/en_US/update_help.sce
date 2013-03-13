@@ -104,6 +104,7 @@ helpdir = fullfile(cwd,"tests");
 funmat = [
   "test1b"
   "test1n"
+  "test2n"
   ];
 macrosdir = cwd +"../../macros";
 demosdir = [];
