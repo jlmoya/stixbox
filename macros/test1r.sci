@@ -14,10 +14,21 @@ function [pval,r]=test1r(x)
     // Calling Sequence
     // pval=test1r(x)
     // [pval,ranksum]=test1r(x)
+    //
+    // Parameters
+    // x : a n-by-1 matrix of doubles
+    // pval : a 1-by-1 matrix of doubles, the two-sided p-value
+    // ranksum : a 1-by-1 matrix of doubles, the rank sum statistics
     // 
     // Description
-    // This is called the signed rank test. It is two sided.
+    // This is called the Wilcoxon signed rank test. It is two sided.
+    //
     // If you want a one sided alternative then devide pval by 2.
+    //
+    // Examples
+    // x=distfun_normrnd(0,1,20,1);
+    // pval=test1r(x)
+    // [pval,ranksum]=test1r(x)
     //
     // Authors
     // Copyright (C) 2013 - Michael Baudin

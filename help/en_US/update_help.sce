@@ -105,6 +105,7 @@ funmat = [
   "test1b"
   "test1n"
   "test2n"
+  "test1r"
   ];
 macrosdir = cwd +"../../macros";
 demosdir = [];
