@@ -31,12 +31,12 @@ x=[
     2.5330788  
 ];
 s=stdev(x);
-ci=ciboot(x,"stdev");
+ci=ciboot(x,stdev);
 ci_expected=[1.277668 2.0583224 2.5557225];
 assert_checkequal(size(ci),[1,3]);
 assert_checkalmostequal(ci,ci_expected,[],0.2);
 //
-[ci,y] = ciboot(x,"stdev",[],[],1000);
+[ci,y] = ciboot(x,stdev,[],[],1000);
 assert_checkalmostequal(ci,ci_expected,[],0.2);
 assert_checkequal(size(y),[1 1000]);
 //
@@ -57,7 +57,7 @@ x=[
     0.2784982    0.1098618  
 ];
 // Estimate a 90% confidence interval
-ci = ciboot(x,"cov");
+ci = ciboot(x,cov);
 ci_expected=[
    0.0666487    0.1148199    0.1372684  
   -0.0180749    0.0289657    0.0730441  
@@ -91,7 +91,7 @@ x=[
 ];
 ci_expected=[1.277668 2.0583224 2.5557225];
 for method=1:6
-    ci=ciboot(x,"mean",method);
+    ci=ciboot(x,mean,method);
     assert_checkequal(size(ci),[1,3]);
     assert_checkalmostequal(ci,ci_expected,[],2.);
 end
@@ -119,7 +119,7 @@ x=[
     0.9655807    1.3797477    1.5733388    1.8917438    2.6273832  
     7.5528292    2.8676365    1.5391474    6.4917826    5.0687167  
 ];
-ci=ciboot(x,"stdev",[],[],[],"r");
+ci=ciboot(x,list(stdev,"r"));
 ci_expected=[
     1.5717972    2.1280633    2.658418   
     1.5117654    2.1577854    2.6626327  

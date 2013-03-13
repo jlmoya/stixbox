@@ -24,8 +24,7 @@
 <refsynopsisdiv>
    <title>Calling Sequence</title>
    <synopsis>
-   c=covjack(x,"T")
-   c=covjack(x,"T",arg1,....,argn)
+   c=covjack(x,T)
    [c,y]=covjack(...)
    
    </synopsis>
@@ -70,13 +69,8 @@ shape (e.g. 2-by-2), the shape of <literal>p</literal> is reshaped
 into a column vector with <literal>m</literal> components.
    </para>
    <para>
-It may happen that the function "T" require extra-arguments.
-In this case, the calling sequence may be
-<screen>
-p=T(x,arg1,arg2,...)
-</screen>
-where arg1, arg2, etc... are automatically added at the end
-of the calling sequence of T.
+See "T and extra arguments" for details on how to pass extra-arguments
+to T.
    </para>
    <para>
 Note that the jackknife
@@ -91,15 +85,15 @@ enough, the median being one example.
    <title>Examples</title>
    <programlisting role="example"><![CDATA[
 x=distfun_unifrnd(0,1,100,1);
-c=covjack(x,"mean")
+c=covjack(x,mean)
 // Get y
-[c,y]=covjack(x,"mean");
+[c,y]=covjack(x,mean);
 size(y)
 
 // With extra-arguments for T.
 x=distfun_chi2rnd(3,20,5);
 mean(x,"r")
-c=covjack(x,"mean","r")
+c=covjack(x,list(mean,"r"))
 
    ]]></programlisting>
 </refsection>

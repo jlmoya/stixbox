@@ -8,20 +8,18 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-function [s,y]=stdboot(x,theta,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10)
+function [s,y]=stdboot(varargin)
     // Bootstrap estimate of the parameter standard deviation.
     //  
     // Calling Sequence
-    // s=stdboot(x,"T")
-    // s=stdboot(x,"T",b)
-    // s=stdboot(x,"T",b,arg1,....,argn)
+    // s=stdboot(x,T)
+    // s=stdboot(x,T,b)
     // [s,y]=stdboot(...)
     //
     // Parameters
     // x : a matrix of doubles
-    // T : a function which computes the empirical estimate from x
+    // T : a function or a list, the function which computes the empirical estimate from x. 
     // b : a 1-by-1 matrix of doubles, the number of bootstrap resamples (default b=200)
-    // arg1,...,argn : extra arguments of T
     // s : a 1-by-1 matrix of doubles, the estimate of the standard deviation
     // y : a 1-by-b matrix of doubles, the values of T of the resamples
     //
@@ -29,7 +27,7 @@ function [s,y]=stdboot(x,theta,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10)
     // Jackknife estimate of the standard deviation of the parameter 
     // estimate T(x).
     // 
-    // The function "T" must have the following header:
+    // The function T must have the following header:
     // <screen>
     // p=T(x)
     // </screen>
@@ -39,17 +37,12 @@ function [s,y]=stdboot(x,theta,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10)
     // shape (e.g. 2-by-2), the shape of <literal>p</literal> is reshaped 
     // into a column vector with <literal>m</literal> components. 
     //
-    // It may happen that the function "T" require extra-arguments. 
-    // In this case, the calling sequence may be
-    // <screen>
-    // p=T(x,arg1,arg2,...)
-    // </screen>
-    // where arg1, arg2, etc... are automatically added at the end 
-    // of the calling sequence of T.
+    // See "T and extra arguments" for details on how to pass extra-arguments 
+    // to T.
     //
     // The function is equal to 
     // <screen>
-    // sqrt(diag(covboot(x,"T")))
+    // sqrt(diag(covboot(x,T)))
     // </screen>
     //
     // Examples
@@ -57,33 +50,47 @@ function [s,y]=stdboot(x,theta,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10)
     // // empirical mean
     // n = 20;
     // x=distfun_chi2rnd(3,n,1);
-    // s=stdboot(x,"mean")
+    // s=stdboot(x,mean)
     // // Get y
-    // [s,y]=stdboot(x,"mean");
+    // [s,y]=stdboot(x,mean);
     // size(y)
     // // Set the number of resamples 
-    // [s,y]=stdboot(x,"mean",1000);
+    // [s,y]=stdboot(x,mean,1000);
     // size(y)
     //
     // // With extra-arguments for T.
     // x=distfun_chi2rnd(3,20,5);
     // mean(x,"r")
-    // s=stdboot(x,"mean",[],"r")
+    // s=stdboot(x,list(mean,"r"))
     //
     // Authors
     // Copyright (C) 2013 - Michael Baudin
     // Copyright (C) 2010 - DIGITEO - Michael Baudin
     // Copyright (C) 1993 - 1995 - Anders Holtsberg
 
-    s=[];
-    [nargout,nargin] = argn(0)
-
-    arglist = [];
-    for i = 3:nargin
-        arglist = arglist+",p"+string(i-2);
+    [lhs,rhs] = argn();
+    apifun_checkrhs("stdboot",rhs,2:3);
+    apifun_checklhs("stdboot",lhs,0:2);
+    //
+    x=varargin(1)
+    T=varargin(2)
+    b=apifun_argindefault(varargin,3,200)
+    //
+    // Check type
+    apifun_checktype("stdboot",x,"x",1,"constant");
+    apifun_checktype("stdboot",T,"T",2,["function","list"]);
+    apifun_checktype("stdboot",b,"b",3,"constant");
+    //
+    // Check size
+    apifun_checkscalar("stdboot",b,"b",3);
+    //
+    // Check content
+    apifun_checkgreq("stdboot",b,"b",3,1);
+    apifun_checkflint("stdboot",b,"b",3);
+    if (typeof(T)=="list") then
+        apifun_checktype("stdboot",T(1),"T(1)",2,"function");
     end
-
-    execstr("[c,y]=covboot(x,theta"+arglist+")")
-
+    //
+    [c,y]=covboot(x,T,b)
     s = sqrt(diag(c));
 endfunction

@@ -16,11 +16,11 @@ x=[
     1.2068124  
     2.5974333  
 ];
-s=stdjack(x,"mean");
+s=stdjack(x,mean);
 s_expected=0.3327018;
 assert_checkalmostequal(s,s_expected,1.e-5);
 // Get y
-[s,y]=stdjack(x,"mean");
+[s,y]=stdjack(x,mean);
 assert_checkalmostequal(s,s_expected,1.e-5);
 assert_checkequal(size(y),[1 9]);
 // With extra arguments
@@ -39,7 +39,7 @@ x=[
     0.1705638    1.8480077    0.1973479
     0.7148210    2.7977726    6.8339945
 ];
-[s,y]=stdjack(x,"mean","r");
+[s,y]=stdjack(x,list(mean,"r"));
 s_expected=[
     0.5835210  
     0.6264467  

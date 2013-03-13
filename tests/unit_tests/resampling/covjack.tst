@@ -18,11 +18,11 @@ x=[
     0.2719183  
     0.7187929  
 ];
-c=covjack(x,"mean");
+c=covjack(x,mean);
 c_expected=0.005505529126;
 assert_checkalmostequal(c,c_expected);
 // Get y
-[c,y]=covjack(x,"mean");
+[c,y]=covjack(x,mean);
 assert_checkalmostequal(c,c_expected);
 assert_checkequal(size(y),[1 10]);
 
@@ -49,7 +49,7 @@ x=[
     4.7951066    9.7869758    2.1619115    1.8503415    1.9054893  
     2.6838904    9.6964835    0.5293674    6.4832144    1.0862202  
 ];
-c=covjack(x,"mean","r");
+c=covjack(x,list(mean,"r"));
 c_expected=[
    0.1124722   0.1006399  -0.0352479   0.0083356  -0.0083222  
    0.1006399   0.4737684  -0.0799208   0.1217479  -0.0096695  

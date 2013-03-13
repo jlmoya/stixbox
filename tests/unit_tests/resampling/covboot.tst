@@ -30,21 +30,21 @@ x=[
     2.3771684  
     2.5330788  
 ];
-c=covboot(x,"mean");
+c=covboot(x,mean);
 c_expected=0.2466366;
 assert_checkalmostequal(c,c_expected,[],0.1);
 //
-c=covboot(x,"mean",500);
+c=covboot(x,mean,500);
 assert_checkalmostequal(c,c_expected,[],0.1);
 //
-[c,y]=covboot(x,"mean");
+[c,y]=covboot(x,mean);
 assert_checkalmostequal(c,c_expected,[],0.1);
 assert_checkequal(size(y),[1 200]);
 // Test with a user-defined function.
 function y=mymean(x)
     y=mean(x)
 endfunction
-c=covboot(x,"mymean");
+c=covboot(x,mymean);
 assert_checkalmostequal(c,c_expected,[],0.1);
 
 // Case where the parameter to estimate is univariate:
@@ -71,11 +71,11 @@ x=[
     2.3771684  
     2.5330788  
 ];
-c=covboot(x,"stdev");
+c=covboot(x,stdev);
 c_expected=0.1554711;
 assert_checkalmostequal(c,c_expected,[],5.e-2);
 //
-c=covboot(x,"st_deviation");
+c=covboot(x,st_deviation);
 assert_checkalmostequal(c,c_expected,[],5.e-2);
 
 // Case where the parameter to estimate is multivariate:
@@ -102,7 +102,7 @@ x = [
     1.2000214   1.0212761  
     1.3329473   0.2564064  
 ];
-c=covboot(x,"cov");
+c=covboot(x,cov);
 c_expected=[
    6.5387931  -0.0160807  -0.0160807   0.0063107  
   -0.0160807   1.4127126   1.4127126  -0.4612902  
@@ -111,7 +111,7 @@ c_expected=[
 ];
 assert_checkalmostequal(c,c_expected,[],2.);
 //
-[c,y]=covboot(x,"cov");
+[c,y]=covboot(x,cov);
 assert_checkalmostequal(c,c_expected,[],2.);
 assert_checkequal(size(y),[4 200]);
 
@@ -139,7 +139,7 @@ x=[
     4.1329368    2.4652051    0.4546495    2.6837028    3.0702837  
     4.2404543    7.3614213    2.8886355    4.3700878    0.7875088  
 ];
-c=covboot(x,"mean",[],"r");
+c=covboot(x,list(mean,"r"));
 c_expected=[
    0.4956135   0.0175032  -0.0276027    0.0111202   0.0331390  
    0.0175032   0.4475945  -0.0250677    0.0344942   0.0031623  

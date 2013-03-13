@@ -30,15 +30,15 @@ x=[
     2.3771684  
     2.5330788  
 ];
-s=stdboot(x,"mean");
+s=stdboot(x,mean);
 s_expected=0.4658638;
 assert_checkalmostequal(s,s_expected,[],1.e-1);
 // Get y
-[s,y]=stdboot(x,"mean");
+[s,y]=stdboot(x,mean);
 assert_checkequal(size(y),[1 200]);
 assert_checkalmostequal(s,s_expected,[],1.e-1);
 // Set the number of resamples
-[s,y]=stdboot(x,"mean",1000);
+[s,y]=stdboot(x,mean,1000);
 assert_checkequal(size(y),[1 1000]);
 assert_checkalmostequal(s,s_expected,[],1.e-1);
 
@@ -65,7 +65,7 @@ x=[
     0.9655807    1.3797477    1.5733388    1.8917438    2.6273832  
     7.5528292    2.8676365    1.5391474    6.4917826    5.0687167  
 ];
-s=stdboot(x,"mean",[],"r");
+s=stdboot(x,list(mean,"r"));
 s_expected=[
     0.4549696  
     0.5124273  

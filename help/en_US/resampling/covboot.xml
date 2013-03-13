@@ -24,9 +24,8 @@
 <refsynopsisdiv>
    <title>Calling Sequence</title>
    <synopsis>
-   c=covboot(x,"T")
-   c=covboot(x,"T",b)
-   c=covboot(x,"T",b,arg1,....,argn)
+   c=covboot(x,T)
+   c=covboot(x,T,b)
    [c,y]=covboot(...)
    
    </synopsis>
@@ -38,11 +37,9 @@
    <varlistentry><term>x :</term>
       <listitem><para> a matrix of doubles</para></listitem></varlistentry>
    <varlistentry><term>T :</term>
-      <listitem><para> a function which computes the empirical estimate from x.</para></listitem></varlistentry>
+      <listitem><para> a function or a list, the function which computes the empirical estimate from x.</para></listitem></varlistentry>
    <varlistentry><term>b :</term>
       <listitem><para> a 1-by-1 matrix of doubles, the number of resamples (default b=200)</para></listitem></varlistentry>
-   <varlistentry><term>arg1,...,argn :</term>
-      <listitem><para> extra arguments of T</para></listitem></varlistentry>
    <varlistentry><term>c :</term>
       <listitem><para> a matrix of doubles, the variance-covariance matrix</para></listitem></varlistentry>
    <varlistentry><term>y :</term>
@@ -59,7 +56,7 @@ of T(x) assuming that x is a representative sample from
 the underlying distribution of x.
    </para>
    <para>
-The function "T" must have the following header:
+The function T must have the following header:
 <screen>
 p=T(x)
 </screen>
@@ -70,37 +67,12 @@ shape (e.g. 2-by-2), the shape of <literal>p</literal> is reshaped
 into a column vector with <literal>m</literal> components.
    </para>
    <para>
-It may happen that the function "T" require extra-arguments.
-In this case, the calling sequence may be
-<screen>
-p=T(x,arg1,arg2,...)
-</screen>
-where arg1, arg2, etc... are automatically added at the end
-of the calling sequence of T.
+See "T and extra arguments" for details on how to pass extra-arguments
+to T.
    </para>
    <para>
 If T is multidimensional
 then the covariance matrix is estimated.
-   </para>
-   <para>
-For some parameter estimate functions T, the
-<literal>covboot</literal> function performs the computations
-block-by-block, in order to improve the performance.
-The known functions are :
-<itemizedlist>
-<listitem><para>
-"mean"
-</para></listitem>
-<listitem><para>
-"stdev"
-</para></listitem>
-<listitem><para>
-"median"
-</para></listitem>
-<listitem><para>
-"quantile"
-</para></listitem>
-</itemizedlist>
    </para>
    <para>
 </para>
@@ -114,9 +86,9 @@ The known functions are :
 n = 20;
 x=distfun_chi2rnd(3,n,1);
 mean(x)
-c=covboot(x,"mean")
-c=covboot(x,"mean",50000)
-[c,y]=covboot(x,"mean");
+c=covboot(x,mean)
+c=covboot(x,mean,50000)
+[c,y]=covboot(x,mean);
 size(y)
 
 // Case where the parameter to estimate is multivariate:
@@ -127,8 +99,8 @@ X2=distfun_unifrnd(0,1,n,1);
 X3=distfun_normrnd(0,1,n,1);
 x = [X1,X2+X3];
 cov(x)
-c=covboot(x,"cov")
-[c,y]=covboot(x,"cov");
+c=covboot(x,cov)
+[c,y]=covboot(x,cov);
 size(y)
 
 // Test with a user-defined function.
@@ -137,17 +109,17 @@ y=mean(x)
 endfunction
 n = 20;
 x=distfun_chi2rnd(3,n,1);
-c=covboot(x,"mymean")
+c=covboot(x,mymean)
 
 // With extra-arguments for T.
 x=distfun_chi2rnd(3,20,5);
 mean(x,"r")
-c=covboot(x,"mean",[],"r")
+c=covboot(x,list(mean,"r"))
 
 // With extra-arguments for T, and
 // multivariante case
 x=distfun_chi2rnd(3,20,5);
-c=covboot(x,"mean",[],"r")
+c=covboot(x,list(mean,"r"))
 
    ]]></programlisting>
 </refsection>
