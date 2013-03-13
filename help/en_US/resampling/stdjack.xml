@@ -51,7 +51,7 @@ Jackknife estimate of the standard deviation of the parameter
 estimate T(x).
    </para>
    <para>
-The function "T" must have the following header:
+The function T must have the following header:
 <screen>
 p=T(x)
 </screen>

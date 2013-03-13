@@ -37,8 +37,6 @@
       <listitem><para> a matrix of doubles</para></listitem></varlistentry>
    <varlistentry><term>T :</term>
       <listitem><para> a function which computes the empirical estimate from x</para></listitem></varlistentry>
-   <varlistentry><term>arg1,...,argn :</term>
-      <listitem><para> extra arguments of T</para></listitem></varlistentry>
    <varlistentry><term>c :</term>
       <listitem><para> a 1-by-1 matrix of doubles, the estimate of the covariance matrix</para></listitem></varlistentry>
    <varlistentry><term>y :</term>
@@ -58,7 +56,7 @@ the underlying distribution of x.
 If T is multidimensional then the covariance matrix is estimated.
    </para>
    <para>
-The function "T" must have the following header:
+The function T must have the following header:
 <screen>
 p=T(x)
 </screen>

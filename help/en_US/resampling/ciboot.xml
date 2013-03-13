@@ -76,9 +76,6 @@ to T.
    </para>
    <para>
 The available values of <literal>method</literal> are the following.
-For each method, we indicate the default value of b.
-   </para>
-   <para>
 <itemizedlist>
 <listitem><para>
 method=1.  Normal approximation (std is bootstrap).
