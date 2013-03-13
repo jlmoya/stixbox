@@ -22,6 +22,16 @@ funmat = [
   "corrcoef"
   "quantile"
   "ksdensity"
+  ];
+macrosdir = cwd +"../../macros";
+demosdir = [];
+modulename = "stixbox";
+helptbx_helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename , %t );
+//
+// Generate the regression help
+mprintf("Updating stixbox/regression\n");
+helpdir = fullfile(cwd,"regression");
+funmat = [
   "regres"
   "regresprint"
   ];
