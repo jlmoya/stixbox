@@ -1,6 +1,6 @@
-// Copyright (C) 2013 - Michael Baudin
-// Copyright (C) 2010 - DIGITEO - Michael Baudin
-// Copyright (C) 1993 - 1995 - Anders Holtsberg
+// Copyright (c) 2013 - Michael Baudin
+// Copyright (c) 2010 - DIGITEO - Michael Baudin
+// Copyright (c) 1993 - 1995 - Anders Holtsberg
 //
 // This file must be used under the terms of the CeCILL.
 // This source file is licensed as described in the file COPYING, which
@@ -8,34 +8,34 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-function [C,y]=covjack(x,theta,p1,p2,p3,p4,p5,p6,p7,p8,p9)
+function [c,y]=covjack(x,theta,p1,p2,p3,p4,p5,p6,p7,p8,p9)
     // Jackknife estimate of the variance of a parameter estimate.
     //  
     // Calling Sequence
-    // C=covjack(X,"T")
-    // C=covjack(X,"T",arg1,....,argn)
-    // [C,y]=covjack(...)
+    // c=covjack(x,"T")
+    // c=covjack(x,"T",arg1,....,argn)
+    // [c,y]=covjack(...)
     //
     // Parameters
-    // X : a matrix of doubles
-    // T : a function which computes the empirical estimate from X
+    // x : a matrix of doubles
+    // T : a function which computes the empirical estimate from x
     // arg1,...,argn : extra arguments of T
-    // C : a 1-by-1 matrix of doubles, the estimate of the covariance matrix
-    // y : a m-by-n matrix of doubles, the parameter estimates of the resamples, where m is the size of the parameter estimate and n is the length of X.
+    // c : a 1-by-1 matrix of doubles, the estimate of the covariance matrix
+    // y : a m-by-n matrix of doubles, the parameter estimates of the resamples, where m is the size of the parameter estimate and n is the length of x.
     //
     // Description
-    // The function computes T(X) with one observation removed at a
+    // The function computes T(x) with one observation removed at a
     // time and uses the result to compute an estimate of the variance 
-    // of T(X) assuming that X is a representative sample from
-    // the underlying distribution of X. 
+    // of T(x) assuming that x is a representative sample from
+    // the underlying distribution of x. 
     //
     // If T is multidimensional then the covariance matrix is estimated.
     //
     // The function "T" must have the following header:
     // <screen>
-    // p=T(X)
+    // p=T(x)
     // </screen>
-    // where <literal>X</literal> is the sample or the resample 
+    // where <literal>x</literal> is the sample or the resample 
     // and <literal>p</literal> is a m-by-1 matrix of doubles. 
     // In the case where the parameter estimate has a more general 
     // shape (e.g. 2-by-2), the shape of <literal>p</literal> is reshaped 
@@ -44,7 +44,7 @@ function [C,y]=covjack(x,theta,p1,p2,p3,p4,p5,p6,p7,p8,p9)
     // It may happen that the function "T" require extra-arguments. 
     // In this case, the calling sequence may be
     // <screen>
-    // p=T(X,arg1,arg2,...)
+    // p=T(x,arg1,arg2,...)
     // </screen>
     // where arg1, arg2, etc... are automatically added at the end 
     // of the calling sequence of T.
@@ -54,23 +54,23 @@ function [C,y]=covjack(x,theta,p1,p2,p3,p4,p5,p6,p7,p8,p9)
     // enough, the median being one example.
     //
     // Examples
-    // X=distfun_unifrnd(0,1,100,1);
-    // C=covjack(X,"mean")
+    // x=distfun_unifrnd(0,1,100,1);
+    // c=covjack(x,"mean")
     // // Get y
-    // [C,y]=covjack(X,"mean");
+    // [c,y]=covjack(x,"mean");
     // size(y)
     // 
     // // With extra-arguments for T.
-    // X=distfun_chi2rnd(3,20,5);
-    // mean(X,"r")
-    // C=covjack(X,"mean","r")
+    // x=distfun_chi2rnd(3,20,5);
+    // mean(x,"r")
+    // c=covjack(x,"mean","r")
     //
     // Authors
-    // Copyright (C) 2013 - Michael Baudin
-    // Copyright (C) 2010 - DIGITEO - Michael Baudin
-    // Copyright (C) 1993 - 1995 - Anders Holtsberg
+    // Copyright (c) 2013 - Michael Baudin
+    // Copyright (c) 2010 - DIGITEO - Michael Baudin
+    // Copyright (c) 1993 - 1995 - Anders Holtsberg
 
-    C=[];
+    c=[];
     y=[];
     [nargout,nargin] = argn(0)
     //
@@ -95,5 +95,5 @@ function [C,y]=covjack(x,theta,p1,p2,p3,p4,p5,p6,p7,p8,p9)
         y(:,i) = yy(:);
     end
 
-    C = cov(y')*((n-1)^2)/n;
+    c = cov(y')*((n-1)^2)/n;
 endfunction

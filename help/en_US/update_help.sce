@@ -47,6 +47,7 @@ funmat = [
   "ciboot"
   "covboot"
   "covjack"
+  "rboot"
   "stdjack"
   "stdboot"
   ];

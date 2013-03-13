@@ -24,8 +24,8 @@
 <refsynopsisdiv>
    <title>Calling Sequence</title>
    <synopsis>
-   s=stdjack(X,"T")
-   s=stdjack(X,"T",arg1,....,argn)
+   s=stdjack(x,"T")
+   s=stdjack(x,"T",arg1,....,argn)
    [s,y]=stdjack(...)
    
    </synopsis>
@@ -34,10 +34,10 @@
 <refsection>
    <title>Parameters</title>
    <variablelist>
-   <varlistentry><term>X :</term>
+   <varlistentry><term>x :</term>
       <listitem><para> a matrix of doubles</para></listitem></varlistentry>
    <varlistentry><term>T :</term>
-      <listitem><para> a function which computes the empirical estimate from X</para></listitem></varlistentry>
+      <listitem><para> a function which computes the empirical estimate from x</para></listitem></varlistentry>
    <varlistentry><term>arg1,...,argn :</term>
       <listitem><para> extra arguments of T</para></listitem></varlistentry>
    <varlistentry><term>s :</term>
@@ -50,12 +50,33 @@
 <refsection>
    <title>Description</title>
    <para>
-Jackknife estimate of the standard deviation of a parameter estimate.
+Jackknife estimate of the standard deviation of the parameter
+estimate T(x).
+   </para>
+   <para>
+The function "T" must have the following header:
+<screen>
+p=T(x)
+</screen>
+where <literal>x</literal> is the sample or the resample
+and <literal>p</literal> is a m-by-1 matrix of doubles.
+In the case where the parameter estimate has a more general
+shape (e.g. 2-by-2), the shape of <literal>p</literal> is reshaped
+into a column vector with <literal>m</literal> components.
+   </para>
+   <para>
+It may happen that the function "T" require extra-arguments.
+In this case, the calling sequence may be
+<screen>
+p=T(x,arg1,arg2,...)
+</screen>
+where arg1, arg2, etc... are automatically added at the end
+of the calling sequence of T.
    </para>
    <para>
 The function is equal to
 <screen>
-sqrt(diag(covjack(X,"T")))
+sqrt(diag(covjack(x,"T")))
 </screen>
    </para>
    <para>
@@ -66,16 +87,16 @@ sqrt(diag(covjack(X,"T")))
    <title>Examples</title>
    <programlisting role="example"><![CDATA[
 n = 20;
-X=distfun_chi2rnd(3,n,1);
-s=stdjack(X,"mean")
+x=distfun_chi2rnd(3,n,1);
+s=stdjack(x,"mean")
 // Get y
-[s,y]=stdjack(X,"mean");
+[s,y]=stdjack(x,"mean");
 size(y)
 
 // With extra arguments
-X=distfun_chi2rnd(3,50,5);
-mean(X,"r")
-[s,y]=stdjack(X,"mean","r");
+x=distfun_chi2rnd(3,50,5);
+mean(x,"r")
+[s,y]=stdjack(x,"mean","r");
 size(y)
 
    ]]></programlisting>
