@@ -97,3 +97,16 @@ demosdir = [];
 modulename = "stixbox";
 helptbx_helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename , %t );
 
+//
+// Generate the tests help
+mprintf("Updating stixbox/tests\n");
+helpdir = fullfile(cwd,"tests");
+funmat = [
+  "test1b"
+  "test1n"
+  ];
+macrosdir = cwd +"../../macros";
+demosdir = [];
+modulename = "stixbox";
+helptbx_helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename , %t );
+

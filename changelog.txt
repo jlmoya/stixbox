@@ -129,6 +129,14 @@ plot(X,B(1)*ones(X)+B(2)*X,"r-")
 	* Fixed bug #1071
 	  http://forge.scilab.org/index.php/p/stixbox/issues/1071/
 	  rboot had no example
+	* Fixed the test1b function : the confidence interval for the 
+	  standard deviation was wrong. 
+	  This is because the stdev function in Scilab returns a scalar, 
+	  while Matlab's std returns a row vector.
+	* Added help page and unit test for test1b.
+	* Added help page and unit test for test1n.
+	  Fixed implementation : pt, qt and qchisq did not 
+	  exist anymore.
 
 stixbox (2.1)
     * Fixed bug #1025 : qqplot had no example
