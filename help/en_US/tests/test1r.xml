@@ -45,10 +45,13 @@
 <refsection>
    <title>Description</title>
    <para>
+Test for median equals 0 using rank test.
+   </para>
+   <para>
 This is called the Wilcoxon signed rank test. It is two sided.
    </para>
    <para>
-If you want a one sided alternative then devide pval by 2.
+If you want a one sided alternative then divide pval by 2.
    </para>
    <para>
 </para>
@@ -62,6 +65,11 @@ pval=test1r(x)
 [pval,ranksum]=test1r(x)
 
    ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>Bibliography</title>
+   <para>http://en.wikipedia.org/wiki/Wilcoxon_signed-rank_test</para>
 </refsection>
 
 <refsection>

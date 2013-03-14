@@ -9,22 +9,43 @@
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
 function [pval,r]=test2r(x,y)
-    //Test for equal location of two samples using rank test
-    // 
-    // [pval, ranksum] = test1r(x,y)
+    // Test location equality of two samples using rank test
+    //  
+    // Calling Sequence
+    // pval=test2r(x,y)
+    // [pval,ranksum]=test2r(x,y)
     //
-    // This is the Wilcoxon-Mann-Whitney test. It is two sided.
+    // Parameters
+    // x : a n-by-1 matrix of doubles
+    // y : a n-by-1 matrix of doubles
+    // pval : a 1-by-1 matrix of doubles, the two-sided p-value
+    // ranksum : a 1-by-1 matrix of doubles, the rank sum statistics
+    // 
+    // Description
+    // Test location equality of two samples using rank test.
+    //
+    // This is the Wilcoxon-Mann-Whitney test. 
+    // It is two sided.
+    //
     // If you want a one sided alternative then divide pval by 2.
     //
+    // Examples
+    // x=distfun_binornd(10,0.5,20,1);
+    // y=distfun_binornd(10,0.5,20,1);
+    // pval=test2r(x,y)
+    // [pval,ranksum]=test2r(x,y)
+    //
+    // Bibliography
+    // http://en.wikipedia.org/wiki/Mann%E2%80%93Whitney_U
+    //
     // Authors
-// Copyright (C) 2013 - Michael Baudin
-// Copyright (C) 2010 - DIGITEO - Michael Baudin
-// Copyright (C) 1993 - 1995 - Anders Holtsberg
+    // Copyright (C) 2013 - Michael Baudin
+    // Copyright (C) 2010 - DIGITEO - Michael Baudin
+    // Copyright (C) 1993 - 1995 - Anders Holtsberg
 
     pval=[];
     r=[];
-
-
+    //
     x = x(:);
     x = x(find(x~=0)');
     y = y(:);
@@ -52,7 +73,7 @@ function [pval,r]=test2r(x,y)
     ranksum = r;
 
     // --- and the propability under the null hypothesis of that
-    //     outome or worse is ...
+    //     outcome or worse is ...
 
     r = r-n*(n+1)/2;
     r = min(r,m*n-r);

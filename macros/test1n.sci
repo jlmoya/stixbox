@@ -27,7 +27,7 @@ function [pval,cimean,cistd]=test1n(x,c)
     // cistd : a 1-by-3 matrix of doubles, the confidence interval for the standard deviation
     //
     // Description
-    // Assume that the sample is normal, tests and compute confidence 
+    // Assume that the sample is normal, test and compute confidence 
     // intervals.
     //
     // The confidence intervals are of the form 

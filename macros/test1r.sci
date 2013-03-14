@@ -21,14 +21,19 @@ function [pval,r]=test1r(x)
     // ranksum : a 1-by-1 matrix of doubles, the rank sum statistics
     // 
     // Description
+    // Test for median equals 0 using rank test.
+    //
     // This is called the Wilcoxon signed rank test. It is two sided.
     //
-    // If you want a one sided alternative then devide pval by 2.
+    // If you want a one sided alternative then divide pval by 2.
     //
     // Examples
     // x=distfun_normrnd(0,1,20,1);
     // pval=test1r(x)
     // [pval,ranksum]=test1r(x)
+    //
+    // Bibliography
+    // http://en.wikipedia.org/wiki/Wilcoxon_signed-rank_test
     //
     // Authors
     // Copyright (C) 2013 - Michael Baudin
