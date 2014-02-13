@@ -34,9 +34,9 @@
    <title>Parameters</title>
    <variablelist>
    <varlistentry><term>x :</term>
-      <listitem><para> a n-by-1 matrix of doubles</para></listitem></varlistentry>
+      <listitem><para> a nx-by-1 matrix of doubles</para></listitem></varlistentry>
    <varlistentry><term>y :</term>
-      <listitem><para> a n-by-1 matrix of doubles</para></listitem></varlistentry>
+      <listitem><para> a ny-by-1 matrix of doubles</para></listitem></varlistentry>
    <varlistentry><term>pval :</term>
       <listitem><para> a 1-by-1 matrix of doubles, the two-sided p-value</para></listitem></varlistentry>
    <varlistentry><term>ranksum :</term>

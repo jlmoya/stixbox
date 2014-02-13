@@ -22,6 +22,8 @@ funmat = [
   "corrcoef"
   "quantile"
   "ksdensity"
+  "betainc"
+  "betaln"
   ];
 macrosdir = cwd +"../../macros";
 demosdir = [];

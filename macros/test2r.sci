@@ -16,8 +16,8 @@ function [pval,r]=test2r(x,y)
     // [pval,ranksum]=test2r(x,y)
     //
     // Parameters
-    // x : a n-by-1 matrix of doubles
-    // y : a n-by-1 matrix of doubles
+    // x : a nx-by-1 matrix of doubles
+    // y : a ny-by-1 matrix of doubles
     // pval : a 1-by-1 matrix of doubles, the two-sided p-value
     // ranksum : a 1-by-1 matrix of doubles, the rank sum statistics
     // 
