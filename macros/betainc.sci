@@ -62,5 +62,5 @@ function y=betainc(varargin)
     w = varargin(3)
     lowertail = apifun_argindefault ( varargin , 4 , %t )
     //
-    y=distfun_betacdf(x,z,w)
+    y=distfun_betacdf(x,z,w,lowertail)
 endfunction 
