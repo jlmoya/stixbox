@@ -6,8 +6,6 @@ Purpose
 Stixbox is a statistics toolbox which provides datasets, 
 statistical tests and plotting facilities. 
 
-It is compatible with the french examination "agregation de mathematiques". 
-
 Features
 --------
 
@@ -98,7 +96,7 @@ Authors
 
 The Scilab toolbox stixbox is derived from the matlab stixbox 1.1 version 
 
-* Copyright (C) 2012-2013 - Michael Baudin
+* Copyright (C) 2012-2014 - Michael Baudin
 * Copyright (C) 2010-2011 - DIGITEO - Michael Baudin
 * Copyright (C) 2008 - INRIA - Allan CORNET
 * Copyright (C) 2006 - INRIA - Serge Steer

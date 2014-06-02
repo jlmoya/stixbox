@@ -15,35 +15,29 @@ assert_checkequal ( typeof(h) , "constant" );
 assert_checkequal ( and(h>=0) , %t );
 assert_checkequal ( typeof(edge) , "constant" );
 //
-// Sets the approximate number of classes
+// Sets the number of classes
 clf(); 
 [h,edge]=histo(x,10);
 assert_checkequal ( typeof(h) , "constant" );
+assert_checkequal ( size(h) , [1 10] );
 assert_checkequal ( and(h>=0) , %t );
 assert_checkequal ( typeof(edge) , "constant" );
-  //
-// See how the edges moves when we configure the odd argument
-clf(); 
-histo(x,[],1);
-clf(); 
-histo(x,[],10);
-clf(); 
-histo(x,[],100);
-  //
+assert_checkequal ( size(edge) , [1 11] );
+//
 // See without scaling
 clf(); 
-histo(x,[],[],0);
+histo(x,[],%f);
 // See with scaling
 clf(); 
-histo(x,[],[],1);
-  //
+histo(x,[],%f);
+//
 // See various colors and styles
 clf(); 
-histo(x,[],[],[],1);
+histo(x,[],[],1);
 clf(); 
-histo(x,[],[],[],2);
+histo(x,[],[],2);
 clf(); 
-histo(x,[],[],[],3);
+histo(x,[],[],3);
 //
 X = distfun_unifrnd(0,1,100,1);
 edges = 0:0.2:1.; 
