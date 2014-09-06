@@ -95,7 +95,7 @@ function [B,bint,r,rint,stats,fullstats] = regres(varargin)
     // a value near zero indicates a poor fit. 
     //
     // The F statistics tests the null hypothesis 
-    // B(1)==B(2)==...==B(n) agains the alternative 
+    // B(1)=B(2)=...=B(n)=0 against the alternative 
     // hypothesis that there is one nonzero B(i), for 
     // some i=1,2,...,n. 
     // The F test does not tell which of the B(i) is nonzero, 
