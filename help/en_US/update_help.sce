@@ -1,4 +1,4 @@
-// Copyright (C) 2013 - Michael Baudin
+// Copyright (C) 2013 - 2014 - Michael Baudin
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
 //
 // This file must be used under the terms of the CeCILL.
@@ -22,7 +22,9 @@ funmat = [
   "corrcoef"
   "quantile"
   "ksdensity"
+  "ksdensity_kernel"
   "betaln"
+  "stixbox_getpath"
   ];
 macrosdir = cwd +"../../macros";
 demosdir = [];

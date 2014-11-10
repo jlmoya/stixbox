@@ -1,7 +1,8 @@
+// Copyright (C) 2014 - Michael Baudin
 // Copyright (C) 2008 - DIGITEO - Allan CORNET
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
 
-function root_tlbx = loadstixboxlib()
+function stixboxlib = loadstixboxlib()
 
     modulename = "Stixbox"
     mprintf("Start %s\n", modulename);
@@ -45,15 +46,6 @@ function root_tlbx = loadstixboxlib()
     mprintf("\tType ""help stixbox_contents"" for quick start.\n");
     mprintf("\tType ""demo_gui()"" and search for ""Stixbox"" for Demonstrations.\n");
 
-    // =============================================================================
-    // Create a function which returns the path to the module
-    longpath = getlongpathname(root_tlbx)
-    deff("path = stixbox_getpath()","path="""+longpath+"""");
-
-    // =============================================================================
-    // Create variables at level #0
-    [stixboxlib, stixbox_getpath] = resume(stixboxlib, stixbox_getpath)
-
 endfunction
 
 if ( isdef("stixboxlib") ) then
@@ -61,5 +53,5 @@ if ( isdef("stixboxlib") ) then
   return;
 end
 
-loadstixboxlib();
+stixboxlib=loadstixboxlib();
 clear loadstixboxlib;

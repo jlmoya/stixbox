@@ -11,50 +11,59 @@ Features
 
  * Cumulated Distribution Functions
    * pks : Kolmogorov Smirnov distribution function 
- * Random Numbers
-   * rexpweib : Random numbers from the exponential or weibull distributions 
  * Datasets
    * getdata : Famous datasets 
  * Graphics
-   * histo : plot a histogram 
-   * identify : Identify points on a plot by clicking with the mouse 
-   * plotsym : Plot with symbols 
+   * Tutorial : Demos of the graphics.
+   * bubblechart : Plot a bubble chart
+   * bubblematrix : Plot a bubble chart
+   * histo : Plot a histogram
+   * identify : Identify points on a plot with mouse clicks
    * plotmatrix : Plot an X vx Y scatter plot matrix
-   * qqnorm : Normal probability paper 
-   * qqplot : Plot empirical quantile vs empirical quantile 
-   * stairs : Plots the Empirical Cumulated Distribution.
+   * plotsym : Plot with symbols
+   * qqnorm : Normal probability paper
+   * qqplot : Create a QQ-plot
+   * stairs : Stairstep graph
  * Logistic Regression
    * lodds : Log odds function 
    * loddsinv : inverse of log odd 
    * logitfit : Fit a logistic regression model 
  * Miscellaneous
-   * betainc : Incomplete beta function 
    * betaln : Logarithm of beta function 
    * cov : Covariance matrix 
    * ksdensity : Kernel smoothing density estimate
+   * ksdensity_kernel : Evaluate kernel at standardized argument u
    * quantile : Empirical quantile (percentile). 
    * regres : Multiple linear regression
    * regresprint : Print linear regression
+   * stixbox_getpath : Returns the path to the current module.
  * Polynomials
    * polyfit : Polynomial curve fitting 
    * polyval : Polynomial evaluation 
+ * Random Numbers
+   * rexpweib : Random numbers from the exponential or weibull distributions 
+ * Regression
+   * cmpmod : Compare linear submodel versus larger one
+   * lsfit : Fit a multiple regression normal model
+   * lsselect : Select a predictor subset for regression
+   * regres : Multiple linear regression
+   * regresprint : Print linear regression
  * Resampling Techniques
-   * ciboot : Various bootstrap confidence intervals 
-   * covboot : Bootstrap estimate of the variance of a parameter estimate 
-   * covjack : Jackknife estimate of the variance of a parameter estimate 
-   * rboot : Simulate a bootstrap resample from a sample 
-   * stdboot : Bootstrap estimate of the parameter standard deviation 
-   * stdjack : Jackknife estimate of the standard deviation of a parameter estimate 
+   * T and extra arguments : How to use extra-arguments in T.
+   * ciboot : Bootstrap confidence intervals
+   * covboot : Bootstrap estimate of the variance of a parameter estimate.
+   * covjack : Jackknife estimate of the variance of a parameter estimate.
+   * rboot : Simulate a bootstrap resample
+   * stdboot : Bootstrap estimate of the parameter standard deviation.
+   * stdjack : Jackknife estimate of the standard deviation of a parameter estimate.
  * Tests, confidence intervals and model estimation
-   * ciquant : Nonparametric confidence interval for quantile 
-   * cmpmod : Compare linear submodel versus larger one 
-   * kstwo : Kolmogorov-Smirnov statistic from two samples 
-   * lsfit : Fit a multiple regression normal model 
-   * lsselect : Select a predictor subset for regression 
-   * test1b : Bootstrap t test and confidence interval for the mean 
-   * test1n : Tests and confidence intervals based on a normal sample 
-   * test1r : Test for median equals 0 using rank test 
-   * test2n : Tests and confidence intervals based on two normal samples with common variance 
+   * ciquant : Nonparametric confidence interval for quantile
+   * kstwo : Kolmogorov-Smirnov statistic from two samples
+   * test1b : Bootstrap test that mean equals zero
+   * test1n : Test that mean equals zero (Normal)
+   * test1r : Test for median equals 0 using rank test
+   * test2n : Tests two normal samples with equal variance
+   * test2r : Test location equality of two samples using rank test
 
 Dependencies 
 ------------
@@ -62,29 +71,29 @@ Dependencies
  * This module depends on Scilab (v>=5.4).
  * This module depends on the "apifun" module.
  * This module depends on the "helptbx" module.
- * This module depends on the "distfun" module (v>=0.6).
+ * This module depends on the "distfun" module (v>=0.8).
  * This module depends on the "linalg" module (v>=0.3.1).
  * This module depends on the "makematrix" module (v>=0.4)
 
 TODO
 -----
 
+ * Remove rexpweib : now available in distfun.
+ * Remove pks : now available in distfun.
  * Create unit tests for all functions.
  * Add examples where necessary.
- * Put the help content into the Scilab macros, and generate the help with help_from_sci.
+ * Put the help content into the Scilab macros, and 
+   generate the help with help_from_sci.
  * Add a warnobsolete for the std functions.
  * Merge the stixbox/cov and Scilab/covar functions.
  * Remove the emulation functions mtlb_*.
  * Use apifun where appropriate.
  * Update the stixtest.dem script. 
-   Display a listbox with all the available distribution functions instead 
-   of letting the user type "Enter" in the console.
+   Display a listbox with all the available distribution 
+   functions instead of letting the user type "Enter" in the console.
  * What is the difference between Stixbox/histo and Scilab/histplot ? 
    Stixbox/histo returns the number of items in each class, and not Scilab/histplot. 
    In Scilab/histplot, the number of classes is mandatory, it is optional in Stixbox/histo.
- * What is the difference between std and st_deviation ?
- * Separate rexpweib into rexp and rweib
-
 
 Bibliography
 ------------
@@ -93,8 +102,6 @@ http://www.maths.lth.se/matstat/stixbox/
 
 Authors
 -------
-
-The Scilab toolbox stixbox is derived from the matlab stixbox 1.1 version 
 
 * Copyright (C) 2012-2014 - Michael Baudin
 * Copyright (C) 2010-2011 - DIGITEO - Michael Baudin
@@ -105,10 +112,12 @@ The Scilab toolbox stixbox is derived from the matlab stixbox 1.1 version
 * Copyright (C) INRIA - Maurice Goursat
 * Copyright (C) 2000 - Anders Holtsberg
 
+The Scilab toolbox stixbox is derived from the matlab 
+stixbox version 1.1.
+
 Licence
 -------
 
 This toolbox is released under the CeCILL_V2 licence :
 
 http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
-

@@ -1,6 +1,11 @@
 changelog of the Stixbox Toolbox
 
-stixbox (not released yet)
+stixbox (2.3)
+    * Created stixbox_getpath.
+    * Fixed bugs in ksdensity : the function was broken.
+Completely updated the implementation.
+Created ksdensity_kernel to be able to directly evaluate 
+the kernel (and plot it).
     * Updated help pages for betaln.
       Created associated unit tests.
     * Removed betainc. To update your code, please replace 

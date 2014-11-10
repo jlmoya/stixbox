@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ *
+ * This help file was generated from ksdensity_kernel.sci using help_from_sci().
+ *
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="ksdensity_kernel" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:scilab="http://www.scilab.org"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+  <refnamediv>
+    <refname>ksdensity_kernel</refname>
+    <refpurpose>Evaluate kernel at standardized argument u</refpurpose>
+  </refnamediv>
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   K=ksdensity_kernel(u)
+   K=ksdensity_kernel(u,akernel)
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>u :</term>
+      <listitem><para> a npoints-by-1 matrix of doubles, the points to evaluate the kernel</para></listitem></varlistentry>
+   <varlistentry><term>akernel :</term>
+      <listitem><para> a 1-by-1 matrix of strings, the type of kernel (default="normal"). Available values are "normal", "biweight", "triangle", "epanechnikov".</para></listitem></varlistentry>
+   <varlistentry><term>K :</term>
+      <listitem><para> a npoints-by-1 matrix of doubles, the kernel value</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+Evaluate the kernel at point u.
+   </para>
+   <para>
+The available kernels are the following.
+   </para>
+   <para>
+<itemizedlist>
+<listitem><para>
+If akernel=="normal",
+   </para>
+   <para>
+<latex>
+K(u)= \frac{1}{\sqrt{2\pi}} e^{-\frac{u^2}{2}}
+</latex>
+</para></listitem>
+<listitem><para>
+If akernel=="biweight",
+   </para>
+   <para>
+<latex>
+K(u)= \frac{15}{16}(1-u^2)^2
+</latex>
+   </para>
+   <para>
+if abs(u)&lt;1, and zero elsewhere.
+</para></listitem>
+<listitem><para>
+If akernel=="triangle",
+   </para>
+   <para>
+<latex>
+K(u)= 1-|u|
+</latex>
+   </para>
+   <para>
+if abs(u)&lt;1, and zero elsewhere.
+</para></listitem>
+<listitem><para>
+If akernel=="epanechnikov",
+   </para>
+   <para>
+<latex>
+K(u)= \frac{3}{4} (1-u^2)
+</latex>
+   </para>
+   <para>
+if abs(u)&lt;1, and zero elsewhere.
+</para></listitem>
+</itemizedlist>
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+// Plot available kernels
+scf();
+//
+subplot(2,2,1)
+title("Normal")
+u=linspace(-3,3,100);
+K=ksdensity_kernel(u,"normal");
+plot(u,K,"r-")
+//
+subplot(2,2,2)
+title("Epanechnikov")
+u=linspace(-1.5,1.5,100);
+K=ksdensity_kernel(u,"epanechnikov");
+plot(u,K,"r-")
+//
+subplot(2,2,3)
+title("Biweight")
+u=linspace(-1.5,1.5,100);
+K=ksdensity_kernel(u,"biweight");
+plot(u,K,"r-")
+//
+subplot(2,2,4)
+title("Triangle")
+u=linspace(-1.5,1.5,101);
+K=ksdensity_kernel(u,"triangle");
+plot(u,K,"r-")
+//
+// Plot available kernels
+scf();
+xlabel("u");
+ylabel("K(u)");
+u=linspace(-1.5,1.5,101);
+K=ksdensity_kernel(u,"normal");
+plot(u,K,"m-")
+K=ksdensity_kernel(u,"epanechnikov");
+plot(u,K,"b--")
+K=ksdensity_kernel(u,"biweight");
+plot(u,K,"r-.")
+K=ksdensity_kernel(u,"triangle");
+plot(u,K,"g-")
+legend(["Normal","Epanechnikov","Biweight","Triangle"]);
+
+   ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Copyright (C) 2013 - Michael Baudin</member>
+   </simplelist>
+</refsection>
+
+<refsection>
+   <title>Bibliography</title>
+   <para>http://en.wikipedia.org/wiki/Kernel_(statistics)#Kernel_functions_in_common_use</para>
+</refsection>
+</refentry>

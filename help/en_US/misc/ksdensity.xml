@@ -32,7 +32,7 @@
    ksdensity(x,xi,"width",width)
    f=ksdensity(...)
    [f,xi]=ksdensity(...)
-   [f,xi,u]=ksdensity(...)
+   [f,xi,width]=ksdensity(...)
    
    </synopsis>
 </refsynopsisdiv>
@@ -44,7 +44,7 @@
       <listitem><para> a n-by-1 matrix of doubles, the data</para></listitem></varlistentry>
    <varlistentry><term>xi :</term>
       <listitem><para> a npoints-by-1 matrix of doubles, the points where the density is estimated</para></listitem></varlistentry>
-   <varlistentry><term>u,width :</term>
+   <varlistentry><term>width :</term>
       <listitem><para> a 1-by-1 matrix of doubles, positive, the width of the kernel (default=Silverman's rule).</para></listitem></varlistentry>
    <varlistentry><term>support :</term>
       <listitem><para> a 1-by-1 matrix of string, the support (default="unbounded"). If support is "unbounded", all real values are possible. If support is "positive", only positive values are possible.</para></listitem></varlistentry>
@@ -81,6 +81,10 @@ For i=1,2,...,npoints, f(i) is the estimate
 of the probability density at xi(i).
    </para>
    <para>
+More details on the kernels available in this function
+is provided in the help of ksdensity_kernel.
+   </para>
+   <para>
 </para>
 </refsection>
 
@@ -88,25 +92,25 @@ of the probability density at xi(i).
    <title>Examples</title>
    <programlisting role="example"><![CDATA[
 X=distfun_normrnd(0,1,1000,1);
-[f,xi,u]=ksdensity(X);
-gh=scf();
-histo(X,[],[],1);
+[f,xi,width]=ksdensity(X);
+scf();
+histo(X,[],%t);
 plot(xi,f,"r-");
 xtitle("Kernel density estimate","X","Density");
 legend(["Data","PDF estimate"]);
 
 // Set the kernel width
 X=distfun_normrnd(0,1,1000,1);
-[f,xi,u]=ksdensity(X,"width",0.5);
+[f,xi,width]=ksdensity(X,"width",0.5);
 scf();
-histo(X,[],[],1);
+histo(X,[],%t);
 plot(xi,f,"r-");
 
 // Set the number of points
 X=distfun_normrnd(0,1,1000,1);
-[f,xi,u]=ksdensity(X,"npoints",500);
+[f,xi,width]=ksdensity(X,"npoints",500);
 scf();
-histo(X,[],[],1);
+histo(X,[],%t);
 plot(xi,f,"r-");
 
 // Set the kernel
@@ -114,29 +118,29 @@ scf();
 X=distfun_normrnd(0,1,1000,1);
 //
 subplot(2,2,1);
-histo(X,[],[],1);
-[f,xi,u]=ksdensity(X,"kernel","normal");
+histo(X,[],%t);
+[f,xi,width]=ksdensity(X,"kernel","normal");
 plot(xi,f,"r-");
 xtitle("Gaussian Density Estimate","X","Density")
 legend(["Data","PDF estimate"]);
 //
 subplot(2,2,2);
-histo(X,[],[],1);
-[f,xi,u]=ksdensity(X,"kernel","epanechnikov");
+histo(X,[],%t);
+[f,xi,width]=ksdensity(X,"kernel","epanechnikov");
 plot(xi,f,"r-");
 xtitle("Epanechnikov Density Estimate","X","Density")
 legend(["Data","PDF estimate"]);
 //
 subplot(2,2,3);
-histo(X,[],[],1);
-[f,xi,u]=ksdensity(X,"kernel","biweight");
+histo(X,[],%t);
+[f,xi,width]=ksdensity(X,"kernel","biweight");
 plot(xi,f,"r-");
 xtitle("Biweight Density Estimate","X","Density")
 legend(["Data","PDF estimate"]);
 //
 subplot(2,2,4);
-histo(X,[],[],1);
-[f,xi,u]=ksdensity(X,"kernel","triangle");
+histo(X,[],%t);
+[f,xi,width]=ksdensity(X,"kernel","triangle");
 plot(xi,f,"r-");
 xtitle("Triangular Density Estimate","X","Density")
 legend(["Data","PDF estimate"]);
@@ -145,27 +149,27 @@ legend(["Data","PDF estimate"]);
 X=distfun_normrnd(0,1,1000,1);
 scf();
 //
-[f,xi,u]=ksdensity(X,"width",0.1);
+[f,xi,width]=ksdensity(X,"width",0.1);
 subplot(2,2,1)
-histo(X,[],[],1);
+histo(X,[],%t);
 plot(xi,f,"r-");
 xtitle("width=0.1")
 //
-[f,xi,u]=ksdensity(X,"width",0.25);
+[f,xi,width]=ksdensity(X,"width",0.25);
 subplot(2,2,2)
-histo(X,[],[],1);
+histo(X,[],%t);
 plot(xi,f,"r-");
 xtitle("width=0.25")
 //
-[f,xi,u]=ksdensity(X,"width",0.5);
+[f,xi,width]=ksdensity(X,"width",0.5);
 subplot(2,2,3)
-histo(X,[],[],1);
+histo(X,[],%t);
 plot(xi,f,"r-");
 xtitle("width=0.5")
 //
-[f,xi,u]=ksdensity(X,"width",1.);
+[f,xi,width]=ksdensity(X,"width",1.);
 subplot(2,2,4)
-histo(X,[],[],1);
+histo(X,[],%t);
 plot(xi,f,"r-");
 xtitle("width=1.")
 
@@ -175,7 +179,7 @@ xtitle("width=1.")
 <refsection>
    <title>Authors</title>
    <simplelist type="vert">
-   <member>Copyright (C) 2013 - Michael Baudin</member>
+   <member>Copyright (C) 2013 - 2014 - Michael Baudin</member>
    <member>Copyright (C) 2010 - DIGITEO - Michael Baudin</member>
    <member>Copyright (C) 1993 - 1995 - Anders Holtsberg</member>
    </simplelist>

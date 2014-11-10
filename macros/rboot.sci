@@ -1,4 +1,4 @@
-// Copyright (C) 2013 - Michael Baudin
+// Copyright (C) 2013 - 2014 - Michael Baudin
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
 // Copyright (C) 1993 - 1995 - Anders Holtsberg
 //
@@ -49,7 +49,7 @@ function z=rboot(x,b)
     // z=rboot(x,3)
     //
     // Authors
-    // Copyright (C) 2013 - Michael Baudin
+    // Copyright (C) 2013 - 2014 - Michael Baudin
     // Copyright (C) 2010 - DIGITEO - Michael Baudin
     // Copyright (C) 1993 - 1995 - Anders Holtsberg
 
@@ -65,10 +65,7 @@ function z=rboot(x,b)
     end
     nrows = size(x,"r")
     ncols = size(x,"c")
-    // Workaround for bug ::
-    // http://forge.scilab.org/index.php/p/distfun/issues/1085
-    //U=distfun_unifrnd(0,1,nrows,ncols*b)
-    U=distfun_rndunf(0,1,nrows,ncols*b)
+    U=distfun_unifrnd(0,1,nrows,ncols*b)
     I = ceil(nrows*ncols*U)
     z = zeros(nrows,ncols*b)
     z(:) = x(I)

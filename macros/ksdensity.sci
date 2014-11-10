@@ -1,4 +1,4 @@
-// Copyright (C) 2013 - Michael Baudin
+// Copyright (C) 2013 - 2014 - Michael Baudin
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
 // Copyright (C) 1993 - 1995 - Anders Holtsberg
 //
@@ -8,7 +8,7 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-function [f,xi,u]=ksdensity(varargin)
+function [f,xi,width]=ksdensity(varargin)
     // Kernel smoothing density estimate
     //  
     // Calling Sequence
@@ -20,12 +20,12 @@ function [f,xi,u]=ksdensity(varargin)
     //   ksdensity(x,xi,"width",width)
     //   f=ksdensity(...)
     //   [f,xi]=ksdensity(...)
-    //   [f,xi,u]=ksdensity(...)
+    //   [f,xi,width]=ksdensity(...)
     //
     // Parameters
     // x : a n-by-1 matrix of doubles, the data
     // xi : a npoints-by-1 matrix of doubles, the points where the density is estimated
-    // u,width : a 1-by-1 matrix of doubles, positive, the width of the kernel (default=Silverman's rule).
+    // width : a 1-by-1 matrix of doubles, positive, the width of the kernel (default=Silverman's rule).
     // support : a 1-by-1 matrix of string, the support (default="unbounded"). If support is "unbounded", all real values are possible. If support is "positive", only positive values are possible. 
     // akernel : a 1-by-1 matrix of strings, the type of kernel (default="normal"). Available values are "normal", "biweight", "triangle", "epanechnikov".
     // npoints : a 1-by-1 matrix of doubles, positive, the number of points in the density estimate (default=100)
@@ -48,27 +48,30 @@ function [f,xi,u]=ksdensity(varargin)
     // For i=1,2,...,npoints, f(i) is the estimate 
     // of the probability density at xi(i).
     //
+    // More details on the kernels available in this function 
+    // is provided in the help of ksdensity_kernel.
+    //
     // Examples
     // X=distfun_normrnd(0,1,1000,1);
-    // [f,xi,u]=ksdensity(X);
-    // gh=scf();
-    // histo(X,[],[],1);
+    // [f,xi,width]=ksdensity(X);
+    // scf();
+    // histo(X,[],%t);
     // plot(xi,f,"r-");
     // xtitle("Kernel density estimate","X","Density");
     // legend(["Data","PDF estimate"]);
     //
     // // Set the kernel width
     // X=distfun_normrnd(0,1,1000,1);
-    // [f,xi,u]=ksdensity(X,"width",0.5);
+    // [f,xi,width]=ksdensity(X,"width",0.5);
     // scf();
-    // histo(X,[],[],1);
+    // histo(X,[],%t);
     // plot(xi,f,"r-");
     //
     // // Set the number of points
     // X=distfun_normrnd(0,1,1000,1);
-    // [f,xi,u]=ksdensity(X,"npoints",500);
+    // [f,xi,width]=ksdensity(X,"npoints",500);
     // scf();
-    // histo(X,[],[],1);
+    // histo(X,[],%t);
     // plot(xi,f,"r-");
     //
     // // Set the kernel
@@ -76,29 +79,29 @@ function [f,xi,u]=ksdensity(varargin)
     // X=distfun_normrnd(0,1,1000,1);
     // //
     // subplot(2,2,1);
-    // histo(X,[],[],1);
-    // [f,xi,u]=ksdensity(X,"kernel","normal");
+    // histo(X,[],%t);
+    // [f,xi,width]=ksdensity(X,"kernel","normal");
     // plot(xi,f,"r-");
     // xtitle("Gaussian Density Estimate","X","Density")
     // legend(["Data","PDF estimate"]);
     // //
     // subplot(2,2,2);
-    // histo(X,[],[],1);
-    // [f,xi,u]=ksdensity(X,"kernel","epanechnikov");
+    // histo(X,[],%t);
+    // [f,xi,width]=ksdensity(X,"kernel","epanechnikov");
     // plot(xi,f,"r-");
     // xtitle("Epanechnikov Density Estimate","X","Density")
     // legend(["Data","PDF estimate"]);
     // //
     // subplot(2,2,3);
-    // histo(X,[],[],1);
-    // [f,xi,u]=ksdensity(X,"kernel","biweight");
+    // histo(X,[],%t);
+    // [f,xi,width]=ksdensity(X,"kernel","biweight");
     // plot(xi,f,"r-");
     // xtitle("Biweight Density Estimate","X","Density")
     // legend(["Data","PDF estimate"]);
     // //
     // subplot(2,2,4);
-    // histo(X,[],[],1);
-    // [f,xi,u]=ksdensity(X,"kernel","triangle");
+    // histo(X,[],%t);
+    // [f,xi,width]=ksdensity(X,"kernel","triangle");
     // plot(xi,f,"r-");
     // xtitle("Triangular Density Estimate","X","Density")
     // legend(["Data","PDF estimate"]);
@@ -107,40 +110,38 @@ function [f,xi,u]=ksdensity(varargin)
     // X=distfun_normrnd(0,1,1000,1);
     // scf();
     // //
-    // [f,xi,u]=ksdensity(X,"width",0.1);
+    // [f,xi,width]=ksdensity(X,"width",0.1);
     // subplot(2,2,1)
-    // histo(X,[],[],1);
+    // histo(X,[],%t);
     // plot(xi,f,"r-");
     // xtitle("width=0.1")
     // //
-    // [f,xi,u]=ksdensity(X,"width",0.25);
+    // [f,xi,width]=ksdensity(X,"width",0.25);
     // subplot(2,2,2)
-    // histo(X,[],[],1);
+    // histo(X,[],%t);
     // plot(xi,f,"r-");
     // xtitle("width=0.25")
     // //
-    // [f,xi,u]=ksdensity(X,"width",0.5);
+    // [f,xi,width]=ksdensity(X,"width",0.5);
     // subplot(2,2,3)
-    // histo(X,[],[],1);
+    // histo(X,[],%t);
     // plot(xi,f,"r-");
     // xtitle("width=0.5")
     // //
-    // [f,xi,u]=ksdensity(X,"width",1.);
+    // [f,xi,width]=ksdensity(X,"width",1.);
     // subplot(2,2,4)
-    // histo(X,[],[],1);
+    // histo(X,[],%t);
     // plot(xi,f,"r-");
     // xtitle("width=1.")
     //
     // Authors
-    // Copyright (C) 2013 - Michael Baudin
+    // Copyright (C) 2013 - 2014 - Michael Baudin
     // Copyright (C) 2010 - DIGITEO - Michael Baudin
     // Copyright (C) 1993 - 1995 - Anders Holtsberg
 
     [lhs,rhs]=argn()
     apifun_checkrhs ( "ksdensity" , rhs , 1:5 )
     apifun_checklhs ( "ksdensity" , lhs , 0:3 )
-    f=[];
-    xi=[];
     //
     x=varargin(1)
     xi=apifun_argindefault(varargin,2,[])
@@ -213,51 +214,30 @@ function [f,xi,u]=ksdensity(varargin)
         error(msprintf(gettext("%s: There is a negative element in X."),"ksdensity"));
     end
     //
-    u=width
-    //
-    mn1 = min(x);
-    mx1 = max(x);
-    mn = mn1-(mx1-mn1)/3;
-    mx = mx1+(mx1-mn1)/3;
+    // Get the points where to estimate the density : xi
     if (xi==[]) then
-        xi = linspace(mn,mx,npoints)';
-    end
-    d = xi(2)-xi(1);
-    xh = zeros(xi);
-    xa = (x-mn)/(mx-mn)*npoints;
-    for i = 1:n
-        il = floor(xa(i));
-        a = xa(i)-il;
-        xh(il+[1,2]) = xh(il+[1,2])+[1-a,a]';
-    end
-
-    // --- Compute -------------------------------------------------
-
-    xk = ((-npoints:npoints-1)')*d;
-    if akernel=="normal" then
-        // Normal
-        K = exp(-0.5*(xk/u).^2);
-    elseif akernel=="epanechnikov" then
-        // Epanechnikov
-        K = max(0,1-(xk/u).^2/5);
-    elseif akernel=="biweight" then
-        // Biweight
-        c = sqrt(1/7);
-        K = (1-(xk/u)*c.^2).^2 .* (bool2s((1-abs(xk/u*c))>0));
-    elseif akernel=="triangle" then
-        // Triangular
-        c = sqrt(1/6);
-        K = max(0,1-abs(xk/u*c));
-    end
-    K = K/(sum(K,"m")*d*n);
-    %v=size(xh)
-    f = fft(fft(fftshift(K),-1) .* fft([xh;zeros(%v(1),%v(2))],-1),1);
-    f = real(f(1:npoints));
+        xi=linspace(min(x),max(x),npoints)'
+    end    
+    // Compute the density estimate value at point xi, 
+    // given data in x, 
+    // with kernel "akernel" and with given width.
+    n=size(x,"*")
+    npoints=size(xi,"*")
+    //
+    // 1. Reshape x (the data) into a matrix, with 
+    // one row for each point, and one column for each data
+    x=repmat(x',npoints,1);
+    //
+    // 2. Reshape xi (the points where to evaluate f)
+    // into a matrix, with 
+    // one row for each point, and one column for each data
+    xpoints=repmat(xi,1,n);
+    //
+    u = (xpoints-x)/width; // Standardized parameter
+    K=ksdensity_kernel(u,akernel); // Evaluate Kernel
+    f=sum(K,"c")/(n*width); // Sum
 
     if (support=="positive") then
-        m = sum(bool2s(xi<0));
-        f(m+(1:m)) = f(m+(1:m))+f(m:-1:1);
-        f(1:m) = 0
-        xi(m+[0,1]) = [0,0];
+        f(xi<0) = 0
     end
 endfunction
