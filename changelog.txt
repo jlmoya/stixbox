@@ -1,5 +1,23 @@
 changelog of the Stixbox Toolbox
 
+stixbox (not released yet)
+ * Removed pks function. 
+To update your code, please replace 
+
+// D : KS statistics
+// N : sample size
+x=(sqrt(N)+0.12+0.11/sqrt(N))*D
+p = pks(x);
+
+with 
+
+p = distfun_kscdf(D,N);
+
+   The pks function only provided the 
+   asymptotic probability, while distfun_kscdf 
+   is exact for small N, and more accurate for 
+   large N.
+
 stixbox (2.3)
     * Created stixbox_getpath.
     * Fixed bugs in ksdensity : the function was broken.
