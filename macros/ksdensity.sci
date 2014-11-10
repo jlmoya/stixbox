@@ -134,6 +134,20 @@ function [f,xi,width]=ksdensity(varargin)
     // plot(xi,f,"r-");
     // xtitle("width=1.")
     //
+    // // Estimate CDF
+    // X=distfun_normrnd(0,1,1000,1);
+    // [f,xi,width]=ksdensity(X,"func","cdf","kernel","epanechnikov");
+    // scf();
+    // xlabel("x");
+    // ylabel("P(X<x)");
+    // X=gsort(X,"g","i");
+    // n=size(X,"*");
+    // p=(1:n)/n;
+    // stairs(X,p);
+    // plot(xi,f,"r-");
+    // xtitle("Kernel CDF estimate","X","Density");
+    // legend(["Data","CDF estimate"],2);
+    //
     // Authors
     // Copyright (C) 2013 - 2014 - Michael Baudin
     // Copyright (C) 2010 - DIGITEO - Michael Baudin
@@ -170,6 +184,7 @@ function [f,xi,width]=ksdensity(varargin)
     default.support = "unbounded"
     udefault=1.0600000000000001*st_deviation(x)*(n^(-1/5));
     default.width = udefault
+    default.func = "pdf"
     //
     // 2. Manage (key,value) pairs
     options=apifun_keyvaluepairs (default,varargin(startOptions:$))
@@ -179,6 +194,7 @@ function [f,xi,width]=ksdensity(varargin)
     npoints=options.npoints
     support = options.support
     width = options.width
+    func = options.func
     //
     // Check Type
     apifun_checktype ( "ksdensity" , x , "x" , 1 , "constant" )
@@ -189,6 +205,7 @@ function [f,xi,width]=ksdensity(varargin)
     apifun_checktype ( "ksdensity" , npoints , "npoints" , startOptions , "constant" )
     apifun_checktype ( "ksdensity" , support , "support" , startOptions , "string" )
     apifun_checktype ( "ksdensity" , width , "width" , startOptions , "constant" )
+    apifun_checktype ( "ksdensity" , func , "func" , startOptions , "string" )
     //
     // Check Size
     apifun_checkvector ( "ksdensity" , x , "x" , 1 )
@@ -199,6 +216,7 @@ function [f,xi,width]=ksdensity(varargin)
     apifun_checkscalar ( "ksdensity" , npoints , "npoints" , startOptions )
     apifun_checkscalar ( "ksdensity" , support , "support" , startOptions )
     apifun_checkscalar ( "ksdensity" , width , "width" , startOptions )
+    apifun_checkscalar ( "ksdensity" , func , "func" , startOptions )
     //
     // Check Content
     apifun_checkoption ( "ksdensity" , akernel , "akernel" , startOptions , ..
@@ -209,6 +227,8 @@ function [f,xi,width]=ksdensity(varargin)
     apifun_checkoption ( "ksdensity" , support , "support" , startOptions , ..
     ["unbounded","positive"] )
     apifun_checkgreq ( "ksdensity" , width , "width" , startOptions,tiny)
+    apifun_checkoption ( "ksdensity" , func , "func" , startOptions , ..
+    ["pdf","cdf"] )
     //
     if (support=="positive"&or(x<0)) then
         error(msprintf(gettext("%s: There is a negative element in X."),"ksdensity"));
@@ -234,9 +254,14 @@ function [f,xi,width]=ksdensity(varargin)
     xpoints=repmat(xi,1,n);
     //
     u = (xpoints-x)/width; // Standardized parameter
-    K=ksdensity_kernel(u,akernel); // Evaluate Kernel
-    f=sum(K,"c")/(n*width); // Sum
-
+    if (func=="pdf") then
+        K=ksdensity_kernelpdf(u,akernel); // Evaluate PDF Kernel
+        f=sum(K,"c")/(n*width); // Sum
+    else
+        K=ksdensity_kernelcdf(u,akernel); // Evaluate CDF Kernel
+        f=sum(K,"c")/n; // Sum
+    end
+    //
     if (support=="positive") then
         f(xi<0) = 0
     end

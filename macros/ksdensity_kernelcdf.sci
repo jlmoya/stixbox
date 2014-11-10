@@ -6,12 +6,12 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-function K=ksdensity_kernel(varargin)
-    // Evaluate kernel at standardized argument u
+function K=ksdensity_kernelcdf(varargin)
+    // Evaluate kernel for CDF at standardized argument u
     //  
     // Calling Sequence
-    //   K=ksdensity_kernel(u)
-    //   K=ksdensity_kernel(u,akernel)
+    //   K=ksdensity_kernelcdf(u)
+    //   K=ksdensity_kernelcdf(u,akernel)
     //
     // Parameters
     // u : a npoints-by-1 matrix of doubles, the points to evaluate the kernel
@@ -19,46 +19,7 @@ function K=ksdensity_kernel(varargin)
     // K : a npoints-by-1 matrix of doubles, the kernel value
     //
     // Description
-    // Evaluate the kernel at point u.
-    //
-    // The available kernels are the following.
-    //
-    // <itemizedlist>
-    //   <listitem><para>
-    // If akernel=="normal", 
-    //
-    // <latex>
-    // K(u)= \frac{1}{\sqrt{2\pi}} e^{-\frac{u^2}{2}}
-    // </latex>
-    //   </para></listitem>
-    //   <listitem><para>
-    // If akernel=="biweight", 
-    //
-    // <latex>
-    // K(u)= \frac{15}{16}(1-u^2)^2
-    // </latex>
-    //
-    // if abs(u)<1, and zero elsewhere.
-    //   </para></listitem>
-    //   <listitem><para>
-    // If akernel=="triangle", 
-    //
-    // <latex>
-    // K(u)= 1-|u|
-    // </latex>
-    //
-    // if abs(u)<1, and zero elsewhere.
-    //   </para></listitem>
-    //   <listitem><para>
-    // If akernel=="epanechnikov", 
-    //
-    // <latex>
-    // K(u)= \frac{3}{4} (1-u^2)
-    // </latex>
-    //
-    // if abs(u)<1, and zero elsewhere.
-    //   </para></listitem>
-    // </itemizedlist>
+    // Evaluate the kernel for the CDF at point u.
     // 
     // Examples
     // // Plot available kernels 
@@ -67,25 +28,25 @@ function K=ksdensity_kernel(varargin)
     // subplot(2,2,1)
     // title("Normal")
     // u=linspace(-3,3,100);
-    // K=ksdensity_kernel(u,"normal");
+    // K=ksdensity_kernelcdf(u,"normal");
     // plot(u,K,"r-")
     // // 
     // subplot(2,2,2)
     // title("Epanechnikov")
     // u=linspace(-1.5,1.5,100);
-    // K=ksdensity_kernel(u,"epanechnikov");
+    // K=ksdensity_kernelcdf(u,"epanechnikov");
     // plot(u,K,"r-")
     // // 
     // subplot(2,2,3)
     // title("Biweight")
     // u=linspace(-1.5,1.5,100);
-    // K=ksdensity_kernel(u,"biweight");
+    // K=ksdensity_kernelcdf(u,"biweight");
     // plot(u,K,"r-")
     // // 
     // subplot(2,2,4)
     // title("Triangle")
     // u=linspace(-1.5,1.5,101);
-    // K=ksdensity_kernel(u,"triangle");
+    // K=ksdensity_kernelcdf(u,"triangle");
     // plot(u,K,"r-")
     // // 
     // // Plot available kernels 
@@ -93,13 +54,13 @@ function K=ksdensity_kernel(varargin)
     // xlabel("u");
     // ylabel("K(u)");
     // u=linspace(-1.5,1.5,101);
-    // K=ksdensity_kernel(u,"normal");
+    // K=ksdensity_kernelcdf(u,"normal");
     // plot(u,K,"m-")
-    // K=ksdensity_kernel(u,"epanechnikov");
+    // K=ksdensity_kernelcdf(u,"epanechnikov");
     // plot(u,K,"b--")
-    // K=ksdensity_kernel(u,"biweight");
+    // K=ksdensity_kernelcdf(u,"biweight");
     // plot(u,K,"r-.")
-    // K=ksdensity_kernel(u,"triangle");
+    // K=ksdensity_kernelcdf(u,"triangle");
     // plot(u,K,"g-")
     // legend(["Normal","Epanechnikov","Biweight","Triangle"]);
     //
@@ -110,38 +71,45 @@ function K=ksdensity_kernel(varargin)
     // http://en.wikipedia.org/wiki/Kernel_(statistics)#Kernel_functions_in_common_use
     
     [lhs,rhs]=argn()
-    apifun_checkrhs ( "ksdensity_kernel" , rhs , 1:2 )
-    apifun_checklhs ( "ksdensity_kernel" , lhs , 0:1 )
+    apifun_checkrhs ( "ksdensity_kernelcdf" , rhs , 1:2 )
+    apifun_checklhs ( "ksdensity_kernelcdf" , lhs , 0:1 )
     //
     u=varargin(1)
     akernel=apifun_argindefault(varargin,2,"normal")
     //
     // Check type
-    apifun_checktype ( "ksdensity_kernel" , u , "u" , 1 , "constant" )
-    apifun_checktype ( "ksdensity_kernel" , akernel , "kernel" , 2 , "string" )
+    apifun_checktype ( "ksdensity_kernelcdf" , u , "u" , 1 , "constant" )
+    apifun_checktype ( "ksdensity_kernelcdf" , akernel , "kernel" , 2 , "string" )
     //
     // Check size
     // Do not check u : can be matrix or vector
-    apifun_checkscalar ( "ksdensity_kernel" , akernel , "kernel" , 2 )
+    apifun_checkscalar ( "ksdensity_kernelcdf" , akernel , "kernel" , 2 )
     //
     // Check content
-    apifun_checkoption ( "ksdensity_kernel" , akernel , "akernel" , 2 , ..
+    apifun_checkoption ( "ksdensity_kernelcdf" , akernel , "akernel" , 2 , ..
     ["normal","biweight","triangle","epanechnikov"] )
     // 
     if akernel=="normal" then
         // Normal
-        K = exp(-0.5*u.^2)/sqrt(2*%pi);
+        K = distfun_normcdf(u,0,1);
     elseif akernel=="epanechnikov" then
         // Epanechnikov
-        K = (3.0/4.0)*(1-u.^2);
-        K(abs(u)>1)=0
+        K = 0.25*(2+3*u-u.^3);
+        K(u<-1)=0
+        K(u>1)=1
     elseif akernel=="biweight" then
         // Biweight
-        K = (15.0/16.0)*(1-u.^2).^2;
-        K(abs(u)>1)=0
+        K = (15.0/16.0)*(u-2*u.^3/3.0+u.^5/5.0+8.0/15.0);
+        K(u<-1)=0
+        K(u>1)=1
     elseif akernel=="triangle" then
         // Triangular
-        K = 1-abs(u);
-        K(abs(u)>1)=0
+        K = zeros(u);
+        i=(-1<u&u<=0)
+        K(i)=u(i)+0.5*u(i).^2+0.5
+        i=(0<u&u<=1)
+        K(i)=u(i)-0.5*u(i).^2+0.5
+        K(u<-1)=0
+        K(u>1)=1
     end
 endfunction

@@ -173,6 +173,18 @@ histo(X,[],%t);
 plot(xi,f,"r-");
 xtitle("width=1.")
 
+// Estimate CDF
+X=distfun_normrnd(0,1,1000,1);
+[f,xi,width]=ksdensity(X,"func","cdf","kernel","epanechnikov");
+scf();
+X=gsort(X,"g","i");
+n=size(X,"*");
+p=(1:n)/n;
+stairs(X,p);
+plot(xi,f,"r-");
+xtitle("Kernel density estimate","X","Density");
+legend(["Data","CDF estimate"],2);
+
    ]]></programlisting>
 </refsection>
 

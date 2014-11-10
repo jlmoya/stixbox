@@ -2,11 +2,11 @@
 
 <!--
  *
- * This help file was generated from ksdensity_kernel.sci using help_from_sci().
+ * This help file was generated from ksdensity_kernelpdf.sci using help_from_sci().
  *
  -->
 
-<refentry version="5.0-subset Scilab" xml:id="ksdensity_kernel" xml:lang="en"
+<refentry version="5.0-subset Scilab" xml:id="ksdensity_kernelpdf" xml:lang="en"
           xmlns="http://docbook.org/ns/docbook"
           xmlns:xlink="http://www.w3.org/1999/xlink"
           xmlns:svg="http://www.w3.org/2000/svg"
@@ -16,7 +16,7 @@
           xmlns:db="http://docbook.org/ns/docbook">
 
   <refnamediv>
-    <refname>ksdensity_kernel</refname>
+    <refname>ksdensity_kernelpdf</refname>
     <refpurpose>Evaluate kernel at standardized argument u</refpurpose>
   </refnamediv>
 
@@ -24,8 +24,8 @@
 <refsynopsisdiv>
    <title>Calling Sequence</title>
    <synopsis>
-   K=ksdensity_kernel(u)
-   K=ksdensity_kernel(u,akernel)
+   K=ksdensity_kernelpdf(u)
+   K=ksdensity_kernelpdf(u,akernel)
    
    </synopsis>
 </refsynopsisdiv>
@@ -108,25 +108,25 @@ scf();
 subplot(2,2,1)
 title("Normal")
 u=linspace(-3,3,100);
-K=ksdensity_kernel(u,"normal");
+K=ksdensity_kernelpdf(u,"normal");
 plot(u,K,"r-")
 //
 subplot(2,2,2)
 title("Epanechnikov")
 u=linspace(-1.5,1.5,100);
-K=ksdensity_kernel(u,"epanechnikov");
+K=ksdensity_kernelpdf(u,"epanechnikov");
 plot(u,K,"r-")
 //
 subplot(2,2,3)
 title("Biweight")
 u=linspace(-1.5,1.5,100);
-K=ksdensity_kernel(u,"biweight");
+K=ksdensity_kernelpdf(u,"biweight");
 plot(u,K,"r-")
 //
 subplot(2,2,4)
 title("Triangle")
 u=linspace(-1.5,1.5,101);
-K=ksdensity_kernel(u,"triangle");
+K=ksdensity_kernelpdf(u,"triangle");
 plot(u,K,"r-")
 //
 // Plot available kernels
@@ -134,13 +134,13 @@ scf();
 xlabel("u");
 ylabel("K(u)");
 u=linspace(-1.5,1.5,101);
-K=ksdensity_kernel(u,"normal");
+K=ksdensity_kernelpdf(u,"normal");
 plot(u,K,"m-")
-K=ksdensity_kernel(u,"epanechnikov");
+K=ksdensity_kernelpdf(u,"epanechnikov");
 plot(u,K,"b--")
-K=ksdensity_kernel(u,"biweight");
+K=ksdensity_kernelpdf(u,"biweight");
 plot(u,K,"r-.")
-K=ksdensity_kernel(u,"triangle");
+K=ksdensity_kernelpdf(u,"triangle");
 plot(u,K,"g-")
 legend(["Normal","Epanechnikov","Biweight","Triangle"]);
 

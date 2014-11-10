@@ -22,7 +22,8 @@ funmat = [
   "corrcoef"
   "quantile"
   "ksdensity"
-  "ksdensity_kernel"
+  "ksdensity_kernelpdf"
+  "ksdensity_kernelcdf"
   "betaln"
   "stixbox_getpath"
   ];
