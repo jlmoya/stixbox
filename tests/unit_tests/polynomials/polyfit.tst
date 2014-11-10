@@ -1,4 +1,4 @@
-// Copyright (C) 2013 - Michael Baudin
+// Copyright (C) 2013 - 2014 - Michael Baudin
 //
 // This file must be used under the terms of the CeCILL.
 // This source file is licensed as described in the file COPYING, which
@@ -50,3 +50,14 @@ pop=[
 // Evaluate the fit
 pop_fit = polyval(p,cdate,S);
 assert_checkalmostequal(pop_fit,pop,[],10);
+
+//
+// http://forge.scilab.org/index.php/p/stixbox/issues/1146
+// Experimental data (noisy Gaussian tail)
+x = [ 1000; 1040; 1080; 1120];
+d = [ 2.25E-03; 1.67E-02; 9.79E-02; 3.75E-01 ];
+y = log10(d);
+p = polyfit(x,y,2);
+// From Matlab
+expected=[-0.0000449       0.1137473  -71.5109071];
+assert_checkalmostequal(p,expected,[],1.e-7);

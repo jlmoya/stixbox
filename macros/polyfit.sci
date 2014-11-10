@@ -139,10 +139,7 @@ function [p,S] = polyfit(x,y,n)
     Q = Q(:,1:size(R,2))
     R = R(1:size(R,2),:)
     // 
-    // Workaround for bug #9196
-    // http://bugzilla.scilab.org/show_bug.cgi?id=9196
-    //p = R\(Q'*y); 
-    p = linalg_dgesv(R,Q'*y)
+    p = R\(Q'*y); 
     r = y - vander*p; //residuals
     p=p';
     freed = nx - (n+1); //degree of freedom

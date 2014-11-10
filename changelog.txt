@@ -17,6 +17,16 @@ p = distfun_kscdf(D,N);
    asymptotic probability, while distfun_kscdf 
    is exact for small N, and more accurate for 
    large N.
+ * Updated polyfit implementation to use the backslash 
+operator with is fixed in Scilab v5.4 :
+
+http://bugzilla.scilab.org/show_bug.cgi?id=9196
+
+This fixes :
+http://forge.scilab.org/index.php/p/stixbox/issues/1146
+http://bugzilla.scilab.org/show_bug.cgi?id=8790
+   
+-------------------------------------------------
 
 stixbox (2.3)
     * Created stixbox_getpath.
@@ -74,6 +84,8 @@ histo(x,n,odd,1)
 with 
 
 histo(x,n,%t)
+
+-------------------------------------------------
 
 stixbox (2.2)
     * Fixed bug #763: histo could not use the edges I want
@@ -220,6 +232,8 @@ plot(X,B(1)*ones(X)+B(2)*X,"r-")
     * Added help page and unit test for test1r.
     * Added help page and unit test for test2r.
 
+-------------------------------------------------
+
 stixbox (2.1)
     * Fixed bug #1025 : qqplot had no example
       http://forge.scilab.org/index.php/p/stixbox/issues/1025/
@@ -312,6 +326,8 @@ atomsInstall("distfun")
     http://forge.scilab.org/index.php/p/stixbox/issues/223/
     http://forge.scilab.org/index.php/p/stixbox/issues/98/
 
+-------------------------------------------------
+
 stixbox (1.5)
     * ATOMS 5.4 compatibility
     * Fixed duplicated stairs help page.
@@ -321,6 +337,8 @@ stixbox (1.5)
     * Removed unnecessary cleaner.sce
     * Fixed bug in getdata
 
+-------------------------------------------------
+
 stixbox (1.4)
     * Fixed xml help page of test2r.
     * Fixed getdata (removed call to checkflint)
@@ -329,8 +347,9 @@ stixbox (1.4)
     * Removed unnecessary help pages for individual datasets: users should run getdata.
     * Improved help page of getdata.
 
+-------------------------------------------------
+
 stixbox (1.3)
-    * Michael Baudin
     * Removed function var (conflicts with apifun), replaced by variance (backward compatibility lost).
     * Removed function erfinv (conflicts with Scilab).
     * Updated of the .xml pages for help creation.
@@ -345,6 +364,8 @@ stixbox (1.3)
     * Replaced call to rand with call to grand.
     * Updated demos.
     * Use apifun in gammainc.
+
+-------------------------------------------------
 
 stixbox (1.2.6-1)
     * Initial version in ATOMS : 6th of August 2009
@@ -363,4 +384,3 @@ stixbox (1.2.6-1)
     * Allan CORNET 
     - October 2008
     - adaptation to Scilab-5.x
-
