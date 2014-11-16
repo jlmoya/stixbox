@@ -13,12 +13,13 @@
 //STIXDEMO Demonstrate various stixbox routines.
 
 function demostixbox()
-    mprintf("Consider a two dimensional sample X with some distribution.\n")
+    mprintf("Consider a sample X with some distribution.\n")
 
     n = 30;
     //    Y=distfun_chi2rnd(3,n,1);
     //    U=distfun_unifrnd(0,1,n,1);
     //    X = Y+3*U;
+    mprintf("X:\n")
     X=[
     5.7897916    3.3175169    3.4540644    3.0111596    4.685514   
     3.7432393    2.4729398    2.5226272    7.2886706    3.0872539  
@@ -31,7 +32,7 @@ function demostixbox()
     X=X(:)
 
     mprintf("Let us estimate the confidence intervals for the\n")
-    mprintf("quantile of a distribution. There are at least 3 ways to define\n")
+    mprintf("quantile of X. There are at least 3 ways to define\n")
     mprintf("an empirical quantile estimator. Look at the plot to see them\n")
     mprintf("applied to X.")
 
@@ -47,7 +48,7 @@ function demostixbox()
     ylabel("P(X<x)")
     title("Empirical Cumulated Distribution")
 
-    mprintf("Let us use the method indicated by the green line and compute\n")
+    mprintf("Let us use the method from quantile(x,p,1) and compute\n")
     mprintf("some quantiles for X along with its standard deviation. The\n")
     mprintf("bootstrap is used for computing a standard deviation estimate\n")
     mprintf("which we use for plotting a 90 percent confidence interval through\n")
