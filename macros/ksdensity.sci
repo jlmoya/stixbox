@@ -33,6 +33,21 @@ function [f,xi,width]=ksdensity(varargin)
     //
     // Description
     // Compute a kernel density estimate of the data. 
+    // The density estimate f is evaluated at the points in xi.
+    //
+    // For i=1,...,npoints, the estimate for the PDF is 
+    // <latex>
+    // f(i)= \frac{1}{nh} \sum_{j=1}^n K\left(\frac{xi(i)-x(j)}{h} \right)
+    // </latex>
+    // where K is a kernel for PDFs. 
+    // These kernels are available in the ksdensity_kernelpdf function.
+    //
+    // For i=1,...,npoints, the estimate for the CDF is 
+    // <latex>
+    // f(i)= \frac{1}{n} \sum_{j=1}^n K\left(\frac{xi(i)-x(j)}{h} \right)
+    // </latex>
+    // where K is a kernel for PDFs.
+    // These kernels are available in the ksdensity_kernelcdf function.
     //
     // The Silverman rule for the width u of the kernel is:
     //
@@ -182,7 +197,7 @@ function [f,xi,width]=ksdensity(varargin)
     default.kernel = "normal"
     default.npoints = 100
     default.support = "unbounded"
-    udefault=1.0600000000000001*st_deviation(x)*(n^(-1/5));
+    udefault=1.0600000000000001*stdev(x)*(n^(-1/5));
     default.width = udefault
     default.func = "pdf"
     //
@@ -229,6 +244,8 @@ function [f,xi,width]=ksdensity(varargin)
     apifun_checkgreq ( "ksdensity" , width , "width" , startOptions,tiny)
     apifun_checkoption ( "ksdensity" , func , "func" , startOptions , ..
     ["pdf","cdf"] )
+    //
+    x=x(:)
     //
     if (support=="positive"&or(x<0)) then
         error(msprintf(gettext("%s: There is a negative element in X."),"ksdensity"));

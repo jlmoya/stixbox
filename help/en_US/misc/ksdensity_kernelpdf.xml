@@ -17,7 +17,7 @@
 
   <refnamediv>
     <refname>ksdensity_kernelpdf</refname>
-    <refpurpose>Evaluate kernel at standardized argument u</refpurpose>
+    <refpurpose>Evaluate kernel for PDF</refpurpose>
   </refnamediv>
 
 

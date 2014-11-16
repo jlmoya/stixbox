@@ -122,7 +122,7 @@ function [c,y]=covboot(varargin)
     end
     if (typeof(T)=="list") then
         T__fun__=T(1)
-        T__args__=T(2:$)
+        T__args__=list(T(2:$))
     else
         T__fun__=T
         T__args__=list()

@@ -7,7 +7,7 @@
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
 function K=ksdensity_kernelpdf(varargin)
-    // Evaluate kernel at standardized argument u
+    // Evaluate kernel for PDF
     //  
     // Calling Sequence
     //   K=ksdensity_kernelpdf(u)

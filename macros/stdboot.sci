@@ -1,4 +1,4 @@
-// Copyright (C) 2013 - Michael Baudin
+// Copyright (C) 2013 - 2014 - Michael Baudin
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
 // Copyright (C) 1993 - 1995 - Anders Holtsberg
 //
@@ -50,13 +50,18 @@ function [s,y]=stdboot(varargin)
     // // empirical mean
     // n = 20;
     // x=distfun_chi2rnd(3,n,1);
-    // s=stdboot(x,mean)
+    // m=mean(x) // Empirical mean
+    // s=stdev(x)/sqrt(n) // Standard error for the mean
+    // s=stdboot(x,mean) // Standard error with bootstrap
     // // Get y
     // [s,y]=stdboot(x,mean);
     // size(y)
     // // Set the number of resamples 
     // [s,y]=stdboot(x,mean,1000);
     // size(y)
+    // // Estimate the standard deviation of the median
+    // m=median(x) // Empirical median
+    // s=stdboot(x,median)
     //
     // // With extra-arguments for T.
     // x=distfun_chi2rnd(3,20,5);
@@ -64,7 +69,7 @@ function [s,y]=stdboot(varargin)
     // s=stdboot(x,list(mean,"r"))
     //
     // Authors
-    // Copyright (C) 2013 - Michael Baudin
+    // Copyright (C) 2013 - 2014 - Michael Baudin
     // Copyright (C) 2010 - DIGITEO - Michael Baudin
     // Copyright (C) 1993 - 1995 - Anders Holtsberg
 

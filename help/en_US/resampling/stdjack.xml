@@ -80,10 +80,15 @@ sqrt(diag(covjack(x,T)))
    <programlisting role="example"><![CDATA[
 n = 20;
 x=distfun_chi2rnd(3,n,1);
-s=stdjack(x,mean)
+m=mean(x) // Empirical mean
+s=stdev(x)/sqrt(n) // Standard error for the mean
+s=stdjack(x,mean) // Standard error with Jackknife
 // Get y
 [s,y]=stdjack(x,mean);
 size(y)
+// Estimate the standard deviation of the median
+m=median(x)
+s=stdjack(x,median)
 
 // With extra arguments
 x=distfun_chi2rnd(3,50,5);

@@ -9,8 +9,6 @@ statistical tests and plotting facilities.
 Features
 --------
 
- * Cumulated Distribution Functions
-   * pks : Kolmogorov Smirnov distribution function 
  * Datasets
    * getdata : Famous datasets 
  * Graphics
@@ -32,7 +30,8 @@ Features
    * betaln : Logarithm of beta function 
    * cov : Covariance matrix 
    * ksdensity : Kernel smoothing density estimate
-   * ksdensity_kernel : Evaluate kernel at standardized argument u
+   * ksdensity_kernelcdf — Evaluate kernel for CDF
+   * ksdensity_kernelpdf — Evaluate kernel for PDF
    * quantile : Empirical quantile (percentile). 
    * regres : Multiple linear regression
    * regresprint : Print linear regression
@@ -48,7 +47,7 @@ Features
    * lsselect : Select a predictor subset for regression
    * regres : Multiple linear regression
    * regresprint : Print linear regression
- * Resampling Techniques
+ * Resampling
    * T and extra arguments : How to use extra-arguments in T.
    * ciboot : Bootstrap confidence intervals
    * covboot : Bootstrap estimate of the variance of a parameter estimate.

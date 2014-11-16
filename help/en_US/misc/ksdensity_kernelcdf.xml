@@ -17,7 +17,7 @@
 
   <refnamediv>
     <refname>ksdensity_kernelcdf</refname>
-    <refpurpose>Evaluate kernel for CDF at standardized argument u</refpurpose>
+    <refpurpose>Evaluate kernel for CDF</refpurpose>
   </refnamediv>
 
 

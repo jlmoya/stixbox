@@ -7,7 +7,7 @@
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
 function K=ksdensity_kernelcdf(varargin)
-    // Evaluate kernel for CDF at standardized argument u
+    // Evaluate kernel for CDF
     //  
     // Calling Sequence
     //   K=ksdensity_kernelcdf(u)

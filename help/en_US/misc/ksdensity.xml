@@ -61,6 +61,23 @@
    <title>Description</title>
    <para>
 Compute a kernel density estimate of the data.
+The density estimate f is evaluated at the points in xi.
+   </para>
+   <para>
+For i=1,...,npoints, the estimate for the PDF is
+<latex>
+f(i)= \frac{1}{nh} \sum_{j=1}^n K\left(\frac{xi(i)-x(j)}{h} \right)
+</latex>
+where K is a kernel for PDFs.
+These kernels are available in the ksdensity_kernelpdf function.
+   </para>
+   <para>
+For i=1,...,npoints, the estimate for the CDF is
+<latex>
+f(i)= \frac{1}{n} \sum_{j=1}^n K\left(\frac{xi(i)-x(j)}{h} \right)
+</latex>
+where K is a kernel for PDFs.
+These kernels are available in the ksdensity_kernelcdf function.
    </para>
    <para>
 The Silverman rule for the width u of the kernel is:
@@ -177,12 +194,14 @@ xtitle("width=1.")
 X=distfun_normrnd(0,1,1000,1);
 [f,xi,width]=ksdensity(X,"func","cdf","kernel","epanechnikov");
 scf();
+xlabel("x");
+ylabel("P(X<x)");
 X=gsort(X,"g","i");
 n=size(X,"*");
 p=(1:n)/n;
 stairs(X,p);
 plot(xi,f,"r-");
-xtitle("Kernel density estimate","X","Density");
+xtitle("Kernel CDF estimate","X","Density");
 legend(["Data","CDF estimate"],2);
 
    ]]></programlisting>

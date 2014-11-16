@@ -88,12 +88,15 @@ stairs(x,y)
 // Plot the empirical CDF of exponential
 // random numbers
 n=10000;
-y=1:n;
-y=y/n;
+y=(1:n)/n;
 lambda=1;
-x=gsort(rexpweib(n,lambda),"g","i");
+R=rexpweib(n,lambda);
+x=gsort(R,"g","i");
 scf();
 stairs(x,y);
+xlabel("x");
+ylabel("P(X<x)");
+title("Exponential random numbers, lambda=1")
 
    ]]></programlisting>
 </refsection>
