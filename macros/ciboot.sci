@@ -137,12 +137,12 @@ function [ci,y]=ciboot(varargin)
     apifun_checktype("ciboot",T,"T",2,["function","list"]);
     apifun_checktype("ciboot",method,"method",3,"constant");
     apifun_checktype("ciboot",c,"c",4,"constant");
-        apifun_checktype("ciboot",b,"b",5,"constant");
+    apifun_checktype("ciboot",b,"b",5,"constant");
     //
     // Check size
     apifun_checkscalar("ciboot",method,"method",3);
     apifun_checkscalar("ciboot",c,"c",4);
-        apifun_checkscalar("ciboot",b,"b",5);
+    apifun_checkscalar("ciboot",b,"b",5);
     //
     // Check content
     if (typeof(T)=="list") then
@@ -150,8 +150,8 @@ function [ci,y]=ciboot(varargin)
     end
     apifun_checkoption("ciboot",method,"method",3,1:6);
     apifun_checkrange("ciboot",c,"c",4,0,1);
-        apifun_checkgreq("ciboot",b,"b",5,1);
-        apifun_checkflint("ciboot",b,"b",5);
+    apifun_checkgreq("ciboot",b,"b",5,1);
+    apifun_checkflint("ciboot",b,"b",5);
     //
     ci=[];
     y=[];
