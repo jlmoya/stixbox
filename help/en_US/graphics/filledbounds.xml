@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ *
+ * This help file was generated from filledbounds.sci using help_from_sci().
+ *
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="filledbounds" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:scilab="http://www.scilab.org"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+  <refnamediv>
+    <refname>filledbounds</refname>
+    <refpurpose>Fill the area between two curves</refpurpose>
+  </refnamediv>
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   filledbounds(x,bounds)
+   filledbounds(...,"foreground",foregroundcolor)
+   filledbounds(...,"background",backgroundcolor)
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>x :</term>
+      <listitem><para> a n-by-1 matrix of doubles, the X-values</para></listitem></varlistentry>
+   <varlistentry><term>bounds :</term>
+      <listitem><para> a n-by-2 matrix of doubles, the bounds. bounds(:,1) is the lower bound. bounds(:,2) is the upper bound.</para></listitem></varlistentry>
+   <varlistentry><term>foregroundcolor :</term>
+      <listitem><para> a 1-by-1 matrix of strings, the color of the line around the area (default=color("gray50"))</para></listitem></varlistentry>
+   <varlistentry><term>backgroundcolor :</term>
+      <listitem><para> a 1-by-1 matrix of strings, the color inside the filled area (default=color("gray75"))</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+When managing a time series associated with an error,
+it is convenient to plot the lower and upper bounds, and
+to fill the area in-between.
+   </para>
+   <para>
+Implementation note
+   </para>
+   <para>
+Unfortunately, Scilab does not support transparency
+at this time.
+Hence, only one such filled curve can be plotted at once.
+Moreover, it must be the first on the plot, so that
+latter plots can be visible.
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+// This is a function :
+x=linspace(0,10)';
+y= x.*sin(x);
+// This is the noise (it depends on x):
+sigma=abs(x);
+low=y-1.96*sigma;
+upp=y+1.96*sigma;
+bounds=[low,upp];
+filledbounds(x,bounds)
+plot(x,y,"b-")
+legend(["95% Conf. Inter","F"],"in_upper_left");
+
+// Configure foreground
+scf();
+filledbounds(x,bounds,"foreground",5) // red
+plot(x,y,"b-")
+legend(["95% Conf. Inter","F"],"in_upper_left");
+
+// Configure background
+scf();
+filledbounds(x,bounds,"background",3) // green
+plot(x,y,"b-")
+legend(["95% Conf. Inter","F"],"in_upper_left");
+
+   ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Copyright (C) 2014 - Michael Baudin</member>
+   </simplelist>
+</refsection>
+</refentry>
