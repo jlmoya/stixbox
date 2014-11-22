@@ -73,6 +73,7 @@ funmat = [
   "bubblechart"
   "bubblematrix"
   "filledbounds"
+  "boxplot"
   ];
 macrosdir = cwd +"../../macros";
 demosdir = [];

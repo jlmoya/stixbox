@@ -10,9 +10,10 @@ stixbox (not released yet)
  * Fixed bug in ksdensity, when x is a row 
    vector instead of a column vector.
  * Fixed demo.
- * Added new filledbounds function to create 
- plots with filled bounds corresponding to the 
- error. 
+ * Created new filledbounds function to create 
+   plots with filled bounds corresponding to the 
+   error. 
+ * Created new boxplot function. 
 -------------------------------------------------
 
 stixbox (2.3)

@@ -13,8 +13,10 @@ Features
    * getdata : Famous datasets 
  * Graphics
    * Tutorial : Demos of the graphics.
+   * boxplot : Draw a box plot
    * bubblechart : Plot a bubble chart
    * bubblematrix : Plot a bubble chart
+   * filledbounds : Fill the area between two curves
    * histo : Plot a histogram
    * identify : Identify points on a plot with mouse clicks
    * plotmatrix : Plot an X vx Y scatter plot matrix

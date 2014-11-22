@@ -48,9 +48,13 @@
 <refsection>
    <title>Description</title>
    <para>
-When managing a time series associated with an error,
-it is convenient to plot the lower and upper bounds, and
+When managing a data associated with an error,
+it is convenient to plot the lower and upper error bounds, and
 to fill the area in-between.
+When the data is depending on x, the error may also depend
+on x.
+filledbounds plots the lower and upper bounds, and
+paint the area between the two curves.
    </para>
    <para>
 Implementation note

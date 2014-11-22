@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ *
+ * This help file was generated from boxplot.sci using help_from_sci().
+ *
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="boxplot" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:scilab="http://www.scilab.org"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+  <refnamediv>
+    <refname>boxplot</refname>
+    <refpurpose>Draw a box plot</refpurpose>
+  </refnamediv>
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   boxplot(X)
+   boxplot(X,G)
+   boxplot(...,"plotstyle",plotstyle)
+   boxplot(...,"whisker",whisker)
+   boxplot(...,"symbol",symbol)
+   boxplot(...,"orientation",orientation)
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>X :</term>
+      <listitem><para> a m-by-1 matrix of doubles or a m-by-n matrix of doubles or a list with n items, the data. If there are n columns in X, draw n boxes. If X is a list with n items, draw n boxes.</para></listitem></varlistentry>
+   <varlistentry><term>G :</term>
+      <listitem><para> a m-by-1 matrix of strings, the groups.</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+Create a boxplot for the data in X.
+If X is a matrix of doubles, each column in X has an
+associated boxplot.
+If X is a list of n items, each item in X has
+associated boxplot.
+By default, each column is associated
+with the integer label 1, 2, ..., n.
+   </para>
+   <para>
+To describe the boxplot, we must introduce the following
+variables :
+   </para>
+   <para>
+<screen>
+x25=quantile(x,0.25) // First quartile
+x50=quantile(x,0.50) // Median
+x75=quantile(x,0.75) // Last quartile
+IQR=x75-x25          // Inter-quartile range
+</screen>
+   </para>
+   <para>
+Each boxplot has the following structure.
+<itemizedlist>
+<listitem>
+The median x50 is associated with a red thick line
+in "traditional" style.
+In "compact" style, a blue circle is drawn.
+</listitem>
+<listitem>
+The rectangle is drawn from x25 to x75 in "traditional" style.
+In "compact" style, a thick blue line is drawn.
+</listitem>
+<listitem>
+The max whisker is x75+w*IQR,
+where w is the whisker length (see below for details).
+(not in "compact" style)
+</listitem>
+<listitem>
+The min whisker is x25-w*IQR. (not in "compact" style)
+</listitem>
+<listitem>
+The outliers are the samples lower than the min
+whisker or greater than the max whisker.
+These outliers are drawn with the "symbol" option.
+</listitem>
+</itemizedlist>
+   </para>
+   <para>
+The following options are managed.
+<itemizedlist>
+<listitem>
+"whisker" : a double, &gt;0, the whisker length (default=1.5).
+By default, if the data is normally distributed,
+w=1.5 implies that 99.7% of the data is within the whiskers.
+</listitem>
+<listitem>
+"plotstyle" : a string (by default="traditional").
+If plotstyle="compact", the boxplot has a narrower width.
+</listitem>
+<listitem>
+"symbol" : a string (by default="r+").
+The symbol used for outliers.
+See the specifications in LineSpec.
+</listitem>
+<listitem>
+"orientation" : a string (by default="vertical").
+The orientation of the boxes.
+If set to "horizontal", horizontal boxes are drawn
+(this is useful when a large number of boxes
+are plotted).
+</listitem>
+</itemizedlist>
+   </para>
+   <para>
+Implementation notes:
+   </para>
+   <para>
+This function was designed to mimic Matlab's boxplot,
+but not all features are implemented yet.
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+// Source:
+// Data : http://lib.stat.cmu.edu/datasets/cars.data
+
+// 1. Get data
+path=stixbox_getpath();
+separator=" ";
+conversion="double";
+regexpcomments="/#/";
+data=csvRead(fullfile(path,"demos","cars.csv"), ..
+separator, [], conversion, [], regexpcomments);
+// 2. Extract Miles Per Gallon (column 1),
+// for each country (column 8).
+// USA=1, JAPAN=2, EUROPE=3
+MPG_USA=thrownan(-data(data(:,8)==1,1));
+MPG_JAPAN=thrownan(-data(data(:,8)==2,1));
+MPG_EUROPE=thrownan(-data(data(:,8)==3,1));
+//
+// 3. Make the boxplot with a list
+scf();
+boxplot(list(MPG_USA,MPG_JAPAN,MPG_EUROPE));
+xlabel("Countries");
+ylabel("Miles per gallon");
+title("USA=1, JAPAN=2, EUROPE=3")
+//
+// 4. Make the boxplot with a column vector, and groups
+X=[MPG_USA;MPG_JAPAN;MPG_EUROPE];
+G_USA=repmat("USA",size(MPG_USA));
+G_JAPAN=repmat("JAPAN",size(MPG_JAPAN));
+G_EUROPE=repmat("EUROPE",size(MPG_EUROPE));
+G=[G_USA;G_JAPAN;G_EUROPE];
+scf();
+boxplot(X,G);
+//
+// Configure outlier markers
+scf();
+boxplot(X,G,"symbol","bo");
+//
+// Configure orientation
+scf();
+subplot(1,2,1)
+boxplot(X,G,"orientation","vertical"); // default
+subplot(1,2,2)
+boxplot(X,G,"orientation","horizontal");
+//
+// Make a boxplot for random numbers
+x=distfun_normrnd(0,1,1000,25);
+scf();
+boxplot(x);
+title("Normal(0,1) random numbers");
+xlabel("Sample Index");
+//
+// Compare various boxplot for random numbers
+x=distfun_normrnd(0,1,1000,25);
+scf();
+// Vertical and Traditional
+subplot(2,2,1)
+boxplot(x);
+title("Vertical and Traditional");
+// Vertical and compact
+subplot(2,2,2)
+boxplot(x,"plotstyle","compact");
+title("Vertical and compact");
+// Horizontal and compact
+subplot(2,2,3)
+boxplot(x,"orientation","horizontal","plotstyle","compact");
+title("Horizontal and compact");
+// Configure "whisker" width
+subplot(2,2,4)
+boxplot(x,"whisker",2.);
+title("Configure whiskers");
+//
+// Configure "whisker" width, and "compact" style
+scf();
+x=distfun_normrnd(0,1,1000,25);
+boxplot(x,"whisker",2.,"plotstyle","compact");
+title("Normal(0,1) random numbers");
+xlabel("Sample Index");
+//
+// Compare list vs groups on the same window
+scf();
+subplot(1,2,1)
+boxplot(list(MPG_USA,MPG_JAPAN,MPG_EUROPE));
+xlabel("Countries");
+ylabel("Miles per gallon");
+title("USA=1, JAPAN=2, EUROPE=3")
+subplot(1,2,2)
+boxplot(X,G);
+xlabel("Countries");
+ylabel("Miles per gallon");
+
+   ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Copyright (C) 2014 - Michael Baudin</member>
+   </simplelist>
+</refsection>
+
+<refsection>
+   <title>Bibliography</title>
+   <para>http://en.wikipedia.org/wiki/Box_plot</para>
+</refsection>
+</refentry>
