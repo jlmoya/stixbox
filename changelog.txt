@@ -18,6 +18,28 @@ stixbox (not released yet)
    cross-validation IMSE of an histogram. 
  * Created new histocvsearch to compute optimal 
    bin width of an histogram. 
+ * Improved histo to manage FaceColor, Normalization and
+   BinMethod options.
+   The new histo function provides "cdf","integers", 
+   "scott" options and much easier color settings (with 
+   RGB management, if necessary). 
+
+To update your code, please replace :
+
+histo(x,[],%t);
+
+with
+
+histo(x,"Normalization","pdf");
+
+To update your code, please replace :
+
+histo(x,[],[],1);
+
+with
+
+histo(x,"FaceColor","black");
+
 -------------------------------------------------
 
 stixbox (2.3)

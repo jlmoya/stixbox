@@ -27,11 +27,9 @@
    histo(x)
    histo(x)
    histo(x,n)
-   histo(x,n)
-   histo(x,n,scale)
-   histo(x,n,scale,sym)
+   histo(...,Name,Value)
    h=histo(...)
-   [h,edge]=histo(...)
+   [h,edges]=histo(...)
    
    </synopsis>
 </refsynopsisdiv>
@@ -43,14 +41,10 @@
       <listitem><para> a 1-by-p or p-by-1 matrix of doubles, the data</para></listitem></varlistentry>
    <varlistentry><term>n :</term>
       <listitem><para> a 1-by-1 matrix of doubles, the number of bins (default is Sturges rule : n = ceil(log2(p)+1), where p is the size of x. This is Sturges' rule.). If n is not a scalar, it contains the edges of the classes, in increasing order.</para></listitem></varlistentry>
-   <varlistentry><term>scale :</term>
-      <listitem><para> a boolean, set to %t to have the area 1 under the histogram instead of area n.  (default scale = %f means no scaling)</para></listitem></varlistentry>
-   <varlistentry><term>sym :</term>
-      <listitem><para> a 1-by-1 matrix of doubles or string, the integer (positive or negative) of the color of the plot (default sym=[]). Negative is for a mark, positive is for a color.</para></listitem></varlistentry>
-   <varlistentry><term>egde :</term>
+   <varlistentry><term>egdes :</term>
       <listitem><para> a 1-by-(n+1) matrix of doubles, the edges of the classes of the histogram</para></listitem></varlistentry>
    <varlistentry><term>h :</term>
-      <listitem><para> a 1-by-n matrix of doubles, h(i) is the number of values in x that belong to [edge(i), edge(i+1)[</para></listitem></varlistentry>
+      <listitem><para> a 1-by-n matrix of doubles, h(i) is the number of values in x that belong to [edges(i), edges(i+1)[</para></listitem></varlistentry>
    </variablelist>
 </refsection>
 
@@ -63,8 +57,92 @@ Compute and plots a histogram of the x.
 Any input argument equal to the empty matrix is replaced by its default value.
    </para>
    <para>
-If h and edges output arguments are provided,
-compute the histogram and returns (do not plot).
+[h,edges]=histo(...) computes the histogram without plotting.
+   </para>
+   <para>
+Available options
+   </para>
+   <para>
+Normalization: the kind of histogram we compute.
+<itemizedlist>
+<listitem>
+<para>
+"count" (default) : each height is equal to the number of
+observations in the corresponding bin.
+</para>
+</listitem>
+<listitem>
+<para>
+"pdf" : normalize the histogram so that the
+integral of the data is equal to 1.
+</para>
+</listitem>
+<listitem>
+<para>
+"cdf" : plot the empirical cumulated distribution function
+of the data.
+</para>
+</listitem>
+</itemizedlist>
+   </para>
+   <para>
+BinMethod: the method to compute the edges.
+<itemizedlist>
+<listitem>
+<para>
+"scott" (default) : the number of bins is computed
+with Scott's rule. The bin width is h=3.5*sigma/(p**(1/3)).
+Scott's rule is good for normally distributed data.
+Indeed, it minimizes the integrated mean squared error
+of the density estimate.
+</para>
+</listitem>
+<listitem>
+<para>
+"sturges" : the number of bins is computed
+with Sturges rule : n=ceil(log2(p)+1).
+</para>
+</listitem>
+<listitem>
+<para>
+"integers" : consider the data as integers.
+The number of bins is the number of unique values in the
+data.
+Consider the unique values as the centers of the bins.
+In this case, if the value of n is provided as input argument,
+it is ignored.
+</para>
+</listitem>
+</itemizedlist>
+   </para>
+   <para>
+FaceColor: the color of the bars, as a string or a RGB row
+vector with 3 entries.
+<itemizedlist>
+<listitem>
+<para> Either the long (e.g. "red") or the
+short (e.g. "r") color can be specified.
+The following colors are available :
+<screen>
+"yellow"  "y"
+"magenta" "m"
+"cyan"    "c"
+"red"     "r"
+"green"   "g"
+"blue"    "b"
+"white"   "w"
+"black"   "k"
+</screen>
+Default is "black".
+</para>
+</listitem>
+<listitem>
+<para>
+If the RGB array is provided as a [R,G,B]
+row vector, that color is used.
+</para>
+</listitem>
+</itemizedlist>
    </para>
    <para>
 Compatibility notes
@@ -96,20 +174,55 @@ X=distfun_unifrnd(0,1,1000,1);
 edges = 0:0.2:1.;
 histo(X,edges);
 
-// See without scaling
+// See with "count" Normalization
 scf();
-histo(x,[],%f);
-// See with scaling
-scf();
-histo(x,[],%t);
+subplot(1,2,1)
+histo(x,"Normalization","count");
+// See with "pdf" Normalization
+subplot(1,2,2)
+histo(x,"Normalization","pdf");
+x=linspace(0,15);
+y=distfun_chi2pdf(x,3);
+plot(x,y);
 
 // See various colors and styles
 scf();
-histo(x,[],[],1);
+subplot(1,3,1)
+histo(x,"FaceColor","b");
+subplot(1,3,2)
+histo(x,"FaceColor","blue");
+subplot(1,3,3)
+histo(x,"FaceColor",[255,128,128]);
+
+// Compute only histogram data
+x=[0.4112  -0.2789  -0.23  0.0549  -1.0266];
+[h,edges]=histo(x,4)
+
+//
+// Test BinMethod="integers"
 scf();
-histo(x,[],[],2);
+pr=0.7;
+N=10000;
+R=distfun_geornd(pr,1,N);
+histo(R,"BinMethod","integers","Normalization","pdf");
+x=0:6;
+y = distfun_geopdf(x,pr);
+plot(x,y,"ro-")
+legend(["N=1000","PDF"]);
+xlabel("X")
+ylabel("P")
+title("Geometric Distribution pr=0.7")
+
+//
+// Compare Sturges vs Scott
+data=distfun_normrnd(0,1,1000,1);
 scf();
-histo(x,[],[],3);
+subplot(1,2,1)
+histo(data,"BinMethod","scott","Normalization","pdf");
+title("Scott''s rule")
+subplot(1,2,2)
+histo(data,"BinMethod","sturges","Normalization","pdf");
+title("Sturges''s rule")
 
    ]]></programlisting>
 </refsection>

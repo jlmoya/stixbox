@@ -8,19 +8,11 @@
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 x=distfun_chi2rnd(3,1000,1);
 scf();
-[h,edge]=histo(x);
-assert_checkequal ( typeof(h) , "constant" );
-assert_checkequal ( and(h>=0) , %t );
-assert_checkequal ( typeof(edge) , "constant" );
+histo(x);
 //
 // Sets the number of classes
 clf(); 
-[h,edge]=histo(x,10);
-assert_checkequal ( typeof(h) , "constant" );
-assert_checkequal ( size(h) , [1 10] );
-assert_checkequal ( and(h>=0) , %t );
-assert_checkequal ( typeof(edge) , "constant" );
-assert_checkequal ( size(edge) , [1 11] );
+histo(x,10);
 //
 // See without scaling
 clf(); 
@@ -41,3 +33,18 @@ X = distfun_unifrnd(0,1,100,1);
 edges = 0:0.2:1.; 
 clf();
 histo(X,edges);
+//
+// Compute only histogram data
+x=[0.4112  -0.2789  -0.23  0.0549  -1.0266];
+[h,edges]=histo(x,4);
+edges_expected=[-1.0266,-0.66715,-0.3077,0.05175,0.4112];
+assert_checkalmostequal(edges,edges_expected);
+assert_checkequal(h,[1,0,2,2]);
+//
+// Sets the number of classes
+[h,edge]=histo(x,10);
+assert_checkequal ( typeof(h) , "constant" );
+assert_checkequal ( size(h) , [1 10] );
+assert_checkequal ( and(h>=0) , %t );
+assert_checkequal ( typeof(edge) , "constant" );
+assert_checkequal ( size(edge) , [1 11] );
