@@ -26,6 +26,8 @@ funmat = [
   "ksdensity_kernelcdf"
   "betaln"
   "stixbox_getpath"
+  "histocvimse"
+  "histocvsearch"
   ];
 macrosdir = cwd +"../../macros";
 demosdir = [];

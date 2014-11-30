@@ -31,9 +31,11 @@ Features
  * Miscellaneous
    * betaln : Logarithm of beta function 
    * cov : Covariance matrix 
+   * histocvimse : Cross-validation IMSE of an histogram.
+   * histocvsearch : Search optimal CV number of bins in a histogram.
    * ksdensity : Kernel smoothing density estimate
-   * ksdensity_kernelcdf — Evaluate kernel for CDF
-   * ksdensity_kernelpdf — Evaluate kernel for PDF
+   * ksdensity_kernelcdf : Evaluate kernel for CDF
+   * ksdensity_kernelpdf : Evaluate kernel for PDF
    * quantile : Empirical quantile (percentile). 
    * regres : Multiple linear regression
    * regresprint : Print linear regression

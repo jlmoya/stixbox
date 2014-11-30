@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ *
+ * This help file was generated from histocvsearch.sci using help_from_sci().
+ *
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="histocvsearch" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:scilab="http://www.scilab.org"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+  <refnamediv>
+    <refname>histocvsearch</refname>
+    <refpurpose>Search optimal CV number of bins in a histogram.</refpurpose>
+  </refnamediv>
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   n=histocvsearch(x)
+   n=histocvsearch(x,nstep)
+   n=histocvsearch(x,nstep,nmax)
+   [n,jhat]=histocvsearch(...)
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>x :</term>
+      <listitem><para> a m-by-1 or 1-by-m matrix of doubles, the data</para></listitem></varlistentry>
+   <varlistentry><term>n :</term>
+      <listitem><para> a 1-by-1 matrix of doubles, the number of bins in the histogram</para></listitem></varlistentry>
+   <varlistentry><term>nstep :</term>
+      <listitem><para> a 1-by-1 matrix of doubles, the number of bins increment in the search (default nstep=1). Must be in the range {1,...,m}.</para></listitem></varlistentry>
+   <varlistentry><term>nmax :</term>
+      <listitem><para> a 1-by-1 matrix of doubles, the maximum number of bins in the search (default nmax=m). Must be in the range {1,...,m}.</para></listitem></varlistentry>
+   <varlistentry><term>jhat :</term>
+      <listitem><para> a 1-by-1 matrix of doubles, the minimum achieved leave-one-out cross-validation MSE</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+Searches the number of bins in a histogram
+which minimizes the leave-one-out cross-validation MSE
+as computed by histocvimse.
+   </para>
+   <para>
+The algorithm proceeds with a for loop,
+with indices from 1 to nmax, with step nstep.
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+m=100; // Number of observations
+x=distfun_normrnd(0,1,m,1);
+[n,jhat]=histocvsearch(x)
+histo(x,n)
+xlabel("X")
+ylabel("Frequency")
+title("Optimal bin width")
+
+// Use increment equal to 2
+nstep=2;
+[n,jhat]=histocvsearch(x,nstep)
+
+// Search only up to n=50
+nmax=50;
+[n,jhat]=histocvsearch(x,[],nmax)
+
+scf();
+subplot(1,2,1)
+// Prints the Cross-Validation IMSE versus the number of bins
+m=100; // Number of observations
+x=distfun_normrnd(0,1,m,1);
+xlabel("Number of bins");
+ylabel("Cross-Validation IMSE");
+jhat=histocvimse(x,1:nmax);
+plot((1:nmax)',jhat,"bo")
+// Plot the optimal histogram
+[n,jhat]=histocvsearch(x)
+title(string(m)+" observations")
+subplot(1,2,2)
+histo(x,n,%t);
+xtitle("n="+string(n)+" bins");
+xlabel("X")
+ylabel("Frequency")
+x=linspace(-3,3)
+y=distfun_normpdf(x,0,1)
+plot(x,y,"-")
+title("n="+string(n))
+
+   ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>Bibliography</title>
+   <para>All of non parametric statistics, L. Wasserman, Springer, 2006</para>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Copyright (C) 2014 - Michael Baudin</member>
+   </simplelist>
+</refsection>
+</refentry>

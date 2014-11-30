@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ *
+ * This help file was generated from histocvimse.sci using help_from_sci().
+ *
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="histocvimse" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:scilab="http://www.scilab.org"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+  <refnamediv>
+    <refname>histocvimse</refname>
+    <refpurpose>Cross-validation IMSE of an histogram.</refpurpose>
+  </refnamediv>
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   jhat=histocvimse(x,n)
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>x :</term>
+      <listitem><para> a m-by-1 or 1-by-m matrix of doubles, the data</para></listitem></varlistentry>
+   <varlistentry><term>n :</term>
+      <listitem><para> a nbins-by-1 or 1-by-nbins matrix of doubles, the number of bins in the histogram</para></listitem></varlistentry>
+   <varlistentry><term>jhat :</term>
+      <listitem><para> a nbins-by-1 or 1-by-nbins matrix of doubles, the leave-one-out cross-validation IIMSE</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+Compute the leave-one-out cross-validation
+integrated mean square error (IMSE) for the histogram of x with n bins.
+When this IMSE is minimum,
+then the integrated mean square error is minimal.
+   </para>
+   <para>
+The IMSE has a part which depends on the
+histogram and a part which only depends on the
+density of the distribution we estimate.
+This last part does not depend on the histogram
+bin width h.
+The function J(h) below is only the part of the
+IMSE which depends on the histogram bin width.
+This is why the proper name should be partial IMSE.
+   </para>
+   <para>
+Consider the bin width h=1/m,
+where m is the number of observations.
+Consider the histogram with n bins.
+Let Y(i) the number of observations in the i-th bin.
+We compute the IMSE :
+   </para>
+   <para>
+<latex>
+J(h)=\frac{2}{h(m-1)} - \frac{m+1}{h(m-1)} \sum_{i=1}^n p_i^2
+</latex>
+   </para>
+   <para>
+where
+   </para>
+   <para>
+<latex>
+p_i = \frac{Y(i)}{m},
+</latex>
+   </para>
+   <para>
+for i=1,...,n.
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+m=5; // Number of observations
+x=distfun_normrnd(0,1,m,1);
+jhat=histocvimse(x,10)
+
+// Prints the Cross-Validation IMSE versus the number of bins
+m=100; // Number of observations
+x=distfun_normrnd(0,1,m,1);
+xlabel("Number of bins");
+ylabel("Cross-Validation IMSE");
+jhat=histocvimse(x,1:m);
+plot((1:m)',jhat,"bo")
+
+   ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>Bibliography</title>
+   <para>All of non parametric statistics, L. Wasserman, Springer, 2006, chapter 6 "Density estimation", p 129, Theorem 6.15</para>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Copyright (C) 2014 - Michael Baudin</member>
+   </simplelist>
+</refsection>
+</refentry>

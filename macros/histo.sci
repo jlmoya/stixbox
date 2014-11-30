@@ -27,7 +27,7 @@ function [h,edge]=histo(varargin)
     //             
     // Parameters
     // x : a 1-by-p or p-by-1 matrix of doubles, the data
-    // n : a 1-by-1 matrix of doubles, the approximate number of bins (default n = ceil(log2(p)+1), where p is the size of x. This is Sturges' rule.). If n is not a scalar, it contains the edges of the classes, in increasing order.
+    // n : a 1-by-1 matrix of doubles, the number of bins (default is Sturges rule : n = ceil(log2(p)+1), where p is the size of x. This is Sturges' rule.). If n is not a scalar, it contains the edges of the classes, in increasing order.
     // scale : a boolean, set to %t to have the area 1 under the histogram instead of area n.  (default scale = %f means no scaling)
     // sym : a 1-by-1 matrix of doubles or string, the integer (positive or negative) of the color of the plot (default sym=[]). Negative is for a mark, positive is for a color.
     // egde : a 1-by-(n+1) matrix of doubles, the edges of the classes of the histogram
@@ -37,6 +37,11 @@ function [h,edge]=histo(varargin)
     // Compute and plots a histogram of the x.
     //
     // Any input argument equal to the empty matrix is replaced by its default value.
+    //
+    // If h and edges output arguments are provided, 
+    // compute the histogram and returns (do not plot).
+    //
+    // Compatibility notes
     //
     // The advantage of the stixbox/histo function over the 
     // Scilab/histplot function is that the number of classes n can be automatically 
@@ -74,13 +79,13 @@ function [h,edge]=histo(varargin)
     // histo(x,[],[],3);
     //
     // Authors
-// Copyright (C) 2013 - 2014 - Michael Baudin
-// Copyright (C) 2012 - Scilab Enterprises - Adeline CARNIS
-// Copyright (C) 2010 - Samuel Gougeon
-// Copyright (C) 2010 - DIGITEO - Michael Baudin
-// Copyright (C) 1993 - 1995 - Anders Holtsberg
-// Copyright (C) 1998 - 2000 - Mathematique Universite de Paris-Sud - Jean Coursol
-// Copyright (C) Bruno Pincon
+    // Copyright (C) 2013 - 2014 - Michael Baudin
+    // Copyright (C) 2012 - Scilab Enterprises - Adeline CARNIS
+    // Copyright (C) 2010 - Samuel Gougeon
+    // Copyright (C) 2010 - DIGITEO - Michael Baudin
+    // Copyright (C) 1993 - 1995 - Anders Holtsberg
+    // Copyright (C) 1998 - 2000 - Mathematique Universite de Paris-Sud - Jean Coursol
+    // Copyright (C) Bruno Pincon
 
     [lhs,rhs]=argn()
     apifun_checkrhs ( "histo" , rhs , 1:4 )
@@ -129,7 +134,6 @@ function [h,edge]=histo(varargin)
         end
         edge = linspace(minx, maxx, n+1);
     end
-
     //
     // Compute the histogram
     [ind , h] = dsearch(x, edge)
@@ -138,6 +142,11 @@ function [h,edge]=histo(varargin)
     if scale then 
         h=h ./ (p *(edge(2:$)-edge(1:$-1)))
     end
+    //
+    // If only computing is required, return (do not plot)
+    if (lhs==2) then
+        return
+    end    
     //
     // Create the polyline
     //    X = [x1 x1 x2 x2 x2 x3 x3 x3  x4 ...   xn xn+1 xn+1]'

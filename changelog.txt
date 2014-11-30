@@ -14,6 +14,10 @@ stixbox (not released yet)
    plots with filled bounds corresponding to the 
    error. 
  * Created new boxplot function. 
+ * Created new histocvimse to compute leave-one-out 
+   cross-validation IMSE of an histogram. 
+ * Created new histocvsearch to compute optimal 
+   bin width of an histogram. 
 -------------------------------------------------
 
 stixbox (2.3)

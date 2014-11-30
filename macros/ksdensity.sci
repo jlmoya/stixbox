@@ -35,17 +35,21 @@ function [f,xi,width]=ksdensity(varargin)
     // Compute a kernel density estimate of the data. 
     // The density estimate f is evaluated at the points in xi.
     //
-    // For i=1,...,npoints, the estimate for the PDF is 
+    // For i=1,...,npoints, the estimate for the PDF is :
+    //
     // <latex>
     // f(i)= \frac{1}{nh} \sum_{j=1}^n K\left(\frac{xi(i)-x(j)}{h} \right)
     // </latex>
+    //
     // where K is a kernel for PDFs. 
     // These kernels are available in the ksdensity_kernelpdf function.
     //
-    // For i=1,...,npoints, the estimate for the CDF is 
+    // For i=1,...,npoints, the estimate for the CDF is :
+    //
     // <latex>
     // f(i)= \frac{1}{n} \sum_{j=1}^n K\left(\frac{xi(i)-x(j)}{h} \right)
     // </latex>
+    //
     // where K is a kernel for PDFs.
     // These kernels are available in the ksdensity_kernelcdf function.
     //
