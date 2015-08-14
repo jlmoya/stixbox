@@ -398,5 +398,6 @@ function bubblechart(varargin)
     end
     plot(mean(X),mean(Y)); // Get dynamic axes
     h.children.data_bounds= bounds
-    datatipRedraw();
+
+    //datatipRedraw();
 endfunction

@@ -12,7 +12,7 @@ scf();
 subplot(2,2,1)
 title("Normal")
 u=linspace(-3,3,100);
-K=ksdensity_kernel(u,"normal");
+K=ksdensity_kernel(u,"normksal");
 plot(u,K,"r-")
 //
 subplot(2,2,2)

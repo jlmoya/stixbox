@@ -17,7 +17,7 @@ function builder_main()
   // Check modules_manager module availability
   // =============================================================================
   if ~isdef('tbx_build_loader') then
-    error(msprintf(gettext('%s module not installed."), 'modules_manager'));
+    error(msprintf(gettext('%s module not installed.'), 'modules_manager'));
   end
   // =============================================================================
   TOOLBOX_NAME = 'stixbox';

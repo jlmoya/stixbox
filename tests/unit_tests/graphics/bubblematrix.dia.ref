@@ -31,14 +31,57 @@ xtitle("Area of bubbles: Z","X","Y")
 h.children.axes_visible=["off","off","off"];
 // Draw X axis
 drawaxis(x=X,y=0.2,dir="d",tics="v",val=string(X))
+ ans  =
+Handle of type "Axis" with properties:
+======================================
+parent: Axes
+visible = "on"
+tics_direction = "bottom"
+xtics_coord = [1,2,3,4,5,6]
+ytics_coord = 0.2
+tics_color = -1
+tics_segment = "on"
+tics_style = "v"
+sub_tics = 2
+tics_labels = ["1","2","3","4","5","6"]
+format_n = ""
+labels_font_size = 1
+labels_font_color = -1
+labels_font_style = 6
+fractional_font = "off"
+clip_state = "off"
+clip_box = []
+user_data = []
+tag = 
 // Draw Y axis
 drawaxis(x=0.3,y=Y,dir="l",tics="v",val=string(Y))
+ ans  =
+Handle of type "Axis" with properties:
+======================================
+parent: Axes
+visible = "on"
+tics_direction = "left"
+xtics_coord = 0.3
+ytics_coord = [1,2,3,4,5,6,7]
+tics_color = -1
+tics_segment = "on"
+tics_style = "v"
+sub_tics = 2
+tics_labels = ["1","2","3","4","5","6","7"]
+format_n = ""
+labels_font_size = 1
+labels_font_color = -1
+labels_font_style = 6
+fractional_font = "off"
+clip_state = "off"
+clip_box = []
+user_data = []
+tag = 
 //
 // Reference
 // http://www.stat.yale.edu/Courses/1997-98/101/catdat.htm
 weightLabels=["<150" "150-175" "175-200" ">200"]
- weightLabels  =
- 
+weightLabels  = 
 !<150  150-175  175-200  >200  !
 eventLabels=[
 "LW_double_sculls"
@@ -65,8 +108,52 @@ xtitle("Area=Number of Athletes","Weigth Cat.","Event")
 h.children.axes_visible=["off","off","off"];
 // Draw X axis
 drawaxis(x=1:n,y=0.25,dir="d",tics="v",val=weightLabels)
+ ans  =
+Handle of type "Axis" with properties:
+======================================
+parent: Axes
+visible = "on"
+tics_direction = "bottom"
+xtics_coord = [1,2,3,4]
+ytics_coord = 0.25
+tics_color = -1
+tics_segment = "on"
+tics_style = "v"
+sub_tics = 2
+tics_labels = ["<150","150-175","175-200",">200"]
+format_n = ""
+labels_font_size = 1
+labels_font_color = -1
+labels_font_style = 6
+fractional_font = "off"
+clip_state = "off"
+clip_box = []
+user_data = []
+tag = 
 // Draw Y axis
 drawaxis(x=0.8,y=1:m,dir="l",tics="v",val=eventLabels)
+ ans  =
+Handle of type "Axis" with properties:
+======================================
+parent: Axes
+visible = "on"
+tics_direction = "left"
+xtics_coord = 0.8
+ytics_coord = [1,2,3,4,5,6,7,8]
+tics_color = -1
+tics_segment = "on"
+tics_style = "v"
+sub_tics = 2
+tics_labels = string array 1x8
+format_n = ""
+labels_font_size = 1
+labels_font_color = -1
+labels_font_style = 6
+fractional_font = "off"
+clip_state = "off"
+clip_box = []
+user_data = []
+tag = 
 //
 // A regular matrix of bubbles
 nx=20;

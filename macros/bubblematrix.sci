@@ -131,8 +131,8 @@ function bubblematrix(varargin)
     // 
 
     [lhs,rhs]=argn()
-    apifun_checkrhs ( "bubblematrix" , rhs , 3:6 )
-    apifun_checklhs ( "bubblematrix" , lhs , 0:1 )
+    apifun_checkrhs ( "bubblematrix" , rhs , 3 : 6 )
+    apifun_checklhs ( "bubblematrix" , lhs , 0 : 1 )
     //
     X = varargin ( 1 )
     Y = varargin ( 2 )
@@ -173,7 +173,7 @@ function bubblematrix(varargin)
     data(:,1)=XX(:)
     data(:,2)=YY(:)
     Z=Z'
-    data(:,3)=Z(:)
+    data(:, 3)=Z( : )
     //
     legen=[]
     bubblechart(data,legen,fill,maxR,scale)
