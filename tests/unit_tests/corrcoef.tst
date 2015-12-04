@@ -9,7 +9,7 @@
 
 
 //
-// <-- JVM NOT MANDATORY -->
+// <-- CLI SHELL MODE -->
 // <-- ENGLISH IMPOSED -->
 
 // "Introduction to probability and statistics for

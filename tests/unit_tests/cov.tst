@@ -6,7 +6,7 @@
 
 
 //
-// <-- JVM NOT MANDATORY -->
+// <-- CLI SHELL MODE -->
 // <-- ENGLISH IMPOSED -->
 
 x = [1;2];

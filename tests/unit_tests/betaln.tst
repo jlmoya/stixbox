@@ -4,7 +4,7 @@
 // http://www.gnu.org/copyleft/lesser.html
 
 
-// <-- JVM NOT MANDATORY -->
+// <-- CLI SHELL MODE -->
 // <-- ENGLISH IMPOSED -->
 
 x=510;
