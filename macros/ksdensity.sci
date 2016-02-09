@@ -1,4 +1,4 @@
-// Copyright (C) 2013 - 2014 - Michael Baudin
+// Copyright (C) 2013 - 2016 - Michael Baudin
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
 // Copyright (C) 1993 - 1995 - Anders Holtsberg
 //
@@ -18,6 +18,7 @@ function [f,xi,width]=ksdensity(varargin)
     //   ksdensity(x,xi,"npoints",npoints)
     //   ksdensity(x,xi,"support",support)
     //   ksdensity(x,xi,"width",width)
+    //   ksdensity(x,xi,"func",func)
     //   f=ksdensity(...)
     //   [f,xi]=ksdensity(...)
     //   [f,xi,width]=ksdensity(...)
@@ -29,6 +30,7 @@ function [f,xi,width]=ksdensity(varargin)
     // support : a 1-by-1 matrix of string, the support (default="unbounded"). If support is "unbounded", all real values are possible. If support is "positive", only positive values are possible. 
     // akernel : a 1-by-1 matrix of strings, the type of kernel (default="normal"). Available values are "normal", "biweight", "triangle", "epanechnikov".
     // npoints : a 1-by-1 matrix of doubles, positive, the number of points in the density estimate (default=100)
+    // func : a string, the function to estimate (default="pdf"). Available values are "pdf" and "cdf". If func=="pdf", estimates the probability density function. If func=="cdf", estimates the cumulative distribution function. 
     // f : a npoints-by-1 matrix of doubles, the density estimate
     //
     // Description
@@ -168,7 +170,7 @@ function [f,xi,width]=ksdensity(varargin)
     // legend(["Data","CDF estimate"],2);
     //
     // Authors
-    // Copyright (C) 2013 - 2014 - Michael Baudin
+    // Copyright (C) 2013 - 2016 - Michael Baudin
     // Copyright (C) 2010 - DIGITEO - Michael Baudin
     // Copyright (C) 1993 - 1995 - Anders Holtsberg
 

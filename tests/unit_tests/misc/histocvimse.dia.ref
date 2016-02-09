@@ -7,9 +7,12 @@
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 x=[0.4112  -0.2789  -0.23  0.0549  -1.0266];
 jhat=histocvimse(x,2);
+Warning: "1./ ..." is interpreted as "1.0/ ...". Use "1 ./ ..." for element wise operation 
 assert_checkalmostequal(jhat,-1.04);
 //
-// Compute several MSEs at once
+// Compute several IMSEs at once
 x=[0.4112  -0.2789  -0.23  0.0549  -1.0266];
 jhat=histocvimse(x,[2,3]);
+Warning: "1./ ..." is interpreted as "1.0/ ...". Use "1 ./ ..." for element wise operation 
+Warning: "1./ ..." is interpreted as "1.0/ ...". Use "1 ./ ..." for element wise operation 
 assert_checkalmostequal(jhat,[-1.04  -0.12]);

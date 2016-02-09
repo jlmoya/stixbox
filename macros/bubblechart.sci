@@ -1,4 +1,4 @@
-// Copyright (C) 2013 - 2015 - Michael Baudin
+// Copyright (C) 2013 - 2016 - Michael Baudin
 //
 // This file must be used under the terms of the CeCILL.
 // This source file is licensed as described in the file COPYING, which
@@ -248,7 +248,7 @@ function bubblechart(varargin)
     // legend(tags+":"+legen,"in_upper_left");
     // 
     // Authors
-    // Copyright (C) 2013 - Michael Baudin
+    // Copyright (C) 2013 - 2016 - Michael Baudin
     //
     // Bibliography
     // [1] Bubble chart, http://en.wikipedia.org/wiki/Bubble_chart

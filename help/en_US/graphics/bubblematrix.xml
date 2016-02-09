@@ -104,9 +104,9 @@ bubblematrix(X,Y,Z,2,0.4);
 xtitle("Area of bubbles: Z","X","Y")
 h.children.axes_visible=["off","off","off"];
 // Draw X axis
-drawaxis(x=X,y=0.2,dir="d",tics="v",val=string(X))
+drawaxis(x=X,y=0.2,dir="d",tics="v",val=string(X));
 // Draw Y axis
-drawaxis(x=0.3,y=Y,dir="l",tics="v",val=string(Y))
+drawaxis(x=0.3,y=Y,dir="l",tics="v",val=string(Y));
 
 // Bubbles with random area
 n=5;
@@ -143,9 +143,9 @@ bubblematrix(1:n,1:m,R,2,0.2);
 xtitle("Area=Number of Athletes","Weigth Cat.","Event")
 h.children.axes_visible=["off","off","off"];
 // Draw X axis
-drawaxis(x=1:n,y=0.25,dir="d",tics="v",val=weightLabels)
+drawaxis(x=1:n,y=0.25,dir="d",tics="v",val=weightLabels);
 // Draw Y axis
-drawaxis(x=0.8,y=1:m,dir="l",tics="v",val=eventLabels)
+drawaxis(x=0.8,y=1:m,dir="l",tics="v",val=eventLabels);
 
 //
 // A regular matrix of bubbles
@@ -167,7 +167,7 @@ xtitle("Area: z=cos(x)sin(y), blue:z>0, green:z<0","x","y")
 <refsection>
    <title>Authors</title>
    <simplelist type="vert">
-   <member>Copyright (C) 2013 - Michael Baudin</member>
+   <member>Copyright (C) 2013 - 2016 - Michael Baudin</member>
    </simplelist>
 </refsection>
 

@@ -314,7 +314,6 @@ function [h,edges]=histo(varargin)
         // n represents the edges.
         edges = matrix(n,1,-1)   // force row form
         if min(diff(edges)) <= 0 then
-            k="histo"
             error(msprintf(gettext("%s: Wrong values for input argument #%d: Elements must be in increasing order.\n"),"histo",2))
         end
         n = length(edges)-1

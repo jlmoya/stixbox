@@ -32,9 +32,9 @@ bubblematrix(X,Y,Z,2,0.4);
 xtitle("Area of bubbles: Z","X","Y")
 h.children.axes_visible=["off","off","off"];
 // Draw X axis
-drawaxis(x=X,y=0.2,dir="d",tics="v",val=string(X))
+drawaxis(x=X,y=0.2,dir="d",tics="v",val=string(X));
 // Draw Y axis
-drawaxis(x=0.3,y=Y,dir="l",tics="v",val=string(Y))
+drawaxis(x=0.3,y=Y,dir="l",tics="v",val=string(Y));
 //
 // Reference
 // http://www.stat.yale.edu/Courses/1997-98/101/catdat.htm
@@ -63,9 +63,9 @@ bubblematrix(1:n,1:m,R,2,0.2);
 xtitle("Area=Number of Athletes","Weigth Cat.","Event")
 h.children.axes_visible=["off","off","off"];
 // Draw X axis
-drawaxis(x=1:n,y=0.25,dir="d",tics="v",val=weightLabels)
+drawaxis(x=1:n,y=0.25,dir="d",tics="v",val=weightLabels);
 // Draw Y axis
-drawaxis(x=0.8,y=1:m,dir="l",tics="v",val=eventLabels)
+drawaxis(x=0.8,y=1:m,dir="l",tics="v",val=eventLabels);
 
 //
 // A regular matrix of bubbles

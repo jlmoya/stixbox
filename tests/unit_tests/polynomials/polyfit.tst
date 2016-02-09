@@ -16,6 +16,8 @@ expected=[
    1.268851735219194143D+00  
   -2.342223135071501081D-02  
 ]';
+atol=1.e-15;
+assert_checkalmostequal(p,expected,[],atol);
 //assert_checkalmostequal(p,expected,0);
 //
 // Source: http://www.census.gov/population/censusdata/table-4.pdf

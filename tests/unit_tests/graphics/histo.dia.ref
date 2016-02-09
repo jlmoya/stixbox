@@ -9,56 +9,70 @@
 data=distfun_chi2rnd(3,1000,1);
 scf();
 histo(data);
+Warning: "1./ ..." is interpreted as "1.0/ ...". Use "1 ./ ..." for element wise operation 
 //
 // Sets the number of classes
-clf();
+clf(); 
 histo(data,10);
+Warning: "1./ ..." is interpreted as "1.0/ ...". Use "1 ./ ..." for element wise operation 
 //
 // See "count" Normalization
-clf();
+clf(); 
 histo(data,[],"Normalization","count");
+Warning: "1./ ..." is interpreted as "1.0/ ...". Use "1 ./ ..." for element wise operation 
 // See "pdf" Normalization
-clf();
+clf(); 
 histo(data,[],"Normalization","pdf");
+Warning: "1./ ..." is interpreted as "1.0/ ...". Use "1 ./ ..." for element wise operation 
 //
-clf();
+clf(); 
 // See "count" Normalization
 subplot(1,3,1)
 histo(data,"Normalization","count");
+Warning: "1./ ..." is interpreted as "1.0/ ...". Use "1 ./ ..." for element wise operation 
 // See "pdf" Normalization
 subplot(1,3,2)
 histo(data,"Normalization","pdf");
+Warning: "1./ ..." is interpreted as "1.0/ ...". Use "1 ./ ..." for element wise operation 
 x=linspace(0,15);
 y=distfun_chi2pdf(x,3);
 plot(x,y);
 // See "cdf" Normalization
 subplot(1,3,3)
 histo(data,"Normalization","cdf");
+Warning: "1./ ..." is interpreted as "1.0/ ...". Use "1 ./ ..." for element wise operation 
 x=linspace(0,15);
 y=distfun_chi2cdf(x,3);
 plot(x,y);
 //
 // See various colors and styles
-clf();
+clf(); 
 subplot(2,3,1)
 histo(data,[],"FaceColor","black");
+Warning: "1./ ..." is interpreted as "1.0/ ...". Use "1 ./ ..." for element wise operation 
 subplot(2,3,2)
 histo(data,[],"FaceColor","red");
+Warning: "1./ ..." is interpreted as "1.0/ ...". Use "1 ./ ..." for element wise operation 
 subplot(2,3,3)
 histo(data,[],"FaceColor","c");
+Warning: "1./ ..." is interpreted as "1.0/ ...". Use "1 ./ ..." for element wise operation 
 subplot(2,3,4)
 histo(data,[],"FaceColor","y");
+Warning: "1./ ..." is interpreted as "1.0/ ...". Use "1 ./ ..." for element wise operation 
 subplot(2,3,5)
 histo(data,[],"FaceColor",[255,128,128]);
+Warning: "1./ ..." is interpreted as "1.0/ ...". Use "1 ./ ..." for element wise operation 
 //
 X = distfun_unifrnd(0,1,100,1);
-edges = 0:0.2:1.;
+edges = 0:0.2:1.; 
 clf();
 histo(X,edges);
+Warning: "1./ ..." is interpreted as "1.0/ ...". Use "1 ./ ..." for element wise operation 
 //
 // Compute only histogram data
 data=[0.4112  -0.2789  -0.23  0.0549  -1.0266];
 [h,edges]=histo(data,4);
+Warning: "1./ ..." is interpreted as "1.0/ ...". Use "1 ./ ..." for element wise operation 
 edges_expected=[-1.0266,-0.66715,-0.3077,0.05175,0.4112];
 assert_checkalmostequal(edges,edges_expected);
 assert_checkequal(h,[1,0,2,2]);
@@ -66,6 +80,7 @@ assert_checkequal(h,[1,0,2,2]);
 // Sets the number of classes
 data=[0.4112  -0.2789  -0.23  0.0549  -1.0266];
 [h,edge]=histo(data,10);
+Warning: "1./ ..." is interpreted as "1.0/ ...". Use "1 ./ ..." for element wise operation 
 assert_checkequal ( typeof(h) , "constant" );
 assert_checkequal ( size(h) , [1 10] );
 assert_checkequal ( and(h>=0) , %t );
@@ -76,11 +91,14 @@ assert_checkequal ( size(edge) , [1 11] );
 R=[1 2 0 1 2 3 1];
 clf();
 histo(R,"BinMethod","integers");
+Warning: "1./ ..." is interpreted as "1.0/ ...". Use "1 ./ ..." for element wise operation 
 [h,edges]=histo(R,"BinMethod","integers");
+Warning: "1./ ..." is interpreted as "1.0/ ...". Use "1 ./ ..." for element wise operation 
 //
 clf();
 R=[1 2 0 1 2 3 1];
 histo(R,"BinMethod","integers","Normalization","pdf");
+Warning: "1./ ..." is interpreted as "1.0/ ...". Use "1 ./ ..." for element wise operation 
 //
 // Test BinMethod="integers"
 clf();
@@ -88,6 +106,7 @@ pr=0.7;
 N=10000;
 R=distfun_geornd(pr,1,N);
 histo(R,"BinMethod","integers","Normalization","pdf");
+Warning: "1./ ..." is interpreted as "1.0/ ...". Use "1 ./ ..." for element wise operation 
 x=0:6;
 y = distfun_geopdf(x,pr);
 plot(x,y,"ro-")
@@ -101,7 +120,9 @@ data=distfun_normrnd(0,1,1000,1);
 clf();
 subplot(1,2,1)
 histo(data,"BinMethod","scott","Normalization","pdf");
+Warning: "1./ ..." is interpreted as "1.0/ ...". Use "1 ./ ..." for element wise operation 
 title("Scott''s rule")
 subplot(1,2,2)
 histo(data,"BinMethod","sturges","Normalization","pdf");
+Warning: "1./ ..." is interpreted as "1.0/ ...". Use "1 ./ ..." for element wise operation 
 title("Sturges''s rule")

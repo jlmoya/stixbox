@@ -295,7 +295,7 @@ legend(tags+":"+legen,"in_upper_left");
 <refsection>
    <title>Authors</title>
    <simplelist type="vert">
-   <member>Copyright (C) 2013 - Michael Baudin</member>
+   <member>Copyright (C) 2013 - 2016 - Michael Baudin</member>
    </simplelist>
 </refsection>
 

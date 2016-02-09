@@ -1,4 +1,4 @@
-// Copyright (C) 2013 - Michael Baudin
+// Copyright (C) 2013 - 2016 - Michael Baudin
 //
 // This file must be used under the terms of the CeCILL.
 // This source file is licensed as described in the file COPYING, which
@@ -66,9 +66,9 @@ function bubblematrix(varargin)
     // xtitle("Area of bubbles: Z","X","Y")
     // h.children.axes_visible=["off","off","off"];
     // // Draw X axis
-    // drawaxis(x=X,y=0.2,dir="d",tics="v",val=string(X))
+    // drawaxis(x=X,y=0.2,dir="d",tics="v",val=string(X));
     // // Draw Y axis
-    // drawaxis(x=0.3,y=Y,dir="l",tics="v",val=string(Y))
+    // drawaxis(x=0.3,y=Y,dir="l",tics="v",val=string(Y));
     //
     // // Bubbles with random area
     // n=5;
@@ -105,9 +105,9 @@ function bubblematrix(varargin)
     // xtitle("Area=Number of Athletes","Weigth Cat.","Event")
     // h.children.axes_visible=["off","off","off"];
     // // Draw X axis
-    // drawaxis(x=1:n,y=0.25,dir="d",tics="v",val=weightLabels)
+    // drawaxis(x=1:n,y=0.25,dir="d",tics="v",val=weightLabels);
     // // Draw Y axis
-    // drawaxis(x=0.8,y=1:m,dir="l",tics="v",val=eventLabels)
+    // drawaxis(x=0.8,y=1:m,dir="l",tics="v",val=eventLabels);
     // 
     // //
     // // A regular matrix of bubbles
@@ -124,7 +124,7 @@ function bubblematrix(varargin)
     // xtitle("Area: z=cos(x)sin(y), blue:z>0, green:z<0","x","y")
     // 
     // Authors
-    // Copyright (C) 2013 - Michael Baudin
+    // Copyright (C) 2013 - 2016 - Michael Baudin
     //
     // Bibliography
     // [1] Categorical Data, Michelle Lacey, Yale University, Department of Statistics, http://www.stat.yale.edu/Courses/1997-98/101/catdat.htm
