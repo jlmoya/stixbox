@@ -1,4 +1,4 @@
-// Copyright (C) 2013 - Michael Baudin
+// Copyright (C) 2013 - 2015 - Michael Baudin
 //
 // This file must be used under the terms of the CeCILL.
 // This source file is licensed as described in the file COPYING, which
@@ -391,13 +391,17 @@ function bubblechart(varargin)
     // can have both datatips, and consistent legend, if needed.
     if (legen<>[]) then
         for i=1:n
-            p=h.children.children($-i+1);
-            t=datatipCreate(p,1);
-            t.children(2).text=legen(i);
+            // Define the rectangle inscribed in the ellipse :
+            // (xv,yv) : lower left corner, width, height
+            t=5*%pi/4 // angle of the lower left corner
+            xv=X(i)+a(i)*sin(t)
+            yv=Y(i)+b(i)*cos(t)
+            width=a(i)*sqrt(2)
+            height=b(i)*sqrt(2)
+            xstringb(xv,yv,legen(i),width,height)
         end
     end
     plot(mean(X),mean(Y)); // Get dynamic axes
-    h.children.data_bounds= bounds
-
-    //datatipRedraw();
+    a=gca()
+    a.data_bounds= bounds
 endfunction
