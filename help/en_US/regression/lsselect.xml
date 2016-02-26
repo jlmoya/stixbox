@@ -24,7 +24,7 @@
 <refsynopsisdiv>
    <title>Calling Sequence</title>
    <synopsis>
-   [Q, I, B, BB] = lsselect(y,x,crit,how,pmax,level)
+   [Q, I, B, BB,R2] = lsselect(y,x,crit,how,pmax,level)
    
    </synopsis>
 </refsynopsisdiv>
@@ -37,9 +37,9 @@
    <varlistentry><term>x :</term>
       <listitem><para> regressor variates</para></listitem></varlistentry>
    <varlistentry><term>crit :</term>
-      <listitem><para> selection criterion (string): 'HT' : Hypothesis Test (default level = 0.05), 'AIC' : Akaike's Information Criterion, 'BIC': Bayesian Information Criterion, 'CMV' : Cross Model Validation (inner criterion RSS)</para></listitem></varlistentry>
+      <listitem><para> selection criterion (string): 'HT' : Hypothesis Test (default level = 0.05), 'AIC' : Akaike's Information Criterion, 'BIC': Bayesian Information Criterion, 'CMV' : Cross Model Validation (inner criterion RSS) (default = 'CMV')</para></listitem></varlistentry>
    <varlistentry><term>how :</term>
-      <listitem><para> (string) choses between :'AS' : All Subsets, 'FI' : Forward Inclusion, 'BE' : Backward Elimination</para></listitem></varlistentry>
+      <listitem><para> (string) choses between :'AS' : All Subsets, 'FI' : Forward Inclusion, 'BE' : Backward Elimination (default = 'FI')</para></listitem></varlistentry>
    <varlistentry><term>pmax :</term>
       <listitem><para> (scalar) limits the number of included parameters.</para></listitem></varlistentry>
    <varlistentry><term>level :</term>
@@ -52,6 +52,8 @@
       <listitem><para> vector of coefficients, ie the suggested model is Y = X*B.</para></listitem></varlistentry>
    <varlistentry><term>BB :</term>
       <listitem><para> Column p of BB is the best B of parameter size p.</para></listitem></varlistentry>
+   <varlistentry><term>R2 :</term>
+      <listitem><para> the R-squared statistics</para></listitem></varlistentry>
    </variablelist>
 </refsection>
 

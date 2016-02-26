@@ -40,7 +40,6 @@ helpdir = fullfile(cwd,"regression");
 funmat = [
   "regres"
   "regresprint"
-  "lsfit"
   "lsselect"
   ];
 macrosdir = cwd +"../../macros";

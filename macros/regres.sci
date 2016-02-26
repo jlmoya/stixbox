@@ -253,7 +253,7 @@ function [B,bint,r,rint,stats,fullstats] = regres(varargin)
     // ];
     // [B,bint,r,rint,stats,fullstats] = regres(y,X)
     // // Print an analysis of variance table
-    // scidoe_regressprint(fullstats)
+    // regresprint(fullstats)
     //
     // // Create an example with known coefficients
     // grand("setsd",0);
@@ -295,14 +295,14 @@ function [B,bint,r,rint,stats,fullstats] = regres(varargin)
     // Y = 2+3*X+rand(30,1,"n");
     // scf();
     // plot(X,Y,"bo")
-    // B = scidoe_regress(Y,[ones(X),X]);
+    // B = regres(Y,[ones(X),X]);
     // plot(X,B(1)*ones(X)+B(2)*X,"r-")
     // // To see which points are there, please use:
     // // identify(X,Y,1)
     // // Click middle button to leave.
     //
     // Authors
-    // Copyright (C) 2012-2013 - Michael Baudin
+    // Copyright (C) 2012-2016 - Michael Baudin
     // Copyright (C) 2012 - Maria Christopoulou 
     // Copyright (C) 2009 - Yann Collette
     //
