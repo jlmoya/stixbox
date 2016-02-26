@@ -300,53 +300,65 @@ y = [
 ];
 [B,bint,r,rint,stats,fullstats] = regres(y,X)
 // Print an analysis of variance table
-scidoe_regressprint(fullstats)
+regresprint(fullstats)
 
 // Create an example with known coefficients
-grand("setsd",0);
 // The number of observations
 N = 100;
 // The exact coefficients
 Bexact = [2000;3;4]
 // The input 1
-X1min = 50;
-X1max = 150;
-X1=grand(N,1,"uin",X1min,X1max);
-X1=gsort(X1,"g","i");
+X1min = 50; X1max = 150;
+X1=distfun_unifrnd(X1min,X1max,N,1);
 // The input 2
-X2min = -500;
-X2max = -200;
-X2=grand(N,1,"uin",X2min,X2max);
-X2=gsort(X2,"g","i");
+X2min = -500; X2max = -200;
+X2=distfun_unifrnd(X2min,X2max,N,1);
 // Make the observations
 X = [ones(X1),X1,X2];
 // Compute the ouput from the input
-y = Bexact(1)+Bexact(2)*X1+Bexact(3)*X2;
+y = X*Bexact;
 // Add a normal noise to the output
 sigma = 50;
-e = grand(N,1,"nor",0,sigma);
+e = distfun_normrnd(0,sigma,N,1);
 y = int(y + e);
 // Linear regression
-B = regres(y,X)
+[B,bint,r,rint,stats,fullstats] = regres(y,X);
 // Compare B (exact) with B (estimate)
 [B,Bexact]
-L = B(1)+B(2)*X(:,2)+B(3)*X(:,3);
+L = X*B;
 // Check visually
 scf();
 plot(y,L,"bo");
 plot(y,y,"r-");
-xtitle("Linear Regression","Data","Linear Fit");
+title(msprintf("Regression - R2=%.2f%%",fullstats.R2*100))
+xlabel("Observations");
+ylabel("Predictions");
 
 // A short example of univariate linear regression
-X = rand(30,1,"n");
-Y = 2+3*X+rand(30,1,"n");
+N=30;
+X = distfun_normrnd(0.,1.,N,1);
+noise = distfun_normrnd(0.,1.,N,1);
+Y = 2+3*X+noise;
+model=[ones(X),X];
+B = regres(Y,model);
 scf();
+plot(X,model*B,"r-")
 plot(X,Y,"bo")
-B = scidoe_regress(Y,[ones(X),X]);
-plot(X,B(1)*ones(X)+B(2)*X,"r-")
+xlabel("X")
+ylabel("Y")
+legend(["Regression","Observations"],loc=2);
 // To see which points are there, please use:
 // identify(X,Y,1)
 // Click middle button to leave.
+
+// Draw Parity Plot
+[B,bint,r,rint,stats,fullstats] = regres(Y,model);
+scf();
+title(msprintf("Regression - R2=%.2f%%",fullstats.R2*100))
+plot(Y,model*B,"bo")
+plot(Y,Y,"r-")
+xlabel("Observations")
+ylabel("Predictions")
 
    ]]></programlisting>
 </refsection>
@@ -354,7 +366,7 @@ plot(X,B(1)*ones(X)+B(2)*X,"r-")
 <refsection>
    <title>Authors</title>
    <simplelist type="vert">
-   <member>Copyright (C) 2012-2013 - Michael Baudin</member>
+   <member>Copyright (C) 2012-2016 - Michael Baudin</member>
    <member>Copyright (C) 2012 - Maria Christopoulou</member>
    <member>Copyright (C) 2009 - Yann Collette</member>
    </simplelist>
