@@ -1,4 +1,4 @@
-// Copyright (C) 2013 - 2014 - Michael Baudin
+// Copyright (C) 2013 - 2016 - Michael Baudin
 //
 // This file must be used under the terms of the CeCILL.
 // This source file is licensed as described in the file COPYING, which
@@ -18,7 +18,6 @@ expected=[
 ]';
 atol=1.e-15;
 assert_checkalmostequal(p,expected,[],atol);
-//assert_checkalmostequal(p,expected,0);
 //
 // Source: http://www.census.gov/population/censusdata/table-4.pdf
 // USA population : Population: 1790 to 1990

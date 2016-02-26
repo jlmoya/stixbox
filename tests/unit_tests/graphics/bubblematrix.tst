@@ -38,7 +38,7 @@ drawaxis(x=0.3,y=Y,dir="l",tics="v",val=string(Y));
 //
 // Reference
 // http://www.stat.yale.edu/Courses/1997-98/101/catdat.htm
-weightLabels=["<150" "150-175" "175-200" ">200"]
+weightLabels=["<150" "150-175" "175-200" ">200"];
 eventLabels=[
 "LW_double_sculls"
 "LW_four"

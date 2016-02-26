@@ -58,3 +58,13 @@ I=intg(-1.5,1.5,list(ksdensity_kernelpdf,"biweight"),atol,rtol);
 assert_checkalmostequal(I,1,[],atol);
 I=intg(-1.5,1.5,list(ksdensity_kernelpdf,"triangle"),atol,rtol);
 assert_checkalmostequal(I,1,[],atol);
+// Check value
+x=0.5;
+computed=ksdensity_kernelpdf(x,"normal");
+assert_checkalmostequal(computed,3.52065327D-01,1.e-6);
+computed=ksdensity_kernelpdf(x,"epanechnikov");
+assert_checkalmostequal(computed,5.62500000D-01,1.e-6);
+computed=ksdensity_kernelpdf(x,"biweight");
+assert_checkalmostequal(computed,5.27343750D-01,1.e-6);
+computed=ksdensity_kernelpdf(x,"triangle");
+assert_checkalmostequal(computed,0.5,1.e-6);
