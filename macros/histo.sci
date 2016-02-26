@@ -1,4 +1,4 @@
-// Copyright (C) 2013 - 2014 - Michael Baudin
+// Copyright (C) 2013 - 2016 - Michael Baudin
 // Copyright (C) 2012 - Scilab Enterprises - Adeline CARNIS
 // Copyright (C) 2010 - Samuel Gougeon
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
@@ -190,7 +190,7 @@ function [h,edges]=histo(varargin)
     // title("Sturges''s rule")
     //
     // Authors
-    // Copyright (C) 2013 - 2014 - Michael Baudin
+    // Copyright (C) 2013 - 2016 - Michael Baudin
     // Copyright (C) 2012 - Scilab Enterprises - Adeline CARNIS
     // Copyright (C) 2010 - Samuel Gougeon
     // Copyright (C) 2010 - DIGITEO - Michael Baudin
@@ -205,7 +205,7 @@ function [h,edges]=histo(varargin)
     function n=histo_scott(x)
         p=size(x,"*")
         sigma=stdev(x)
-        h=3.5*sigma/(p**(1./3.))
+        h=3.5*sigma/(p**(1/3.))
         xmin=min(x)
         xmax=max(x)
         n=ceil((xmax-xmin)/h)
@@ -234,7 +234,7 @@ function [h,edges]=histo(varargin)
     FaceColor = options.FaceColor
     BinMethod = options.BinMethod
     //
-    x=varargin ( 1 )
+    x=varargin ( 1 );
     //
     // Check Type
     apifun_checktype ( "histo" , x , "x" , 1 , "constant" )
@@ -255,16 +255,7 @@ function [h,edges]=histo(varargin)
     // Check Content
     avail=["count","pdf","cdf"]
     apifun_checkoption( "histo" , Normalization , "Normalization" , 3 , avail)
-    FaceColorShort=[
-    "y"
-    "m"
-    "c"
-    "r"
-    "g"
-    "b"
-    "w"
-    "k"
-    ]
+    FaceColorShort=["y" "m" "c" "r" "g" "b" "w" "k"]';
     FaceColorLong=[
     "yellow"
     "magenta"
@@ -274,7 +265,7 @@ function [h,edges]=histo(varargin)
     "blue"
     "white"
     "black"
-    ]
+    ];
     if (typeof(FaceColor)=="string") then
         avail=[FaceColorLong;FaceColorShort]
         apifun_checkoption( "histo" , FaceColor , "FaceColor" , 3 , avail)
@@ -334,14 +325,14 @@ function [h,edges]=histo(varargin)
     end
     //
     // Compute the histogram
-    [ind , h] = dsearch(x, edges)
+    [ind , h] = dsearch(x, edges);
     //
     // Normalize
-    p=size(x,"*")
+    p=size(x,"*");
     if (Normalization=="pdf") then 
         h=h ./ (p *(edges(2:$)-edges(1:$-1)))
     elseif (Normalization=="cdf") then
-        h=cumsum(h)/p
+        h=cumsum(h)/p;
     end
     //
     // If only computing is required, return (do not plot)
@@ -352,12 +343,12 @@ function [h,edges]=histo(varargin)
     // Create the polyline
     //    X = [x1 x1 x2 x2 x2 x3 x3 x3  x4 ...   xn xn+1 xn+1]'
     //    Y = [0  y1 y1 0  y2 y2 0  y3  y3 ... 0 yn yn   0 ]'
-    X = [edges(1);edges(1);matrix([1;1;1]*edges(2:n),-1,1);edges(n+1);edges(n+1)]
+    X = [edges(1);edges(1);matrix([1;1;1]*edges(2:n),-1,1);edges(n+1);edges(n+1)];
     // BUG#1885
     // We start the histplot line to %eps rather than 0
     // So when switching to logarithmic mode we do not fall
     // in log(0) special behaviour.
-    Y = [matrix([%eps;1;1]*h,-1,1);%eps]
+    Y = [matrix([%eps;1;1]*h,-1,1);%eps];
     //
     // Plot
     plot2d(X,Y)
@@ -377,6 +368,6 @@ function [h,edges]=histo(varargin)
         names=rgb2name(FaceColor(1),FaceColor(2),FaceColor(3))
         colorindex=color(names(1))
     end
-    e=gce()
-    e.children.foreground=colorindex
+    e=gce();
+    e.children.foreground=colorindex;
 endfunction
