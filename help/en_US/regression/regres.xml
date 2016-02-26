@@ -63,6 +63,8 @@
 This function computes a linear model with
 n independent variables x1, x2, ..., xn
 which best fit the data in the least squares sense.
+The method is based on the SVD decomposition.
+This allows to manage rank-deficient problems.
    </para>
    <para>
 The linear model we compute is

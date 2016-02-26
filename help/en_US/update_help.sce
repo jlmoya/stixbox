@@ -1,4 +1,4 @@
-// Copyright (C) 2013 - 2014 - Michael Baudin
+// Copyright (C) 2013 - 2016 - Michael Baudin
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
 //
 // This file must be used under the terms of the CeCILL.
@@ -40,6 +40,8 @@ helpdir = fullfile(cwd,"regression");
 funmat = [
   "regres"
   "regresprint"
+  "lsfit"
+  "lsselect"
   ];
 macrosdir = cwd +"../../macros";
 demosdir = [];
