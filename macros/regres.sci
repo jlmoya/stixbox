@@ -1,4 +1,4 @@
-// Copyright (C) 2012-2013 - Michael Baudin
+// Copyright (C) 2012-2016 - Michael Baudin
 // Copyright (C) 2012 - Maria Christopoulou 
 // Copyright (C) 2009 - Yann Collette
 //
@@ -34,6 +34,8 @@ function [B,bint,r,rint,stats,fullstats] = regres(varargin)
     // This function computes a linear model with 
     // n independent variables x1, x2, ..., xn 
     // which best fit the data in the least squares sense. 
+    // The method is based on the SVD decomposition. 
+    // This allows to manage rank-deficient problems. 
     //
     // The linear model we compute is 
     //
@@ -336,24 +338,26 @@ function [B,bint,r,rint,stats,fullstats] = regres(varargin)
     // Proceed...
     // Workaround for the lack of accuracy of backslash
     // See http://bugzilla.scilab.org/show_bug.cgi?id=11379
-    // We should use :
-    // B = X\y
-    // but pinv (which uses the SVD) is more 
-    // accurate in some cases.
+    // Plus 1 : the SVD allows to compute the covariance with 
+    // a stable method.
+    // Plus 2 : this handles rank-deficient problems
     [U,S,V] = svd(X,"e");
-    S = diag(S)
-    tol = max(size(X)) * S(1) * %eps
+    S = diag(S);
+    tol = max(size(X)) * S(1) * %eps;
     // Rank
-    rnk=size(find(S>tol),"*")
+    rnk=size(find(S>tol),"*");
     if rnk == 0 then
         IA = zeros(X');
     else
-        V = V(:,1:rnk)
-        U = U(:,1:rnk)
-        IS = diag(ones(rnk,1)./S(1:rnk))
-        IA = V* IS *U'
+        V = V(:,1:rnk);
+        U = U(:,1:rnk);
+        IS = diag(ones(rnk,1)./S(1:rnk));
+        IA = V* IS *U';
     end
-    B = IA*y
+    B = IA*y;
+    // The covariance matrix : C
+    // CC is mathematically equal to inv(X'*X)
+    CC = V*IS.^2*V'
     // Compute residuals
     r = y-X*B
     // Create fullstats
@@ -370,22 +374,33 @@ function [B,bint,r,rint,stats,fullstats] = regres(varargin)
     // F statistics
     fullstats.F = fullstats.RegressionMean/fullstats.ResidualMean
     // Compute the p-value
-    Q=distfun_fcdf(fullstats.F,n,m-n-1,%f)
+    if (m-n-1<=0) then
+        // More parameters than observations
+        Q=0.
+    else
+        Q=distfun_fcdf(fullstats.F,n,m-n-1,%f)
+    end
     fullstats.pval = Q
-    // The covariance matrix : C
-    // CC is mathematically equal to inv(X'*X)
-    CC = V*IS.^2*V'
     C = fullstats.ResidualMean*diag(CC)
     // The standard deviation of B
     fullstats.Bstddev = sqrt(C)
     // Compute R-squared :
     // the coefficient of determination.
     SYY = sum((y-Ymean).^2)
-    fullstats.R2 = 1-fullstats.ResidualSS/SYY
+    if (SYY==0.) then
+        fullstats.R2 = 0
+    else
+        fullstats.R2 = 1-fullstats.ResidualSS/SYY
+    end
     // Compute 100*(1-level) confidence interval
     level = 0.05
     Q = level/2
-    T=distfun_tinv(Q,m-n-1,%f)
+    if (m-n-1<=0) then
+        // More parameters than observations
+        T=0.
+    else
+        T=distfun_tinv(Q,m-n-1,%f)
+    end
     Bsig = T*sqrt (C)
     bint(:,1) = B-Bsig
     bint(:,2) = B+Bsig

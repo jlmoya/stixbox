@@ -1,4 +1,4 @@
-// Copyright (C) 2012-2013 - Michael Baudin
+// Copyright (C) 2012-2016 - Michael Baudin
 // Copyright (C) 2012 - Maria Christopoulou 
 //
 // This file must be used under the terms of the CeCILL.
@@ -6,7 +6,7 @@
 // you should have received as part of this distribution.  The terms
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
-// <-- JVM NOT MANDATORY -->
+// <-- CLI SHELL MODE -->
 // We use dataset provided by NIST in
 // http://www.itl.nist.gov/div898/strd/lls/data/LINKS/DATA/Longley.dat
 // Longley.dat contains 1 Response Variable y, 6 Predictor Variables x 
@@ -60,6 +60,7 @@ Bexpected = [
 ];
 X = [ones(size(X,"r"),1) X];
 [B,bint,r,rint,stats,fullstats] = regres(Y,X);
+//
 assert_checkalmostequal(B,Bexpected,[],[],"element");
 assert_checkalmostequal(fullstats.ResidualSS,836424.055505915,1.e-12);
 assert_checkalmostequal(fullstats.ResidualMean,92936.0061673238,1.e-12);
@@ -890,3 +891,25 @@ Bintexpected = [
 ];
 [flag,errormsg]=assert_checkalmostequal(B,Bexpected,1.e-2,[],"element");
 [flag,errormsg]=assert_checkalmostequal(bint,Bintexpected,1.e-2,[],"element");
+// http://forge.scilab.org/index.php/p/stixbox/issues/1613/
+// Fail 1
+m=30;
+X = ones(m,1);
+Y = 2+3*X+ones(m,1);
+B = regres(Y,[ones(X),X]);
+// http://forge.scilab.org/index.php/p/stixbox/issues/1613/
+// Fail 2
+m=5
+ m  =
+ 
+    5.  
+X1 = rand(m,1,"n");
+X2 = rand(m,1,"n");
+X3 = rand(m,1,"n");
+X4 = rand(m,1,"n");
+X5 = rand(m,1,"n");
+X6 = rand(m,1,"n");
+X7 = rand(m,1,"n");
+X=[X1,X2,X3,X4,X5,X6,X7];
+Y = 2+X1+X2+X3+X4+X5+X6+X7;
+B = regres(Y,[ones(X),X]);

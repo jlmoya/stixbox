@@ -1,4 +1,4 @@
-// Copyright (C) 2012-2013 - Michael Baudin
+// Copyright (C) 2012-2016 - Michael Baudin
 // Copyright (C) 2012 - Maria Christopoulou 
 //
 // This file must be used under the terms of the CeCILL.
@@ -67,12 +67,13 @@ Bexpected = [
 ];
 X = [ones(size(X,"r"),1) X];
 [B,bint,r,rint,stats,fullstats] = regres(Y,X);
-
+//
 assert_checkalmostequal(B,Bexpected,[],[],"element");
 assert_checkalmostequal(fullstats.ResidualSS,836424.055505915,1.e-12);
 assert_checkalmostequal(fullstats.ResidualMean,92936.0061673238,1.e-12);
 assert_checkalmostequal(fullstats.R2,0.995479004577296,1.e-12);
 assert_checkalmostequal(fullstats.F,330.285339234588,1.e-11);
+
 
 Bstddev = [
  890420.383607373
@@ -873,6 +874,7 @@ Bexpected = [
 Bintexpected = [
 0.76 0.96
 -2.06 -1.58
+
 ];
 assert_checkalmostequal(B,Bexpected,[],1.e-3,"element");
 assert_checkalmostequal(bint,Bintexpected,[],1.e-2,"element");
@@ -911,3 +913,24 @@ Bintexpected = [
 ];
 [flag,errormsg]=assert_checkalmostequal(B,Bexpected,1.e-2,[],"element");
 [flag,errormsg]=assert_checkalmostequal(bint,Bintexpected,1.e-2,[],"element");
+
+// http://forge.scilab.org/index.php/p/stixbox/issues/1613/
+// Fail 1
+m=30;
+X = ones(m,1);
+Y = 2+3*X+ones(m,1);
+B = regres(Y,[ones(X),X]);
+
+// http://forge.scilab.org/index.php/p/stixbox/issues/1613/
+// Fail 2
+m=5
+X1 = (1:m)';
+X2 = (1:m)';
+X3 = (1:m)';
+X4 = (1:m)';
+X5 = (1:m)';
+X6 = (1:m)';
+X7 = (1:m)';
+X=[X1,X2,X3,X4,X5,X6,X7];
+Y = 2+X1+X2+X3+X4+X5+X6+X7;
+B = regres(Y,[ones(X),X]);
