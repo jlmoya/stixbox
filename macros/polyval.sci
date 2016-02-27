@@ -1,4 +1,4 @@
-// Copyright (C) 2013 - Michael Baudin
+// Copyright (C) 2013 - 2016 - Michael Baudin
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
 // Copyright (C) 1993 - 1995 - Anders Holtsberg
 //
@@ -98,7 +98,7 @@ function [y,delta]=polyval(varargin)
     // title("Quadratic Polynomial Fit with Confidence Bounds")
     // 
     // Authors
-    // Copyright (C) 2013 - Michael Baudin
+    // Copyright (C) 2013 - 2016 - Michael Baudin
     // Copyright (C) 2010 - DIGITEO - Michael Baudin
     // Copyright (C) 1993 - 1995 - Anders Holtsberg
     //
@@ -152,7 +152,6 @@ function [y,delta]=polyval(varargin)
         y = y(nc);
         if rhs<3 then
             return
-
         end
     end
 
@@ -173,10 +172,8 @@ function [y,delta]=polyval(varargin)
         for j = nc-1:-1:1
             V(:,j) = x .* V(:,j+1);
         end
-        // Workaround for bug #9196
-        // http://bugzilla.scilab.org/show_bug.cgi?id=9196
-        // E = V/R;
-        E = linalg_dgesv(R',V')'
+        // Solve system with backslash
+        E = V/R;
         if nc==1 then
             e = sqrt(1+E .* E);
         else
@@ -190,5 +187,4 @@ function [y,delta]=polyval(varargin)
         end
         delta = matrix(delta,m,n);
     end
-
 endfunction

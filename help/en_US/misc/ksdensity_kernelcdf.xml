@@ -48,6 +48,9 @@
 Evaluate the kernel for the CDF at point u.
    </para>
    <para>
+See the description of the kernels in ksdensity_kernelpdf.
+   </para>
+   <para>
 </para>
 </refsection>
 

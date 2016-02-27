@@ -12,20 +12,20 @@ function [Q,I,B,BB,R2]=lsselect(y,x,crit,how,pmax,level)
     // Select a predictor subset for regression
     //
     // Calling Sequence
-    //        [Q, I, B, BB,R2] = lsselect(y,x,crit,how,pmax,level)
+    // [Q, I, B, BB,R2] = lsselect(y,x,crit,how,pmax,level)
     //
     // Parameters
-    // y : dependent variate (column vector)
-    // x : regressor variates
+    // y : a m-by-1 matrix of doubles, dependent variate (column vector)
+    // x : a m-by-n matrix of doubles, regressor variates
     // crit : selection criterion (string): 'HT' : Hypothesis Test (default level = 0.05), 'AIC' : Akaike's Information Criterion, 'BIC': Bayesian Information Criterion, 'CMV' : Cross Model Validation (inner criterion RSS) (default = 'CMV')
     // how : (string) choses between :'AS' : All Subsets, 'FI' : Forward Inclusion, 'BE' : Backward Elimination (default = 'FI')
-    // pmax : (scalar) limits the number of included parameters.
+    // pmax : (scalar) limits the number of included parameters (default pmax=n).
     // level : optional input argument, p-value reference used for inclusion or deletion.
     // Q : criterion as a function of the number of parameters; might be interpreted as an estimate of the prediction standard deviation. For the method 'HT', Q is instead the successive p-values for inclusion or elimination.
-    // I : index numbers of the included columns.
-    // B : vector of coefficients, ie the suggested model is Y = X*B.
-    // BB : Column p of BB is the best B of parameter size p.
-    // R2 : the R-squared statistics
+    // I : a 1-by-n matrix of doubles, index numbers of the included columns, i.e. the selected variables.
+    // B : a n-by-1 matrix of doubles, vector of coefficients, ie the suggested model is Y = X*B.
+    // BB : a n-by-pmax matrix of doubles, Column p of BB is the best B of parameter size p.
+    // R2 : a double, the R-squared statistics
     //
     // Description
     //   Selects a good subset of regressors in a multiple linear
@@ -53,6 +53,58 @@ function [Q,I,B,BB,R2]=lsselect(y,x,crit,how,pmax,level)
     //   flexibility. It would be faster if 'all subsets' were in a
     //   separate routine and 'forward' and 'backward' were in another
     //   routine, especially for CMV.
+    //
+    // Examples
+    // // Longley.dat contains 1 Response Variable y, 
+    // // 6 Predictor Variables x and 16 Observations.
+    // // Source : [4]
+    // X = [
+    // 83.0 234289 2356 1590 107608 1947
+    // 88.5 259426 2325 1456 108632 1948
+    // 88.2 258054 3682 1616 109773 1949
+    // 89.5 284599 3351 1650 110929 1950
+    // 96.2 328975 2099 3099 112075 1951
+    // 98.1 346999 1932 3594 113270 1952
+    // 99.0 365385 1870 3547 115094 1953
+    // 100.0 363112 3578 3350 116219 1954
+    // 101.2 397469 2904 3048 117388 1955
+    // 104.6 419180 2822 2857 118734 1956
+    // 108.4 442769 2936 2798 120445 1957
+    // 110.8 444546 4681 2637 121950 1958
+    // 112.6 482704 3813 2552 123366 1959
+    // 114.2 502601 3931 2514 125368 1960
+    // 115.7 518173 4806 2572 127852 1961
+    // 116.9 554894 4007 2827 130081 1962
+    // ];
+    // Y = [
+    // 60323
+    // 61122
+    // 60171
+    // 61187
+    // 63221
+    // 63639
+    // 64989
+    // 63761
+    // 66019
+    // 67857
+    // 68169
+    // 66513
+    // 68655
+    // 69564
+    // 69331
+    // 70551
+    // ];
+    // // Add a column of 1s at then end
+    // nobs=size(X,"r");
+    // X = [X,ones(nobs,1)];
+    // [Q,I,B,BB,R2]=lsselect(Y,X);
+    // // Draw parity plot
+    // scf();
+    // title(msprintf("Regression with selection - R2=%.2f%%",R2*100))
+    // plot(Y,X*B,"bo")
+    // plot(Y,Y,"r-")
+    // xlabel("Observations")
+    // ylabel("Predictions")
     //
     // See also 
     // lsfit

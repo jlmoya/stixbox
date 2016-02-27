@@ -1,4 +1,4 @@
-// Copyright (C) 2013 - Michael Baudin
+// Copyright (C) 2013 - 2016 - Michael Baudin
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
 // Copyright (C) 1993 - 1995 - Anders Holtsberg
 //
@@ -20,7 +20,7 @@ function [p,S] = polyfit(x,y,n)
     //   y : a nx-by-mx matrix of doubles
     //   n : a 1-by-1 matrix of doubles, integer value, n>=0
     //   p : a 1-by-(n+1) matrix of doubles, the coefficients of the polynomial
-    //   S : a structure to estimate the errors of evaluations
+    //   S : a structure to estimate the errors of evaluations (see below )
     //
     // Description
     // <literal>polyfit(x,y,n)</literal> finds the coefficients of a polynomial p(x) of
@@ -32,9 +32,24 @@ function [p,S] = polyfit(x,y,n)
     // p(x) = p_1 x^n + p_2 x^{n-1} + ... + p_n x + p_{n+1}.
     // </latex>
     //
-    // <literal>[p,s]=polyfit(x,y,n)</literal> returns the polynomial coefficients p and a
-    // data structure S for use with <literal>polyval</literal> to produce error 
-    // estimates on predictions.
+    // The implementation is based on the QR decomposition. 
+    // 
+    // <literal>[p,S]=polyfit(x,y,n)</literal> returns the polynomial coefficients 
+    // p and a data structure S for use with <literal>polyval</literal> to produce 
+    // error estimates on predictions.
+    //
+    // The following are the fields of S.
+    // <itemizedlist>
+    //   <listitem><para>
+    // S.R : Cholesky factors from the QR decomposition
+    //   </para></listitem>
+    //   <listitem><para>
+    // S.df : the number of degrees of freedom : nx-(n+1)
+    //   </para></listitem>
+    //   <listitem><para>
+    // S.norm : the 2-norm of the residuals
+    //   </para></listitem>
+    // </itemizedlist>
     //
     // Examples
     // x = linspace(0,%pi,10)';
@@ -99,7 +114,7 @@ function [p,S] = polyfit(x,y,n)
     // xtitle("","Census Year","Population (millions)");
     // 
     // Authors
-    // Copyright (C) 2013 - Michael Baudin
+    // Copyright (C) 2013 - 2016 - Michael Baudin
     // Copyright (C) 2010 - DIGITEO - Michael Baudin
     // Copyright (C) 1993 - 1995 - Anders Holtsberg
     //

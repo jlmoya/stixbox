@@ -37,8 +37,6 @@ Features
    * ksdensity_kernelcdf : Evaluate kernel for CDF
    * ksdensity_kernelpdf : Evaluate kernel for PDF
    * quantile : Empirical quantile (percentile). 
-   * regres : Multiple linear regression
-   * regresprint : Print linear regression
    * stixbox_getpath : Returns the path to the current module.
  * Polynomials
    * polyfit : Polynomial curve fitting 
@@ -47,7 +45,6 @@ Features
    * rexpweib : Random numbers from the exponential or weibull distributions 
  * Regression
    * cmpmod : Compare linear submodel versus larger one
-   * lsfit : Fit a multiple regression normal model
    * lsselect : Select a predictor subset for regression
    * regres : Multiple linear regression
    * regresprint : Print linear regression
@@ -71,28 +68,12 @@ Features
 Dependencies 
 ------------
 
- * This module depends on Scilab (v>=5.4).
+ * This module depends on Scilab (v>=5.5).
  * This module depends on the "apifun" module.
  * This module depends on the "helptbx" module.
  * This module depends on the "distfun" module (v>=0.8).
  * This module depends on the "makematrix" module (v>=0.4)
 
-Note
-----
-
-Because of a bug in Scilab's backslash :
-
-http://bugzilla.scilab.org/show_bug.cgi?id=9196
-
-this module depended on the "linalg" module (v>=0.3.1) 
-for Stixbox version in the range 2.2, 2.3. 
-This fixed the bug :
-
-http://forge.scilab.org/index.php/p/stixbox/source/commit/703a003f4fa1b679bb517f72cad9e00966556d0d/
-
-But the bug in Scilab is now fixed, and the workaround 
-is not necessary anymore. 
- 
 TODO
 -----
 

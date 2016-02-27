@@ -19,7 +19,9 @@ function K=ksdensity_kernelcdf(varargin)
     // K : a npoints-by-1 matrix of doubles, the kernel value
     //
     // Description
-    // Evaluate the kernel for the CDF at point u.
+    // Evaluate the kernel for the CDF at point u. 
+    //
+    // See the description of the kernels in ksdensity_kernelpdf.
     // 
     // Examples
     // // Plot available kernels 
