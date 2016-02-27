@@ -171,16 +171,6 @@ function [y,delta]=polyval(varargin)
     [m,n] = size(x);
     nc = max(size(p));
 
-    if (m+n)==2 then
-        // Make it scream for scalar x.  Polynomial evaluation can be
-        // implemented as a recursive digital filter.
-        y = mtlb_filter(1,[1,-x],p);
-        y = y(nc);
-        if rhs<3 then
-            return
-        end
-    end
-
     // Do general case where X is an array
     y = zeros(m,n);
     for i = 1:nc
@@ -194,7 +184,7 @@ function [y,delta]=polyval(varargin)
         degreef=S.df
         normr=S.normr
         // Construct Vandermonde matrix.
-        V(:,nc) = ones(mtlb_length(x),1);
+        V(:,nc) = ones(length(x),1);
         for j = nc-1:-1:1
             V(:,j) = x .* V(:,j+1);
         end
