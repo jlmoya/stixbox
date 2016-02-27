@@ -26,7 +26,7 @@ function [B,bint,r,rint,stats,fullstats] = regres(varargin)
     // level : a 1-by-1 matrix of doubles, the confidence level (default level=0.05, meaning that the default level is 95%). level is expected to be in the range [0.,0.5]
     // B : a n-by-1 matrix of doubles, the coefficients of the linear model.
     // bint : a 2-by-2 matrix of doubles, intervals with confidence level. The column bin(:,1) are the lower bounds and bin(:,2) are the upper bounds.
-    // r : a m-by-1 matrix of doubles, the residuals y-B(1)-B(2)*x
+    // r : a m-by-1 matrix of doubles, the residuals y-X*B
     // stats : a 4-by-1 matrix of doubles, the statistics. stats(1) is the R2 statistics, stats(2) is the F statistics, stats(3) is the p-value of the F statistics, stats(4) is an estimate of the error variance.
     // fullstats : a struct, the statistics, see below for details. 
     //
@@ -378,11 +378,19 @@ function [B,bint,r,rint,stats,fullstats] = regres(varargin)
     Ymean = mean(y)
     fullstats.RegressionSS = sum((X*B-Ymean).^2)
     fullstats.RegressionDof = n
-    fullstats.RegressionMean = fullstats.RegressionSS/fullstats.RegressionDof
+    if (n==0) then
+        fullstats.RegressionMean = %inf
+    else
+        fullstats.RegressionMean = fullstats.RegressionSS/fullstats.RegressionDof
+    end
     // Regression 
     fullstats.ResidualSS = sum(r.^2)
     fullstats.ResidualDof = m-n-1
-    fullstats.ResidualMean = fullstats.ResidualSS/fullstats.ResidualDof
+    if (fullstats.ResidualDof==0) then
+        fullstats.ResidualMean = %inf
+    else
+        fullstats.ResidualMean = fullstats.ResidualSS/fullstats.ResidualDof
+    end
     // F statistics
     fullstats.F = fullstats.RegressionMean/fullstats.ResidualMean
     // Compute the p-value

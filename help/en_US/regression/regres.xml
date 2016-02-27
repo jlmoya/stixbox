@@ -49,7 +49,7 @@
    <varlistentry><term>bint :</term>
       <listitem><para> a 2-by-2 matrix of doubles, intervals with confidence level. The column bin(:,1) are the lower bounds and bin(:,2) are the upper bounds.</para></listitem></varlistentry>
    <varlistentry><term>r :</term>
-      <listitem><para> a m-by-1 matrix of doubles, the residuals y-B(1)-B(2)*x</para></listitem></varlistentry>
+      <listitem><para> a m-by-1 matrix of doubles, the residuals y-X*B</para></listitem></varlistentry>
    <varlistentry><term>stats :</term>
       <listitem><para> a 4-by-1 matrix of doubles, the statistics. stats(1) is the R2 statistics, stats(2) is the F statistics, stats(3) is the p-value of the F statistics, stats(4) is an estimate of the error variance.</para></listitem></varlistentry>
    <varlistentry><term>fullstats :</term>

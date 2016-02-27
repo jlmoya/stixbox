@@ -920,10 +920,12 @@ m=30;
 X = ones(m,1);
 Y = 2+3*X+ones(m,1);
 B = regres(Y,[ones(X),X]);
+exact=[3 3]';
+assert_checkalmostequal(B,exact);
 
 // http://forge.scilab.org/index.php/p/stixbox/issues/1613/
 // Fail 2
-m=5
+m=5;
 X1 = (1:m)';
 X2 = (1:m)';
 X3 = (1:m)';
@@ -934,3 +936,25 @@ X7 = (1:m)';
 X=[X1,X2,X3,X4,X5,X6,X7];
 Y = 2+X1+X2+X3+X4+X5+X6+X7;
 B = regres(Y,[ones(X),X]);
+exact=[    0.2857143  
+    0.2857143  
+    0.2857143  
+    0.2857143  
+    0.2857143  
+    0.2857143  
+    0.2857143  
+    1.         
+    1.         
+    1.         
+    1.         
+    1.         
+    1.         
+    1.         
+];
+assert_checkalmostequal(B,exact,1.e-6);
+
+// Small data
+X=1.;
+Y=2.;
+B = regres(Y,X);
+assert_checkalmostequal(B,2);
