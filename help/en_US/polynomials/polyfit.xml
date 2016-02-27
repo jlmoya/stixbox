@@ -26,6 +26,7 @@
    <synopsis>
    p = polyfit(x,y,n)
    [p,S] = polyfit(x,y,n)
+   [p,S,mu] = polyfit(x,y,n)
    
    </synopsis>
 </refsynopsisdiv>
@@ -43,6 +44,8 @@
       <listitem><para> a 1-by-(n+1) matrix of doubles, the coefficients of the polynomial</para></listitem></varlistentry>
    <varlistentry><term>S :</term>
       <listitem><para> a structure to estimate the errors of evaluations (see below )</para></listitem></varlistentry>
+   <varlistentry><term>mu :</term>
+      <listitem><para> a 1-by-2 matrix of doubles, the standardizing parameter : mu(1) is mean(x) and mu(2)=stdev(x). Use mu to standardize the data for a more accurate evaluation of p, using the mean and the standard deviation.</para></listitem></varlistentry>
    </variablelist>
 </refsection>
 
@@ -83,6 +86,27 @@ S.norm : the 2-norm of the residuals
 </itemizedlist>
    </para>
    <para>
+The computation of the coefficients p can be difficult in the case where
+the inputs x are of very different orders of magnitude.
+In order to get more accurate results, we can use the mu output argument.
+This has the effect of computing the standard variable
+z from :
+   </para>
+   <para>
+<latex>
+z_i = \frac{x_i-\overline{x}}{\sigma_x}
+</latex>
+   </para>
+   <para>
+where <latex>\overline{x}</latex> is the mean and
+<latex>\sigma_x</latex> is the standard deviation.
+This reduces the condition number of the associated Vandermonde
+matrix.
+In this case, the mu argument must be passed to the polyval function
+in order to evaluate the polynomial.
+This allows polyval to evaluate the polynomial depending on z.
+   </para>
+   <para>
 </para>
 </refsection>
 
@@ -110,6 +134,14 @@ plot(x,f,"b-")
 plot([%pi %pi],[-1 1],"g-")
 legend(["Sin","Polynomial","Limit"],"in_lower_left");
 xtitle("Degree 3 least squares polynomial","X","F(x)")
+
+// A difficult example : scaling is necessary.
+x=[-1e15 1.e6 1e15];
+y=[-12. 0 12.];
+p=polyfit(x,y,2) // A warning is generated
+[p,S,mu]=polyfit(x,y,2) // No problem
+// Evaluate :
+y2=polyval(p,x,S,mu)
 
 // Source [2]
 // Caution : the urban definition changes in 1950

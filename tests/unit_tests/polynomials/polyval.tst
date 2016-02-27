@@ -1,4 +1,4 @@
-// Copyright (C) 2013 - Michael Baudin
+// Copyright (C) 2013 - 2016 - Michael Baudin
 //
 // This file must be used under the terms of the CeCILL.
 // This source file is licensed as described in the file COPYING, which
@@ -31,9 +31,9 @@ y=sin(x);
 assert_checkalmostequal(y,f,[],1.e-1);
 // Evaluate at given integers
 p=[3 2 1];
-x=[5 7 9]
+x=[5 7 9];
 y=polyval(p,x);
-expected=[86   162   262]
+expected=[86   162   262];
 assert_checkequal(y,expected);
 
 // Source: http://www.census.gov/population/censusdata/table-4.pdf
@@ -64,9 +64,9 @@ pop=[
     248.70987  
  ];
 // Calculate fit parameters
-[p,S] = polyfit(cdate,pop,2);
+[p,S,mu] = polyfit(cdate,pop,2);
 // Evaluate the fit and the prediction error estimate (delta)
-[pop_fit,delta] = polyval(p,cdate,S);
+[pop_fit,delta] = polyval(p,cdate,S,mu);
 delta_expected=[
     3.2220547  
     3.0813545  

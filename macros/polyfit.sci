@@ -8,12 +8,13 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-function [p,S] = polyfit(x,y,n)
+function [p,S,mu] = polyfit(x,y,n)
     // Polynomial curve fitting
     //
     // Calling Sequence
     //   p = polyfit(x,y,n)
     //   [p,S] = polyfit(x,y,n)
+    //   [p,S,mu] = polyfit(x,y,n)
     //
     // Parameters
     //   x : a nx-by-mx matrix of doubles
@@ -21,6 +22,7 @@ function [p,S] = polyfit(x,y,n)
     //   n : a 1-by-1 matrix of doubles, integer value, n>=0
     //   p : a 1-by-(n+1) matrix of doubles, the coefficients of the polynomial
     //   S : a structure to estimate the errors of evaluations (see below )
+    //   mu : a 1-by-2 matrix of doubles, the standardizing parameter : mu(1) is mean(x) and mu(2)=stdev(x). Use mu to standardize the data for a more accurate evaluation of p, using the mean and the standard deviation. 
     //
     // Description
     // <literal>polyfit(x,y,n)</literal> finds the coefficients of a polynomial p(x) of
@@ -51,6 +53,24 @@ function [p,S] = polyfit(x,y,n)
     //   </para></listitem>
     // </itemizedlist>
     //
+    // The computation of the coefficients p can be difficult in the case where 
+    // the inputs x are of very different orders of magnitude. 
+    // In order to get more accurate results, we can use the mu output argument. 
+    // This has the effect of computing the standard variable 
+    // z from :
+    //
+    // <latex>
+    // z_i = \frac{x_i-\overline{x}}{\sigma_x}
+    // </latex>
+    //
+    // where <latex>\overline{x}</latex> is the mean and 
+    // <latex>\sigma_x</latex> is the standard deviation. 
+    // This reduces the condition number of the associated Vandermonde 
+    // matrix. 
+    // In this case, the mu argument must be passed to the polyval function 
+    // in order to evaluate the polynomial. 
+    // This allows polyval to evaluate the polynomial depending on z. 
+    //
     // Examples
     // x = linspace(0,%pi,10)';
     // y = sin(x)
@@ -73,6 +93,14 @@ function [p,S] = polyfit(x,y,n)
     // plot([%pi %pi],[-1 1],"g-")
     // legend(["Sin","Polynomial","Limit"],"in_lower_left");
     // xtitle("Degree 3 least squares polynomial","X","F(x)")
+    //
+    // // A difficult example : scaling is necessary.
+    // x=[-1e15 1.e6 1e15]; 
+    // y=[-12. 0 12.]; 
+    // p=polyfit(x,y,2) // A warning is generated
+    // [p,S,mu]=polyfit(x,y,2) // No problem
+    // // Evaluate :
+    // y2=polyval(p,x,S,mu)
     //
     // // Source [2]
     // // Caution : the urban definition changes in 1950
@@ -127,7 +155,7 @@ function [p,S] = polyfit(x,y,n)
 
     [lhs,rhs]=argn()
     apifun_checkrhs ( "polyfit" , rhs , 3:3 )
-    apifun_checklhs ( "polyfit" , lhs , 1:2 )
+    apifun_checklhs ( "polyfit" , lhs , 1:3 )
     //
     // Check Type
     apifun_checktype ( "polyfit" , x , "x" , 1 , "constant" )
@@ -147,19 +175,33 @@ function [p,S] = polyfit(x,y,n)
     x=x(:)
     y=y(:)
     //
+    if lhs==3 then
+        // Compute mean and standard deviation
+        mu(1)=mean(x)
+        mu(2)=stdev(x)
+        // Standardize the input x
+        x=(x-mu(1))/mu(2)
+    end
+    //
+    //
     vander=makematrix_vandermonde(x,n+1)
     // Reverse the columns
     vander=vander(:,$:-1:1)
     [Q,R] = qr(vander,"e");
     Q = Q(:,1:size(R,2))
     R = R(1:size(R,2),:)
-    // 
+    //
+    condR=cond(R)
+    if (condR>1/sqrt(%eps)) then
+        warning(msprintf("%s: The matrix R is ill-conditionned : %e.\n Please use the standardizing mu output argument.\n","polyfit",condR));
+    end
+    //
     p = R\(Q'*y); 
     r = y - vander*p; //residuals
     p=p';
     freed = nx - (n+1); //degree of freedom
 
-    //on return : choleski factor and the norm of residuals
+    //on return : Choleski factor and the norm of residuals
     S.R=R
     S.df=freed
     S.normr=norm(r)
