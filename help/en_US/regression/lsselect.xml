@@ -33,27 +33,27 @@
    <title>Parameters</title>
    <variablelist>
    <varlistentry><term>y :</term>
-      <listitem><para> dependent variate (column vector)</para></listitem></varlistentry>
+      <listitem><para> a m-by-1 matrix of doubles, dependent variate (column vector)</para></listitem></varlistentry>
    <varlistentry><term>x :</term>
-      <listitem><para> regressor variates</para></listitem></varlistentry>
+      <listitem><para> a m-by-n matrix of doubles, regressor variates</para></listitem></varlistentry>
    <varlistentry><term>crit :</term>
       <listitem><para> selection criterion (string): 'HT' : Hypothesis Test (default level = 0.05), 'AIC' : Akaike's Information Criterion, 'BIC': Bayesian Information Criterion, 'CMV' : Cross Model Validation (inner criterion RSS) (default = 'CMV')</para></listitem></varlistentry>
    <varlistentry><term>how :</term>
       <listitem><para> (string) choses between :'AS' : All Subsets, 'FI' : Forward Inclusion, 'BE' : Backward Elimination (default = 'FI')</para></listitem></varlistentry>
    <varlistentry><term>pmax :</term>
-      <listitem><para> (scalar) limits the number of included parameters.</para></listitem></varlistentry>
+      <listitem><para> (scalar) limits the number of included parameters (default pmax=n).</para></listitem></varlistentry>
    <varlistentry><term>level :</term>
       <listitem><para> optional input argument, p-value reference used for inclusion or deletion.</para></listitem></varlistentry>
    <varlistentry><term>Q :</term>
       <listitem><para> criterion as a function of the number of parameters; might be interpreted as an estimate of the prediction standard deviation. For the method 'HT', Q is instead the successive p-values for inclusion or elimination.</para></listitem></varlistentry>
    <varlistentry><term>I :</term>
-      <listitem><para> index numbers of the included columns.</para></listitem></varlistentry>
+      <listitem><para> a 1-by-n matrix of doubles, index numbers of the included columns, i.e. the selected variables.</para></listitem></varlistentry>
    <varlistentry><term>B :</term>
-      <listitem><para> vector of coefficients, ie the suggested model is Y = X*B.</para></listitem></varlistentry>
+      <listitem><para> a n-by-1 matrix of doubles, vector of coefficients, ie the suggested model is Y = X*B.</para></listitem></varlistentry>
    <varlistentry><term>BB :</term>
-      <listitem><para> Column p of BB is the best B of parameter size p.</para></listitem></varlistentry>
+      <listitem><para> a n-by-pmax matrix of doubles, Column p of BB is the best B of parameter size p.</para></listitem></varlistentry>
    <varlistentry><term>R2 :</term>
-      <listitem><para> the R-squared statistics</para></listitem></varlistentry>
+      <listitem><para> a double, the R-squared statistics</para></listitem></varlistentry>
    </variablelist>
 </refsection>
 

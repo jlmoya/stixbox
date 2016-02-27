@@ -1,4 +1,4 @@
-// Copyright (C) 2012-2013 - Michael Baudin
+// Copyright (C) 2012-2016 - Michael Baudin
 //
 // This file must be used under the terms of the CeCILL.
 // This source file is licensed as described in the file COPYING, which
@@ -62,11 +62,11 @@ function regresprint(fullstats)
     // 69331
     // 70551
     // ];
-    // [B,bint,r,rint,stats,fullstats] = scidoe_multilinreg(Y,[ones(Y),X]);
+    // [B,bint,r,rint,stats,fullstats] = regres(Y,[ones(Y),X]);
     // regresprint(fullstats)
     //
     // Authors
-    // Copyright (C) 2012-2013 - Michael Baudin
+    // Copyright (C) 2012-2016 - Michael Baudin
     //
     // Bibliography
     // [1] "Introduction to probability and statistics for engineers and scientists.", Third Edition, Sheldon Ross, Elsevier Academic Press, 2004
