@@ -41,8 +41,6 @@ Features
  * Polynomials
    * polyfit : Polynomial curve fitting 
    * polyval : Polynomial evaluation 
- * Random Numbers
-   * rexpweib : Random numbers from the exponential or weibull distributions 
  * Regression
    * cmpmod : Compare linear submodel versus larger one
    * lsselect : Select a predictor subset for regression

@@ -1,6 +1,22 @@
 changelog of the Stixbox Toolbox
 
 stixbox (not released yet)
+ * Removed rexpweib.
+This fixes bug #1079 : rexpweib had no example.
+http://forge.scilab.org/index.php/p/stixbox/issues/1079
+This fixes bug #1080 : rexpweib should be in distfun.
+http://forge.scilab.org/index.php/p/stixbox/issues/1080/
+
+To update your code, please replace 
+
+x=rexpweib(n,l,a)
+
+with :
+
+distfuna=(1/l)**(1/a);
+distfunb=a;
+x=distfun_wblrnd(distfuna,distfunb,n,1);
+
  * Fixed "Warning 1./" in histo.
  * http://forge.scilab.org/index.php/p/stixbox/issues/1613/
    regres failed when number of observations was 
