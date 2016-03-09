@@ -41,6 +41,10 @@
       <listitem><para> a 1-by-p or p-by-1 matrix of doubles, the data</para></listitem></varlistentry>
    <varlistentry><term>n :</term>
       <listitem><para> a 1-by-1 matrix of doubles, the number of bins (default is Sturges rule : n = ceil(log2(p)+1), where p is the size of x. This is Sturges' rule.). If n is not a scalar, it contains the edges of the classes, in increasing order.</para></listitem></varlistentry>
+   <varlistentry><term>Name :</term>
+      <listitem><para> a string, the option to configure. Can be equal to "Normalization", "BinMethod" or "FaceColor".</para></listitem></varlistentry>
+   <varlistentry><term>Value :</term>
+      <listitem><para> a string or a matrix of doubles, the value corresponding to the option <literal>Name</literal>.</para></listitem></varlistentry>
    <varlistentry><term>egdes :</term>
       <listitem><para> a 1-by-(n+1) matrix of doubles, the edges of the classes of the histogram</para></listitem></varlistentry>
    <varlistentry><term>h :</term>
@@ -51,7 +55,7 @@
 <refsection>
    <title>Description</title>
    <para>
-Compute and plots a histogram of the x.
+Compute and plots a histogram of the data in x.
    </para>
    <para>
 Any input argument equal to the empty matrix is replaced by its default value.
@@ -60,37 +64,41 @@ Any input argument equal to the empty matrix is replaced by its default value.
 [h,edges]=histo(...) computes the histogram without plotting.
    </para>
    <para>
+histo(Name,Value) allows to configure the option <literal>Name</literal>
+with the value <literal>Value</literal>.
+   </para>
+   <para>
 Available options
    </para>
    <para>
-Normalization: the kind of histogram we compute.
+<literal>"Normalization"</literal>: the kind of histogram we compute.
 <itemizedlist>
 <listitem>
 <para>
-"count" (default) : each height is equal to the number of
+<literal>"count"</literal> (default) : each height is equal to the number of
 observations in the corresponding bin.
 </para>
 </listitem>
 <listitem>
 <para>
-"pdf" : normalize the histogram so that the
+<literal>"pdf"</literal> : normalize the histogram so that the
 integral of the data is equal to 1.
 </para>
 </listitem>
 <listitem>
 <para>
-"cdf" : plot the empirical cumulated distribution function
+<literal>"cdf"</literal> : plot the empirical cumulated distribution function
 of the data.
 </para>
 </listitem>
 </itemizedlist>
    </para>
    <para>
-BinMethod: the method to compute the edges.
+<literal>"BinMethod"</literal>: the method to compute the edges.
 <itemizedlist>
 <listitem>
 <para>
-"scott" (default) : the number of bins is computed
+<literal>"scott"</literal> (default) : the number of bins is computed
 with Scott's rule. The bin width is h=3.5*sigma/(p**(1/3)).
 Scott's rule is good for normally distributed data.
 Indeed, it minimizes the integrated mean squared error
@@ -99,24 +107,33 @@ of the density estimate.
 </listitem>
 <listitem>
 <para>
-"sturges" : the number of bins is computed
+<literal>"sturges"</literal> : the number of bins is computed
 with Sturges rule : n=ceil(log2(p)+1).
 </para>
 </listitem>
 <listitem>
 <para>
-"integers" : consider the data as integers.
+<literal>"integers"</literal> : consider the data as integers.
 The number of bins is the number of unique values in the
 data.
 Consider the unique values as the centers of the bins.
-In this case, if the value of n is provided as input argument,
-it is ignored.
 </para>
 </listitem>
 </itemizedlist>
    </para>
    <para>
-FaceColor: the color of the bars, as a string or a RGB row
+If the <literal>"BinMethod"</literal> option is used, then
+the number of bins <literal>n</literal> cannot be passed to
+the histo function, because using both options at the same time
+is not consistent.
+In other words, the calling sequence
+<screen>
+histo(x,n,"BinMethod",value)
+</screen>
+generates an error.
+   </para>
+   <para>
+<literal>"FaceColor"</literal>: the color of the bars, as a string or a RGB row
 vector with 3 entries.
 <itemizedlist>
 <listitem>

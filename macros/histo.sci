@@ -26,45 +26,50 @@ function [h,edges]=histo(varargin)
     // Parameters
     // x : a 1-by-p or p-by-1 matrix of doubles, the data
     // n : a 1-by-1 matrix of doubles, the number of bins (default is Sturges rule : n = ceil(log2(p)+1), where p is the size of x. This is Sturges' rule.). If n is not a scalar, it contains the edges of the classes, in increasing order.
+    // Name : a string, the option to configure. Can be equal to "Normalization", "BinMethod" or "FaceColor".
+    // Value : a string or a matrix of doubles, the value corresponding to the option <literal>Name</literal>.
     // egdes : a 1-by-(n+1) matrix of doubles, the edges of the classes of the histogram
     // h : a 1-by-n matrix of doubles, h(i) is the number of values in x that belong to [edges(i), edges(i+1)[ 
     //
     // Description
-    // Compute and plots a histogram of the x.
+    // Compute and plots a histogram of the data in x.
     //
     // Any input argument equal to the empty matrix is replaced by its default value.
     //
     // [h,edges]=histo(...) computes the histogram without plotting.
     //
+    // histo(Name,Value) allows to configure the option <literal>Name</literal> 
+    // with the value <literal>Value</literal>. 
+    //
     // Available options
     //
-    // Normalization: the kind of histogram we compute.
+    // <literal>"Normalization"</literal>: the kind of histogram we compute.
     // <itemizedlist>
     //   <listitem>
     //     <para>
-    // "count" (default) : each height is equal to the number of 
+    // <literal>"count"</literal> (default) : each height is equal to the number of 
     // observations in the corresponding bin.
     //     </para>
     //   </listitem>
     //   <listitem>
     //     <para>
-    // "pdf" : normalize the histogram so that the 
+    // <literal>"pdf"</literal> : normalize the histogram so that the 
     // integral of the data is equal to 1.
     //     </para>
     //   </listitem>
     //   <listitem>
     //     <para>
-    // "cdf" : plot the empirical cumulated distribution function
+    // <literal>"cdf"</literal> : plot the empirical cumulated distribution function
     // of the data.
     //     </para>
     //   </listitem>
     // </itemizedlist>
     //
-    // BinMethod: the method to compute the edges.
+    // <literal>"BinMethod"</literal>: the method to compute the edges.
     // <itemizedlist>
     //   <listitem>
     //     <para>
-    // "scott" (default) : the number of bins is computed 
+    // <literal>"scott"</literal> (default) : the number of bins is computed 
     // with Scott's rule. The bin width is h=3.5*sigma/(p**(1/3)).
     // Scott's rule is good for normally distributed data. 
     // Indeed, it minimizes the integrated mean squared error 
@@ -73,23 +78,31 @@ function [h,edges]=histo(varargin)
     //   </listitem>
     //   <listitem>
     //     <para>
-    // "sturges" : the number of bins is computed 
+    // <literal>"sturges"</literal> : the number of bins is computed 
     // with Sturges rule : n=ceil(log2(p)+1).
     //     </para>
     //   </listitem>
     //   <listitem>
     //     <para>
-    // "integers" : consider the data as integers. 
+    // <literal>"integers"</literal> : consider the data as integers. 
     // The number of bins is the number of unique values in the 
     // data. 
     // Consider the unique values as the centers of the bins. 
-    // In this case, if the value of n is provided as input argument, 
-    // it is ignored. 
     //     </para>
     //   </listitem>
     // </itemizedlist>
     //
-    // FaceColor: the color of the bars, as a string or a RGB row 
+    // If the <literal>"BinMethod"</literal> option is used, then 
+    // the number of bins <literal>n</literal> cannot be passed to 
+    // the histo function, because using both options at the same time 
+    // is not consistent. 
+    // In other words, the calling sequence 
+    // <screen>
+    // histo(x,n,"BinMethod",value)
+    // </screen>
+    // generates an error.
+    //
+    // <literal>"FaceColor"</literal>: the color of the bars, as a string or a RGB row 
     // vector with 3 entries.
     // <itemizedlist>
     //   <listitem>
@@ -211,6 +224,18 @@ function [h,edges]=histo(varargin)
         n=ceil((xmax-xmin)/h)
         n=max(n,1)
     endfunction
+    function i=histo_searchiteminlist(mylist,myitem)
+        // Returns the indice of the first item in list.
+        // Return 0 if no item matches
+        i=0
+        n=length(mylist)
+        for j=1:n
+            if (mylist(j)==myitem) then
+                i=j
+                break
+            end
+        end
+    endfunction
 
     [lhs,rhs]=argn()
     apifun_checkrhs ( "histo" , rhs , 1:6 )
@@ -287,17 +312,20 @@ function [h,edges]=histo(varargin)
         // histo(x,Name1,Value1,Name2,Value2)
         // key-value pairs are given : n is implicit
         n=ndefault
-    elseif (rhs==2) then
+    else
         // histo(x,n)
         // histo(x,n,Name1,Value1)
         // histo(x,n,Name1,Value1,Name2,Value2)
-        // n is given : get and check it.
+        // n is given : get it and check it.
         n=apifun_argindefault(varargin,2,ndefault)
         apifun_checktype ( "histo" , n , "n" , 2 , "constant" )
         apifun_checkvector ( "histo" , n , "n" , 2 )
-    else
-        // n is implicit
-        n=ndefault
+        // Caution : histo(x,n,"BinMethod",value) is forbidden
+        i=histo_searchiteminlist(varargin,"BinMethod")
+        if (i<>0) then
+            errmsg = msprintf(gettext("%s: Both the number of classes %d and the ""BinMethod"" option cannot be set at the same time."), "histo", n);
+            error(errmsg)
+        end
     end
     //
     // Compute the edges
@@ -314,7 +342,6 @@ function [h,edges]=histo(varargin)
         edges=linspace(centers(1)-0.5,centers($)+0.5,n+1)
     else
         // n is the number of classes.
-
         minx = min(x);
         maxx = max(x);
         if (minx == maxx) then
