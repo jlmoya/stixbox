@@ -87,7 +87,7 @@ f(i)= \frac{1}{n} \sum_{j=1}^n K\left(\frac{xi(i)-x(j)}{h} \right)
 </latex>
    </para>
    <para>
-where K is a kernel for PDFs.
+where K is a kernel for CDFs.
 These kernels are available in the ksdensity_kernelcdf function.
    </para>
    <para>

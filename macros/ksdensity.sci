@@ -52,7 +52,7 @@ function [f,xi,width]=ksdensity(varargin)
     // f(i)= \frac{1}{n} \sum_{j=1}^n K\left(\frac{xi(i)-x(j)}{h} \right)
     // </latex>
     //
-    // where K is a kernel for PDFs.
+    // where K is a kernel for CDFs.
     // These kernels are available in the ksdensity_kernelcdf function.
     //
     // The Silverman rule for the width u of the kernel is:
