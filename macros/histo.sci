@@ -163,6 +163,10 @@ function [h,edges]=histo(varargin)
     // y=distfun_chi2pdf(x,3);
     // plot(x,y);
     //
+    // // See with "cdf" Normalization
+    // scf(); 
+    // histo(x,"Normalization","cdf");
+    //
     // // See various colors and styles
     // scf();
     // subplot(1,3,1)
@@ -172,7 +176,8 @@ function [h,edges]=histo(varargin)
     // subplot(1,3,3)
     // histo(x,"FaceColor",[255,128,128]);
     //
-    // // Compute only histogram data
+    // // Compute only histogram data 
+    // // (do not produce the graphics)
     // x=[0.4112  -0.2789  -0.23  0.0549  -1.0266];
     // [h,edges]=histo(x,4)
     //
