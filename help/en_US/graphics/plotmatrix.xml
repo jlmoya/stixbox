@@ -184,7 +184,7 @@ plotmatrix(y,"histogram",%t,"xlabels",ylabels);
 <refsection>
    <title>Authors</title>
    <simplelist type="vert">
-   <member>Copyright (C) 2013 - Michael Baudin</member>
+   <member>Copyright (C) 2013 - 2016 - Michael Baudin</member>
    </simplelist>
 </refsection>
 </refentry>

@@ -1,4 +1,4 @@
-// Copyright (C) 2013 - Michael Baudin
+// Copyright (C) 2013 - 2016 - Michael Baudin
 //
 // This file must be used under the terms of the CeCILL.
 // This source file is licensed as described in the file COPYING, which
@@ -24,21 +24,30 @@ ylabels=["Y1","Y2","Y3"];
 scf();
 plotmatrix(x,y);
 // With labels (Figure 1)
-scf();
+clf();
 plotmatrix(x,y,"xlabels",xlabels,"ylabels",ylabels);
 // Without XY value labels
-scf();
+clf();
 plotmatrix(x,y,"valuelabels",%f);
 // Without XY value labels, and XY labels
-scf();
+clf();
 plotmatrix(x,y,"valuelabels",%f,..
 "xlabels",xlabels,"ylabels",ylabels);
 // Set the point size
-scf();
+clf();
 plotmatrix(x,y,"ptsize",1);
 // With red crosses
-scf();
+clf();
 plotmatrix(x,y,"symbol","rx");
+//
+// http://forge.scilab.org/index.php/p/stixbox/issues/1627/
+// ninput=3, noutput=2
+clf();
+plotmatrix([x1,x2,x3],[y1,y2],"xlabels",["x1","x2","x3"],"ylabels",["y1","y2"]);
+//
+// ninput=2, noutput=3
+clf();
+plotmatrix([x1,x2],[y1,y2,y3],"xlabels",["x1","x2"],"ylabels",["y1","y2","y3"]);
 //
 // Example 2
 // Plot Y versus X
@@ -54,10 +63,10 @@ y=[y1,y2,y3];
 xlabels=["X1","X2"];
 ylabels=["Y1","Y2","Y3"];
 // No labels
-scf();
+clf();
 plotmatrix(x,y);
 // With labels, and red circles
-scf();
+clf();
 plotmatrix(x,y,"xlabels",xlabels,"ylabels",ylabels,..
 "symbol","ro");
 //
@@ -74,26 +83,26 @@ y=[y1,y2,y3];
 //
 ylabels=["Y1","Y2","Y3"];
 // No labels
-scf();
+clf();
 plotmatrix(y);
 // With labels (Figure 2)
-scf();
+clf();
 plotmatrix(y,"xlabels",ylabels);
 // With labels, without value labels
-scf();
+clf();
 plotmatrix(y,"xlabels",ylabels,"valuelabels",%f);
 // With labels, without value labels, with red circles
-scf();
+clf();
 plotmatrix(y,"xlabels",ylabels,"valuelabels",%f,..
 "symbol","ro");
 // With labels, without value labels, with red dots,
 // with symbols of size 1
-scf();
+clf();
 plotmatrix(y,"xlabels",ylabels,"valuelabels",%f,..
 "symbol","r.","ptsize",1);
 // With the histogram
-scf();
+clf();
 plotmatrix(y,"histogram",%t);
 // With the histogram, and the labels
-scf();
+clf();
 plotmatrix(y,"histogram",%t,"xlabels",ylabels);

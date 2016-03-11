@@ -1,4 +1,4 @@
-// Copyright (C) 2013 - Michael Baudin
+// Copyright (C) 2013 - 2016 - Michael Baudin
 //
 // This file must be used under the terms of the CeCILL.
 // This source file is licensed as described in the file COPYING, which
@@ -138,7 +138,7 @@ function plotmatrix(varargin)
     // plotmatrix(y,"histogram",%t,"xlabels",ylabels);
     // 
     // Authors
-    // Copyright (C) 2013 - Michael Baudin
+    // Copyright (C) 2013 - 2016 - Michael Baudin
 
     [lhs,rhs]=argn()
     apifun_checkrhs ( "plotmatrix" , rhs , 1:12 )
@@ -258,7 +258,7 @@ function plotmatrix(varargin)
     for j=1:noutput
         for i=1:ninput
             p=(j-1)*ninput + i;
-            subplot(ninput,noutput,p);
+            subplot(noutput,ninput,p);
             if (i==j&plotmode=="XX") then
                 if (histogram) then
                     if (nbclasses==[]) then
@@ -267,10 +267,9 @@ function plotmatrix(varargin)
                         histo(x(:,i),nbclasses)
                     end
                     if (xlabels<>[]) then
-                        xtitle("",xlabels(i),histoYlabel)
-                    else
-                        xtitle("","",histoYlabel)
+                        xlabel(xlabels(i))
                     end
+                    ylabel(histoYlabel)
                 else
                     if (xlabels<>[]) then
                         xstring(0.5,0.5,xlabels(i))
@@ -278,16 +277,16 @@ function plotmatrix(varargin)
                 end
             else
                 plot(x(:,i),y(:,j),symbol);
-                if (xlabels<>[]&ylabels<>[]) then
-                    xtitle("",xlabels(i),ylabels(j))
-                else
-                    xtitle("","","")
-                end
                 e=gce();
-                if (~valuelabels) then
-                    e.auto_ticks(1:3)="off";
+                e.children.mark_size=ptsize;
+                if (xlabels<>[]&ylabels<>[]) then
+                    xlabel(xlabels(i))
+                    ylabel(ylabels(j))
                 end
-                e.children.children.mark_size=ptsize;
+                if (~valuelabels) then
+                    a=gca()
+                    a.auto_ticks(1:3)="off";
+                end
             end
         end
     end
