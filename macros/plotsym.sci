@@ -1,4 +1,4 @@
-// Copyright (C) 2013 - Michael Baudin
+// Copyright (C) 2013 - 2016 - Michael Baudin
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
 // Copyright (C) 1993 - 1995 - Anders Holtsberg
 //
@@ -13,24 +13,24 @@ function plotsym(varargin)
     //  
     // Calling Sequence
     // plotsym(x,y)
-    // plotsym(x,y,s)
-    // plotsym(x,y,s,symtable,clrtable)
-    // plotsym(x,y,s,symtable,clrtable,symsize)
+    // plotsym(x,y,symbol)
+    // plotsym(x,y,symbol,symtable,clrtable)
+    // plotsym(x,y,symbol,symtable,clrtable,symsize)
     //
     // Parameters
     // x : a n-by-1 matrix of doubles, the x-coordinate of the data
     // y : a n-by-1 matrix of doubles, the y-coordinate of the data
-    // s : a n-by-1 matrix of doubles, integer value, >=1, the symbol of the data
-    // symtable : a n-by-1 matrix of string, the symbol table (default="stcidlr")
-    // clrtable : a n-by-1 matrix of string, the color table (default="rbgcmywk"). If a single color is given (e.g.clrtable="r"), then the same color is used for all symbols.
+    // symbol : a 1-by-1 or n-by-1 matrix of doubles, integer value, >=1, the symbol of the data (default symbol=ones(n,1)). If symbol is a 1-by-1 matrix of doubles, then the same symbol is used for all points.
+    // symtable : a string, the symbol table (default="stcidlr")
+    // clrtable : a string, the color table (default="rbgcmywk"). If a single color is given (e.g.clrtable="r"), then the same color is used for all symbols.
     // symsize :  a 1-by-1 or n-by-1 matrix of doubles, integer value, the symbol sizes (default=ones(n,1)). If a scalar is given, the same size is used for all symbols.
     //
     // Description
     // Create a scatter plot with various symbols, colors and sizes.
     //
-    //  The argument s is vector that contains category marker that
+    //  The argument symbol is vector that contains category marker that
     //  is plotted with symbol from text string symtable, i.e element i is
-    //  plotted with symbol symtable(s(i)).
+    //  plotted with symbol symtable(symbol(i)).
     //
     // <literal>symtable</literal> is a string with content:
     // <screen> 
@@ -61,7 +61,7 @@ function plotsym(varargin)
     // vector, one for each symbol. 
     //
     // There must be at least as many symbols in <literal>symboltable</literal>
-    // as there are different symbols in <literal>s</literal>.
+    // as there are different symbols in <literal>symbol</literal>.
     // If there are not enough symbols, the error
     //
     // <screen>
@@ -72,15 +72,15 @@ function plotsym(varargin)
     //
     // Any argument equal to the empty matrix [] is replaced 
     // by its default value.
-	//
-	// Caution : the symsize argument can be used to convey information, 
-	// but this might be leading to wrong results. 
-	// If this parameter is used as the radius of a circle, the area 
-	// depends on the square of the radius. 
-	// Hence, the area is a nonlinear function of the radius, 
-	// which might lead to false conclusions: larger values of the radius 
-	// leads to much larger values of the area. 
-	// To do this, please use the bubblechart function instead.
+    //
+    // Caution : the symsize argument can be used to convey information, 
+    // but this might be leading to wrong results. 
+    // If this parameter is used as the radius of a circle, the area 
+    // depends on the square of the radius. 
+    // Hence, the area is a nonlinear function of the radius, 
+    // which might lead to false conclusions: larger values of the radius 
+    // leads to much larger values of the area. 
+    // To do this, please use the bubblechart function instead.
     //
     // Examples
     // m = 12;
@@ -94,7 +94,7 @@ function plotsym(varargin)
     // distfun_normrnd(4,1,m,1)
     // distfun_normrnd(3,1,m,1)
     // ];
-    // S = [
+    // symbol = [
     // ones(m,1)
     // 2*ones(m,1)
     // 3*ones(m,1)
@@ -105,20 +105,24 @@ function plotsym(varargin)
     // xtitle("","X","Y");
     // // With 3 colors, and 3 shapes
     // scf();
-    // plotsym(x,y,S);
+    // plotsym(x,y,symbol);
     // xtitle("","X","Y");
     // // With squares ("s"), triangles ("s"), 
     // // circles ("c"), in blue ("b")
     // scf();
-    // plotsym(x,y,S,"stc","b")
+    // plotsym(x,y,symbol,"stc","b")
     // xtitle("","X","Y");
     // // Change the colormap
     // h=scf();
-    // plotsym(x,y,S);
+    // plotsym(x,y,symbol);
     // h.color_map=autumncolormap(3);
     // // Set the symbol size
     // scf();
-    // plotsym(x,y,S,[],[],0.5);
+    // plotsym(x,y,symbol,[],[],0.5);
+    // // One single symbol
+    // scf();
+    // symbol=2;
+    // plotsym(x,y,symbol);
     //
     // // Salary Survey
     // // Source: Chatterjee, S. and Hadi, A. S. (1988), p. 88 
@@ -136,7 +140,7 @@ function plotsym(varargin)
     // "Monthly salary ($)","Number of years with the company");
     //
     // Authors
-    // Copyright (C) 2013 - Michael Baudin
+    // Copyright (C) 2013 - 2016 - Michael Baudin
     // Copyright (C) 2010 - DIGITEO - Michael Baudin
     // Copyright (C) 1993 - 1995 - Anders Holtsberg
 
@@ -165,13 +169,16 @@ function plotsym(varargin)
     // Check Size
     apifun_checkdims( "plotsym" , x , "x" , 1 , [n 1])
     apifun_checkdims( "plotsym" , y , "y" , 2 , [n 1])
-    apifun_checkdims ( "plotsym" , symbol , "symbol" , 3, [n 1] )
+    if (size(symbol,"*")<>1) then
+        // symbol is either scalar or n-by-1
+        apifun_checkdims ( "plotsym" , symbol , "symbol" , 3, [n 1] )
+    end
     nunique=size(unique(symbol),"*")
     if (length(symboltable)<nunique) then
         error(msprintf(gettext("%s: Not enough symbols in symboltable."),"plotsym"))
     end
     if (size(symsize,"*")<>1) then
-    apifun_checkdims ( "plotsym" , symsize , "symsize" , 6, [n 1] )
+        apifun_checkdims ( "plotsym" , symsize , "symsize" , 6, [n 1] )
     end
     //
     // Check content
@@ -179,6 +186,12 @@ function plotsym(varargin)
     apifun_checkflint ( "plotsym" , symbol , "symbol" , 3 )
     tiny=number_properties("tiny")
     apifun_checkgreq ( "plotsym" , symsize , "symsize" , 6 , tiny)
+    //
+    // Extend the symbol table if required
+    if (size(symbol,"*")==1) then
+        v=size(x)
+        symbol=apifun_expandfromsize(1,symbol,v)
+    end
     //
     // If clr is undefined
     if length(colortable)<max(symbol) then 
@@ -191,27 +204,28 @@ function plotsym(varargin)
     for i=1:length(c)
         select part(c,i)
         case "r" then
-            clr=[clr;color("red")]
+            thiscolor="red"
         case "b" then
-            clr=[clr;color("blue")]
+            thiscolor="blue"
         case "g" then
-            clr=[clr;color("green")]
+            thiscolor="green"
         case "c" then
-            clr=[clr;color("cyan")]
+            thiscolor="cyan"
         case "b" then
-            clr=[clr;color("blue")]
+            thiscolor="blue"
         case "m" then
-            clr=[clr;color("maroon")]
+            thiscolor="maroon"
         case "y" then
-            clr=[clr;color("yellow")]
+            thiscolor="yellow"
         case "w" then
-            clr=[clr;color("white")]
+            thiscolor="white"
         case "k" then
-            clr=[clr;color("black")]
+            thiscolor="black"
         else
             error(msprintf(gettext("%s: Unknown color: ""%s"""),"plotsym",part(c,i)))
         end
     end
+    clr=[clr;color(thiscolor)]
     //
     symbol = part(symboltable,symbol);
     if size(symsize,"*")==1 then

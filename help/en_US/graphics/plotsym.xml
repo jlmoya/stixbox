@@ -25,9 +25,9 @@
    <title>Calling Sequence</title>
    <synopsis>
    plotsym(x,y)
-   plotsym(x,y,s)
-   plotsym(x,y,s,symtable,clrtable)
-   plotsym(x,y,s,symtable,clrtable,symsize)
+   plotsym(x,y,symbol)
+   plotsym(x,y,symbol,symtable,clrtable)
+   plotsym(x,y,symbol,symtable,clrtable,symsize)
    
    </synopsis>
 </refsynopsisdiv>
@@ -39,12 +39,12 @@
       <listitem><para> a n-by-1 matrix of doubles, the x-coordinate of the data</para></listitem></varlistentry>
    <varlistentry><term>y :</term>
       <listitem><para> a n-by-1 matrix of doubles, the y-coordinate of the data</para></listitem></varlistentry>
-   <varlistentry><term>s :</term>
-      <listitem><para> a n-by-1 matrix of doubles, integer value, &gt;=1, the symbol of the data</para></listitem></varlistentry>
+   <varlistentry><term>symbol :</term>
+      <listitem><para> a 1-by-1 or n-by-1 matrix of doubles, integer value, &gt;=1, the symbol of the data (default symbol=ones(n,1)). If symbol is a 1-by-1 matrix of doubles, then the same symbol is used for all points.</para></listitem></varlistentry>
    <varlistentry><term>symtable :</term>
-      <listitem><para> a n-by-1 matrix of string, the symbol table (default="stcidlr")</para></listitem></varlistentry>
+      <listitem><para> a string, the symbol table (default="stcidlr")</para></listitem></varlistentry>
    <varlistentry><term>clrtable :</term>
-      <listitem><para> a n-by-1 matrix of string, the color table (default="rbgcmywk"). If a single color is given (e.g.clrtable="r"), then the same color is used for all symbols.</para></listitem></varlistentry>
+      <listitem><para> a string, the color table (default="rbgcmywk"). If a single color is given (e.g.clrtable="r"), then the same color is used for all symbols.</para></listitem></varlistentry>
    <varlistentry><term>symsize :</term>
       <listitem><para>  a 1-by-1 or n-by-1 matrix of doubles, integer value, the symbol sizes (default=ones(n,1)). If a scalar is given, the same size is used for all symbols.</para></listitem></varlistentry>
    </variablelist>
@@ -56,9 +56,9 @@
 Create a scatter plot with various symbols, colors and sizes.
    </para>
    <para>
-The argument s is vector that contains category marker that
+The argument symbol is vector that contains category marker that
 is plotted with symbol from text string symtable, i.e element i is
-plotted with symbol symtable(s(i)).
+plotted with symbol symtable(symbol(i)).
    </para>
    <para>
 <literal>symtable</literal> is a string with content:
@@ -93,7 +93,7 @@ vector, one for each symbol.
    </para>
    <para>
 There must be at least as many symbols in <literal>symboltable</literal>
-as there are different symbols in <literal>s</literal>.
+as there are different symbols in <literal>symbol</literal>.
 If there are not enough symbols, the error
    </para>
    <para>
@@ -136,7 +136,7 @@ distfun_normrnd(0,1,m,1)
 distfun_normrnd(4,1,m,1)
 distfun_normrnd(3,1,m,1)
 ];
-S = [
+symbol = [
 ones(m,1)
 2*ones(m,1)
 3*ones(m,1)
@@ -147,20 +147,24 @@ plotsym(x,y);
 xtitle("","X","Y");
 // With 3 colors, and 3 shapes
 scf();
-plotsym(x,y,S);
+plotsym(x,y,symbol);
 xtitle("","X","Y");
 // With squares ("s"), triangles ("s"),
 // circles ("c"), in blue ("b")
 scf();
-plotsym(x,y,S,"stc","b")
+plotsym(x,y,symbol,"stc","b")
 xtitle("","X","Y");
 // Change the colormap
 h=scf();
-plotsym(x,y,S);
+plotsym(x,y,symbol);
 h.color_map=autumncolormap(3);
 // Set the symbol size
 scf();
-plotsym(x,y,S,[],[],0.5);
+plotsym(x,y,symbol,[],[],0.5);
+// One single symbol
+scf();
+symbol=2;
+plotsym(x,y,symbol);
 
 // Salary Survey
 // Source: Chatterjee, S. and Hadi, A. S. (1988), p. 88
@@ -183,7 +187,7 @@ xtitle("Females:red square, Males:blue triangle, Size is performance",..
 <refsection>
    <title>Authors</title>
    <simplelist type="vert">
-   <member>Copyright (C) 2013 - Michael Baudin</member>
+   <member>Copyright (C) 2013 - 2016 - Michael Baudin</member>
    <member>Copyright (C) 2010 - DIGITEO - Michael Baudin</member>
    <member>Copyright (C) 1993 - 1995 - Anders Holtsberg</member>
    </simplelist>
