@@ -1,6 +1,8 @@
 changelog of the Stixbox Toolbox
 
 stixbox (not released yet)
+ * Fixed Bug #1631 : removed unnecessary mtlb_length
+ http://forge.scilab.org/index.php/p/stixbox/issues/1631/
  * Fixed bug #1550 : plotsym did not manage a single symbol
 http://forge.scilab.org/index.php/p/stixbox/issues/1550/
  * Fixed bug #1627 : layout of plots was not consistent
