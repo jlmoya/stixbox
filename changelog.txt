@@ -1,6 +1,7 @@
 changelog of the Stixbox Toolbox
 
 stixbox (not released yet)
+ * Added Longley to the datasets.
  * Create getdatanumber() to get the number of available 
  datasets.
  * Fixed bug #1082 : cmpmod had no example
