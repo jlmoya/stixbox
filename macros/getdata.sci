@@ -1,3 +1,4 @@
+// Copyright (C) 2016 - Michael Baudin
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
 // Copyright (C) 1993 - 1995 - Anders Holtsberg
 //
@@ -17,7 +18,7 @@ function [x,txt]=getdata(varargin)
     //   [x,txt] = getdata(i)
     //
     // Parameters
-    //   i : a 1-by-1 matrix of floating point integer, the dataset index, in the range 1,2,...,23
+    //   i : a 1-by-1 matrix of floating point integer, the dataset index, in the range 1,2,...,imax, where imax is the number of available datasets
     //   x : a m-by-n matrix of doubles, the data
     //   txt : a m-by-1 matrix of strings, the header of the dataset.
     //
@@ -82,6 +83,7 @@ function [x,txt]=getdata(varargin)
     //  21 Bulb 
     //  22 Memory Chip 
     //  23 French firm 
+    //  24 Longley
     //  </programlisting>
     //
     // Examples
@@ -98,14 +100,17 @@ function [x,txt]=getdata(varargin)
     // x = getdata()
     //
     // // A short abstract of all datasets
-    // for i = 1 : 23
+    // imax=getdatanumber();
+    // for i = 1 : imax
     //   [x,txt] = getdata(i);
     //   txt_title=txt(1);
-    //   mprintf("Dataset #%3d: %-30s (%3d-by-%-3d)\n",i,txt_title,size(x,"r"),size(x,"c"));
+    //   mprintf("Dataset #%3d: %-30s (%3d-by-%-3d)\n",..
+    //      i,txt_title,size(x,"r"),size(x,"c"));
     // end
     //
     // // A longer abstract of all datasets
-    // for i = 1 : 23
+    // imax=getdatanumber();
+    // for i = 1 : imax
     //   [x,txt] = getdata(i);
     //   txt_title=txt(1);
     //   txt_source=txt(2);
@@ -114,7 +119,8 @@ function [x,txt]=getdata(varargin)
     //   txt_descr=txt(5:$);
     //   abstract = strcat(txt_descr(:)," ");
     //   abstract = part(abstract,1:80)+"...";
-    //   mprintf("\nDataset #%3d: %-30s (%3d-by-%-3d)\n",i,txt_title,size(x,"r"),size(x,"c"));
+    //   mprintf("\nDataset #%3d: %-30s (%3d-by-%-3d)\n",..
+    //       i,txt_title,size(x,"r"),size(x,"c"));
     //   mprintf("\t%s\n",txt_source);
     //   mprintf("\t%s\n",txt_from);
     //   mprintf("\t%s\n",txt_dims);
@@ -122,54 +128,40 @@ function [x,txt]=getdata(varargin)
     // end
     // 
     // Authors
+    // Copyright (C) 2016 - Michael Baudin
     // Copyright (C) 2010 - DIGITEO - Michael Baudin
     // Copyright (C) 1993 - 1995 - Anders Holtsberg
-    //
-
 
     [lhs, rhs] = argn()
     apifun_checkrhs ( "getdata" , rhs , 0:1 )
     apifun_checklhs ( "getdata" , lhs , 1:2 )
     //
     if ( rhs==0 ) then
-        dd=[
-        "1  Phosphorus Data";
-        "2  Scottish Hill Race Data"; 
-        "3  Salary Survey Data"; 
-        "4  Health Club Data"; 
-        "5  Brain and Body Weight Data"; 
-        "6  Cement Data"; 
-        "7  Colon Cancer Data"; 
-        "8  Growth Data"; 
-        "9  Consumption Function"; 
-        "10 Cost-of-Living Data"; 
-        "11 Demographic Data";
-        "12 Cable Data";
-        "13 Service call";
-        "14 Phone call";
-        "15 Turnover Data";
-        "16 Unemployment Data";
-        "17 Quality Control";
-        "18 Graphics cards ";
-        "19 Data Processing System development";
-        "20 Paper Data";
-        "21 Bulb Data";
-        "22 Memory Chip Data";
-        "23 French firm Data"
-        ];
+        //
+        imax=getdatanumber();
+        dd=[];
+        for i = 1 : imax
+            [x,txt] = getdata(i);
+            txt_title=txt(1);
+            dd(i)=msprintf("%d %s\n",i,txt_title);
+        end
         i=x_choose(dd,"DATASETS Famous datasets");
         if (i == 0) then
             x = []
             txt = ""
             return
         end
-    else
-        i = varargin(1)
-    end 
-    //
-    apifun_checktype ( "getdata" , i , "i" , 1 , "constant" )
-    apifun_checkrange ( "getdata" , i , "i" , 1 , 1 , 23 )
-    // TODO : check that i is a floating point integer
+    end
+    imax=getdatanumber();
+    // Get dataset indice
+    i = varargin(1)
+    // Check type
+    apifun_checktype("getdata",i,"i",1,"constant");
+    // Check size
+    apifun_checkscalar("getdata",i,"i",1);
+    // Check content
+    apifun_checkflint("getdata",i,"i",1);
+    apifun_checkrange ( "getdata" , i , "i" , 1 , 1 , imax )
     //
     execstr("[x,txt]=datas"+string(i)+"()")
     if ( lhs==1 ) then 

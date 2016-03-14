@@ -11,6 +11,7 @@ Features
 
  * Datasets
    * getdata : Famous datasets 
+   * getdatanumber : Number of available datasets
  * Graphics
    * Tutorial : Demos of the graphics.
    * boxplot : Draw a box plot

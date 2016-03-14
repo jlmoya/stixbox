@@ -40,6 +40,7 @@ funmat = [
   "regres"
   "regresprint"
   "lsselect"
+  "cmpmod"
   ];
 macrosdir = cwd +"../../macros";
 demosdir = [];
@@ -87,6 +88,7 @@ mprintf("Updating stixbox/datasets\n");
 helpdir = fullfile(cwd,"datasets");
 funmat = [
   "getdata"
+  "getdatanumber"
   ];
 macrosdir = cwd +"../../macros";
 demosdir = [];

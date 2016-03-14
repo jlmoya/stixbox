@@ -36,7 +36,7 @@
    <title>Parameters</title>
    <variablelist>
    <varlistentry><term>i :</term>
-      <listitem><para> a 1-by-1 matrix of floating point integer, the dataset index, in the range 1,2,...,23</para></listitem></varlistentry>
+      <listitem><para> a 1-by-1 matrix of floating point integer, the dataset index, in the range 1,2,...,imax, where imax is the number of available datasets</para></listitem></varlistentry>
    <varlistentry><term>x :</term>
       <listitem><para> a m-by-n matrix of doubles, the data</para></listitem></varlistentry>
    <varlistentry><term>txt :</term>
@@ -114,6 +114,7 @@ The following is the list of datasets available:
 21 Bulb
 22 Memory Chip
 23 French firm
+24 Longley
 </programlisting>
    </para>
    <para>
@@ -136,14 +137,17 @@ x = getdata(10)
 x = getdata()
 
 // A short abstract of all datasets
-for i = 1 : 23
+imax=getdatanumber();
+for i = 1 : imax
 [x,txt] = getdata(i);
 txt_title=txt(1);
-mprintf("Dataset #%3d: %-30s (%3d-by-%-3d)\n",i,txt_title,size(x,"r"),size(x,"c"));
+mprintf("Dataset #%3d: %-30s (%3d-by-%-3d)\n",..
+i,txt_title,size(x,"r"),size(x,"c"));
 end
 
 // A longer abstract of all datasets
-for i = 1 : 23
+imax=getdatanumber();
+for i = 1 : imax
 [x,txt] = getdata(i);
 txt_title=txt(1);
 txt_source=txt(2);
@@ -152,7 +156,8 @@ txt_dims=txt(4);
 txt_descr=txt(5:$);
 abstract = strcat(txt_descr(:)," ");
 abstract = part(abstract,1:80)+"...";
-mprintf("\nDataset #%3d: %-30s (%3d-by-%-3d)\n",i,txt_title,size(x,"r"),size(x,"c"));
+mprintf("\nDataset #%3d: %-30s (%3d-by-%-3d)\n",..
+i,txt_title,size(x,"r"),size(x,"c"));
 mprintf("\t%s\n",txt_source);
 mprintf("\t%s\n",txt_from);
 mprintf("\t%s\n",txt_dims);
@@ -165,6 +170,7 @@ end
 <refsection>
    <title>Authors</title>
    <simplelist type="vert">
+   <member>Copyright (C) 2016 - Michael Baudin</member>
    <member>Copyright (C) 2010 - DIGITEO - Michael Baudin</member>
    <member>Copyright (C) 1993 - 1995 - Anders Holtsberg</member>
    </simplelist>

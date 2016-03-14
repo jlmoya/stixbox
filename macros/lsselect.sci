@@ -198,7 +198,7 @@ function [Q,I,B,BB,R2]=lsselect(y,x,crit,how,pmax,level)
     // This is because "backslash" should not be used in the 
     // algorithm below.
     modewarning = warning("query")
-    warning("off")
+    //warning("off")
 
     for idata = 1:dataloopend
 
@@ -242,6 +242,7 @@ function [Q,I,B,BB,R2]=lsselect(y,x,crit,how,pmax,level)
             I = find(Cbest);
             BB(I,p) = XX(I,I)\XY(I);
             // === And a piece for CMV only 
+
             if (crit=='CMV')&(idata<(n+1)) then
                 Jk = find(Cbest);
                 q = yi-xi(Jk)*(XX(Jk,Jk)\XY(Jk));

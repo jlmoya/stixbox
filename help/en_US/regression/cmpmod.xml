@@ -1,64 +1,100 @@
-<?xml version="1.0" encoding="iso-8859-1"?>
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" version="5.0-subset Scilab" xml:lang="en" xml:id="cmpmod"><info><pubdate>Nov 2001  </pubdate></info><refnamediv><refname>cmpmod</refname><refpurpose> Compare linear submodel versus larger one  </refpurpose></refnamediv>
-  
-  
-  
-  
-  
-  <refsynopsisdiv><title>Calling Sequence</title><synopsis>[z,p, esub, e] = cmpmod(Y, Xsub, X)</synopsis></refsynopsisdiv>
-  <refsection><title>Parameters</title>
- <variablelist>
-  <varlistentry>
-  <term>Y  </term>
-  <listitem>
-    <para>dependant variates vector</para>
-  </listitem> 
-  </varlistentry>
-  <varlistentry>
-  <term>Xsub  </term>
-  <listitem>
-    <para>controlled variates "X" matrix for the submodel</para>
-  </listitem> 
-  </varlistentry>
-  <varlistentry>
-  <term>X  </term>
-  <listitem>
-    <para>controlled variates "X" matrix for the model</para>
-  </listitem> 
-  </varlistentry>
-  <varlistentry>
-  <term>z  </term>
-  <listitem>
-    <para>F-test statistic value</para>
-  </listitem> 
-  </varlistentry>
-  <varlistentry>
-  <term>p  </term>
-  <listitem>
-    <para>Prob(F variate &gt; z)</para>
-  </listitem> 
-  </varlistentry>
-  <varlistentry>
-  <term>esub  </term>
-  <listitem>
-    <para>residus vector for the submodel</para>
-  </listitem> 
-  </varlistentry>
-  <varlistentry>
-  <term>e  </term>
-  <listitem>
-    <para>residus vector for the model</para>
-  </listitem> 
-  </varlistentry>
- </variablelist>
-  </refsection>
-  <refsection><title>Description</title>
-  <para>
-    Compare linear submodel versus larger one. The standard hypothesis
-    F-test of a regular linear model  against a smaller regular one.
-  </para>
-  </refsection>
-  <refsection><title>See Also</title><simplelist type="inline">
-    <member> <link linkend="lsfit">lsfit</link> </member>
-  </simplelist></refsection>
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ *
+ * This help file was generated from cmpmod.sci using help_from_sci().
+ *
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="cmpmod" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:scilab="http://www.scilab.org"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+  <refnamediv>
+    <refname>cmpmod</refname>
+    <refpurpose>Compare linear submodel versus larger one</refpurpose>
+  </refnamediv>
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   [z,p] = cmpmod(Y, Xsub, X)
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>Y :</term>
+      <listitem><para> a m-by-1 matrix of doubles, the dependent variates vector</para></listitem></varlistentry>
+   <varlistentry><term>Xsub :</term>
+      <listitem><para> a m-by-n1 matrix of doubles, controlled variates "X" matrix for the submodel</para></listitem></varlistentry>
+   <varlistentry><term>X :</term>
+      <listitem><para> a m-by-n2 matrix of doubles, controlled variates "X" matrix for the model</para></listitem></varlistentry>
+   <varlistentry><term>z :</term>
+      <listitem><para> a double, the F-test statistic value</para></listitem></varlistentry>
+   <varlistentry><term>p :</term>
+      <listitem><para> a double, the p-value Prob(F variate &gt; z)</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+Compare linear submodel versus larger one.
+The cmpmod function computes the F-test of a linear model
+against a smaller one.
+   </para>
+   <para>
+If the two models are very different, then the F-statistic is
+large, leading to a p-value close to 0.
+If the two models are similar, then the F-statistic is
+small, leading to a p-value close to 1.
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+// Longley.dat
+[data,txt] = getdata(24);
+Y=data(:,1);
+X=data(:,2:7);
+m=size(X,"r");
+X=[ones(m,1),X];
+// Create sub-model, close to the full model
+Xsub=X(:,[1,2,3,4,5,7]);
+[z,p] = cmpmod(Y, Xsub, X)
+// Create sub-model, far away from the full model
+Xsub=X(:,[1,3,5,7]);
+[z,p] = cmpmod(Y, Xsub, X)
+
+   ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>See also</title>
+   <simplelist type="inline">
+   <member><link linkend="lsfit">lsfit</link></member>
+   </simplelist>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Copyright (C) 2016 - Michael Baudin</member>
+   <member>Copyright (C) 2010 - DIGITEO - Michael Baudin</member>
+   <member>Copyright (C) 1993 - 1995 - Anders Holtsberg</member>
+   <member>Copyright (C) 2001-2002 - ENPC - Jean-Philippe Chancelier</member>
+   </simplelist>
+</refsection>
 </refentry>
