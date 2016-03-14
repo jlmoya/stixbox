@@ -1,38 +1,96 @@
-<?xml version="1.0" encoding="iso-8859-1"?>
-<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" version="5.0-subset Scilab" xml:lang="en" xml:id="qqnorm">
-  <info>
-    <pubdate>Nov 2001  </pubdate>
-  </info>
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ *
+ * This help file was generated from qqnorm.sci using help_from_sci().
+ *
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="qqnorm" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:scilab="http://www.scilab.org"
+          xmlns:db="http://docbook.org/ns/docbook">
+
   <refnamediv>
     <refname>qqnorm</refname>
-    <refpurpose> Normal probability paper  </refpurpose>
+    <refpurpose>Normal probability plot</refpurpose>
   </refnamediv>
 
 
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   qqnorm(x)
+   qqnorm(x, symbol)
+   
+   </synopsis>
+</refsynopsisdiv>
 
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>x :</term>
+      <listitem><para> a n-by-1 matrix of doubles, the data</para></listitem></varlistentry>
+   <varlistentry><term>symbol :</term>
+      <listitem><para> a string, the symbol to plot (default="*")</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
 
+<refsection>
+   <title>Description</title>
+   <para>
+In this graphics, the data is plotted on x-axis and
+quantiles of the normal distribution are plotted on y-axis.
+The diagonal of the graphics is plotted as a red line.
+   </para>
+   <para>
+Interpretation
+   </para>
+   <para>
+If the data is close to the normal distribution,
+then the points are close to a straight line.
+If the points are far away from the straight line,
+then the data is likely have a non-normal distribution.
+   </para>
+   <para>
+</para>
+</refsection>
 
-  <refsynopsisdiv>
-    <title>Calling Sequence</title>
-    <synopsis>
-      qqnorm(x)
-      qqnorm(x, symbol)
-    </synopsis>
-  </refsynopsisdiv>
-  <refsection>
-    <title>Description</title>
-    <para>
-      Normal probability paper.
-      Data on x-axis and  qnorm((i-1/2)/n)  on y-axis.
-      The second optional argument is the plot symbol, e g '+'.
-    </para>
-  </refsection>
-  <refsection>
-    <title>See Also</title>
-    <simplelist type="inline">
-      <member>
-        <link linkend="qqplot">qqplot</link>
-      </member>
-    </simplelist>
-  </refsection>
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+n=50;
+x=distfun_normrnd(0,1,n,1);
+scf();
+qqnorm(x)
+// Change the symbol
+clf();
+qqnorm(x,"b.")
+
+   ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>See also</title>
+   <simplelist type="inline">
+   </simplelist>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Copyright (C) 2016 - Michael Baudin</member>
+   <member>Copyright (C) 2010 - DIGITEO - Michael Baudin</member>
+   <member>Copyright (C) 1993 - 1995 - Anders Holtsberg</member>
+   </simplelist>
+</refsection>
+
+<refsection>
+   <title>Bibliography</title>
+   <para>https://en.wikipedia.org/wiki/Normal_probability_plot</para>
+</refsection>
 </refentry>
