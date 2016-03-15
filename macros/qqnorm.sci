@@ -17,12 +17,13 @@ function qqnorm(varargin)
     //
     // Parameters
     // x : a n-by-1 matrix of doubles, the data
-    // symbol : a string, the symbol to plot (default="*")
+    // symbol : a string, the symbol to plot (default="+")
     // 
     // Description
     // In this graphics, the data is plotted on x-axis and 
     // quantiles of the normal distribution are plotted on y-axis.
-    // The diagonal of the graphics is plotted as a red line. 
+    // A straight red line is plotted based on the first and third 
+    // quantiles of the data. 
     //
     // Interpretation
     // 
@@ -57,7 +58,7 @@ function qqnorm(varargin)
     apifun_checklhs("qqnorm",lhs,0:1);
     //
     x = varargin(1)
-    symbol = apifun_argindefault ( varargin , 2 , "*" )
+    symbol = apifun_argindefault ( varargin , 2 , "+" )
     //
     // Check type
     apifun_checktype("qqnorm",x,"x",1,"constant");

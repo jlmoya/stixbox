@@ -45,7 +45,8 @@
    <para>
 In this graphics, the data is plotted on x-axis and
 quantiles of the normal distribution are plotted on y-axis.
-The diagonal of the graphics is plotted as a red line.
+A straight red line is plotted based on the first and third
+quantiles of the data.
    </para>
    <para>
 Interpretation
