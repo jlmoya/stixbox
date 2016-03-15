@@ -5,10 +5,18 @@
 // you should have received as part of this distribution.  The terms
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
-n=50;
-x=distfun_normrnd(12,3,n,1);
+// See with normal distribution
+x=distfun_normrnd(12,3,50,1);
 scf();
-qqnorm(x);
+normplot(x);
 // Change the symbol
 clf();
-qqnorm(x,"b.");
+normplot(x,"b.");
+// See with uniform distribution
+x=distfun_unifrnd(0,1,50,1);
+clf();
+normplot(x);
+// See with chi-square distribution
+x=distfun_chi2rnd(2,50,1);
+clf();
+normplot(x);

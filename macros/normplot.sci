@@ -8,12 +8,12 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-function qqnorm(varargin)
+function normplot(varargin)
     // Normal probability plot
     //
     // Calling Sequence
-    // qqnorm(x)
-    // qqnorm(x, symbol)
+    // normplot(x)
+    // normplot(x, symbol)
     //
     // Parameters
     // x : a n-by-1 matrix of doubles, the data
@@ -32,14 +32,38 @@ function qqnorm(varargin)
     // If the points are far away from the straight line, 
     // then the data is likely have a non-normal distribution. 
     //
+    // Compatibility
+    //
+    // This function is partially compatible with Matlab's normplot. 
+    // More precisely, the "h" output argument of Matlab is 
+    // not available in Stixbox's normplot. 
+    // This feature does not seem necessary, since the current handle 
+    // can be get with "h=gcf()", as for any graphics. 
+    // Furthermore, Matlab's normplot Y-axis is named 
+    // "Probability", with unequal ticks corresponding to the 
+    // normal quantiles : this Y-axis is associated with unequal 
+    // spaces between the ticks, which makes the plot weird. 
+    // Stixbox's normplot has the same Y-axis as presented in 
+    // Wikipedia : this Y-axis is associated with equal 
+    // spaces between the ticks. 
+    //
     // Examples
-    // n=50;
-    // x=distfun_normrnd(0,1,n,1);
+    // x=distfun_normrnd(0,1,50,1);
     // scf();
-    // qqnorm(x)
+    // normplot(x)
     // // Change the symbol
     // clf();
-    // qqnorm(x,"b.")
+    // normplot(x,"b.")
+    //
+    // // See with uniform distribution
+    // x=distfun_unifrnd(0,1,50,1);
+    // clf();
+    // normplot(x);
+    //
+    // // See with chi-square distribution
+    // x=distfun_chi2rnd(2,50,1);
+    // clf();
+    // normplot(x);
     //
     // See Also
     // qqplot
@@ -51,22 +75,23 @@ function qqnorm(varargin)
     //
     // Bibliography
     // https://en.wikipedia.org/wiki/Normal_probability_plot
+    // http://fr.mathworks.com/help/stats/normplot.html
 
     // Check number of input arguments
     [lhs,rhs] = argn();
-    apifun_checkrhs("qqnorm",rhs,1:2);
-    apifun_checklhs("qqnorm",lhs,0:1);
+    apifun_checkrhs("normplot",rhs,1:2);
+    apifun_checklhs("normplot",lhs,0:1);
     //
     x = varargin(1)
     symbol = apifun_argindefault ( varargin , 2 , "+" )
     //
     // Check type
-    apifun_checktype("qqnorm",x,"x",1,"constant");
-    apifun_checktype("qqnorm",symbol,"symbol",2,"string");
+    apifun_checktype("normplot",x,"x",1,"constant");
+    apifun_checktype("normplot",symbol,"symbol",2,"string");
     //
     // Check size
-    apifun_checkvector("qqnorm",x,"x",1);
-    apifun_checkscalar("qqnorm",symbol,"symbol",2);
+    apifun_checkvector("normplot",x,"x",1);
+    apifun_checkscalar("normplot",symbol,"symbol",2);
     //
     x=x(:)
     // Sort the data in increasing order

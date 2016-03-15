@@ -2,11 +2,11 @@
 
 <!--
  *
- * This help file was generated from qqnorm.sci using help_from_sci().
+ * This help file was generated from normplot.sci using help_from_sci().
  *
  -->
 
-<refentry version="5.0-subset Scilab" xml:id="qqnorm" xml:lang="en"
+<refentry version="5.0-subset Scilab" xml:id="normplot" xml:lang="en"
           xmlns="http://docbook.org/ns/docbook"
           xmlns:xlink="http://www.w3.org/1999/xlink"
           xmlns:svg="http://www.w3.org/2000/svg"
@@ -16,7 +16,7 @@
           xmlns:db="http://docbook.org/ns/docbook">
 
   <refnamediv>
-    <refname>qqnorm</refname>
+    <refname>normplot</refname>
     <refpurpose>Normal probability plot</refpurpose>
   </refnamediv>
 
@@ -24,8 +24,8 @@
 <refsynopsisdiv>
    <title>Calling Sequence</title>
    <synopsis>
-   qqnorm(x)
-   qqnorm(x, symbol)
+   normplot(x)
+   normplot(x, symbol)
    
    </synopsis>
 </refsynopsisdiv>
@@ -36,7 +36,7 @@
    <varlistentry><term>x :</term>
       <listitem><para> a n-by-1 matrix of doubles, the data</para></listitem></varlistentry>
    <varlistentry><term>symbol :</term>
-      <listitem><para> a string, the symbol to plot (default="*")</para></listitem></varlistentry>
+      <listitem><para> a string, the symbol to plot (default="+")</para></listitem></varlistentry>
    </variablelist>
 </refsection>
 
@@ -58,19 +58,45 @@ If the points are far away from the straight line,
 then the data is likely have a non-normal distribution.
    </para>
    <para>
+Compatibility
+   </para>
+   <para>
+This function is partially compatible with Matlab's normplot.
+More precisely, the "h" output argument of Matlab is
+not available in Stixbox's normplot.
+This feature does not seem necessary, since the current handle
+can be get with "h=gcf()", as for any graphics.
+Furthermore, Matlab's normplot Y-axis is named
+"Probability", with unequal ticks corresponding to the
+normal quantiles : this Y-axis is associated with unequal
+spaces between the ticks, which makes the plot weird.
+Stixbox's normplot has the same Y-axis as presented in
+Wikipedia : this Y-axis is associated with equal
+spaces between the ticks.
+   </para>
+   <para>
 </para>
 </refsection>
 
 <refsection>
    <title>Examples</title>
    <programlisting role="example"><![CDATA[
-n=50;
-x=distfun_normrnd(0,1,n,1);
+x=distfun_normrnd(0,1,50,1);
 scf();
-qqnorm(x)
+normplot(x)
 // Change the symbol
 clf();
-qqnorm(x,"b.")
+normplot(x,"b.")
+
+// See with uniform distribution
+x=distfun_unifrnd(0,1,50,1);
+clf();
+normplot(x);
+
+// See with chi-square distribution
+x=distfun_chi2rnd(2,50,1);
+clf();
+normplot(x);
 
    ]]></programlisting>
 </refsection>
@@ -93,5 +119,6 @@ qqnorm(x,"b.")
 <refsection>
    <title>Bibliography</title>
    <para>https://en.wikipedia.org/wiki/Normal_probability_plot</para>
+   <para>http://fr.mathworks.com/help/stats/normplot.html</para>
 </refsection>
 </refentry>
