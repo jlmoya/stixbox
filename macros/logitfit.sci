@@ -34,8 +34,8 @@ end
 if size(y,2)>1 then
   error('Input y must be column vector');
 end
-n = mtlb_length(y);
-if mtlb_sum(bool2s(y==1|y==0))<n then
+n = max(size(y));
+if sum(bool2s(y==1|y==0))<n then
   error('Hey, only 0 or 1 as response varable y');
 end
 one = ones(n,1);
@@ -53,7 +53,7 @@ for i = 1:50
   g0 = 1+exp(z);
   df1 = -1 ./ g0;
   df0 = 1 ./ g1;
-  degreef = mtlb_sum((y .* df1+(1-y) .* df0)*ones(1,nb) .* x)';
+  degreef = sum((y .* df1+(1-y) .* df0)*ones(1,nb) .* x)';
   ddf = 1 ./ (g0+g1)*ones(1,nb) .* x'*x;
   b = b-ddf\degreef;
   if and(abs(degreef)<0.0001) then

@@ -61,7 +61,7 @@ function [pval,cimean,cistd]=test1n(x,c)
     if nargin<2 then
         c = 0.95;
     end
-    n = mtlb_length(x);
+    n = max(size(x));
     m = sum(x)/size(x,'*');
     s = sqrt(variance(x));
     T = m/s*sqrt(n);

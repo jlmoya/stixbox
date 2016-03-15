@@ -25,10 +25,9 @@ p=[];
  
 if nargin>1 then
   X = z;
-  n = mtlb_length(b);
+  n = max(size(b));
   if size(X,2)<n then
-    // mtlb_e(b,1:n-1) may be replaced by b(1:n-1) if b is a vector.
-    z = b(n)+X*mtlb_e(b,1:n-1);
+    z = b(n)+X*b(1:n-1);
   else
     z = X*b;
   end

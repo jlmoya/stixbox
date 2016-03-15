@@ -112,3 +112,14 @@ pop_fitexpected=[
     248.53018  
 ];
 assert_checkalmostequal(pop_fit,pop_fitexpected,1.e-5);
+// Scalar x
+p=[
+    2.111148559743582870D-17  
+  - 4.038880514217270679D-01  
+    1.268851735219194143D+00  
+  - 2.342223135071501081D-02  
+]';
+x = 1.;
+y = polyval(p,x);
+yexact=0.8415415;
+assert_checkalmostequal(y,yexact,1.e-7);

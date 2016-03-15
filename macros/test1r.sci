@@ -45,7 +45,7 @@ function [pval,r]=test1r(x)
     //
     x = x(:);
     x = x(find(x~=0)');
-    n = mtlb_length(x);
+    n = max(size(x));
     F = zeros(1,ceil((n*(n+1)/2+1)/2));
     F(1) = 1;
     for i = 1:n

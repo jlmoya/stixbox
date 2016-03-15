@@ -50,8 +50,8 @@ function [pval,r]=test2r(x,y)
     x = x(find(x~=0)');
     y = y(:);
     y = y(find(y~=0)');
-    n = mtlb_length(x);
-    m = mtlb_length(y);
+    n = max(size(x));
+    m = max(size(y));
     mP = ceil((m*n+1)/2);
     P = zeros(mP,n+1);
     P(1,:) = P(1,:)+1;

@@ -63,7 +63,7 @@ while (kx<=dx)&(ky<=dy) then
   count = count+1;
 end
  
-d = mtlb_max(dt);
+d = max(dt);
 // maximum of difference
 N = sqrt(dx*dy/(dx+dy));
 //p=probks((N+0.12+0.11/N)*d);		% calculate probability

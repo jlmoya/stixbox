@@ -64,8 +64,8 @@ function [pval,cimean,cisigma]=test2n(x,y,c)
     if nargin<3 then
         c = 0.95;
     end
-    nx = mtlb_length(x);
-    ny = mtlb_length(y);
+    nx = max(size(x));
+    ny = max(size(y));
     mx = sum(x)/size(x,'*');
     my = sum(y)/size(x,'*');
     m = mx-my;

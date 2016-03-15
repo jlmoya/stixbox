@@ -204,7 +204,7 @@ function [ci,y]=ciboot(varargin)
             end
         else
             J = (bool2s(y<t0)+bool2s(y<=t0))/2;
-            z0 = distfun_norminv(mtlb_sum(J)/max(size(J)),0,1);
+            z0 = distfun_norminv(sum(J)/max(size(J)),0,1);
             z=distfun_norminv([alpha,1-alpha]',0,1)
             bet = distfun_normcdf(z+2*z0,0,1);
             q = quantile(y',bet,1);
@@ -225,7 +225,7 @@ function [ci,y]=ciboot(varargin)
         s0 = stdboot(xb,T,b);
         t0 = t0(:);
         s0 = s0(:);
-        y = zeros(mtlb_length(t0(:)),b);
+        y = zeros(max(size(t0(:))),b);
         xb_all=rboot(x,b)
         ncols=size(x,"c")
         for i = 1:b
