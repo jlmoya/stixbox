@@ -2,11 +2,11 @@
 
 <!--
  *
- * This help file was generated from regres.sci using help_from_sci().
+ * This help file was generated from regress.sci using help_from_sci().
  *
  -->
 
-<refentry version="5.0-subset Scilab" xml:id="regres" xml:lang="en"
+<refentry version="5.0-subset Scilab" xml:id="regress" xml:lang="en"
           xmlns="http://docbook.org/ns/docbook"
           xmlns:xlink="http://www.w3.org/1999/xlink"
           xmlns:svg="http://www.w3.org/2000/svg"
@@ -16,7 +16,7 @@
           xmlns:db="http://docbook.org/ns/docbook">
 
   <refnamediv>
-    <refname>regres</refname>
+    <refname>regress</refname>
     <refpurpose>Multiple linear regression</refpurpose>
   </refnamediv>
 
@@ -24,13 +24,13 @@
 <refsynopsisdiv>
    <title>Calling Sequence</title>
    <synopsis>
-   B = regres(y,X)
-   B = regres(y,X,level)
-   [B,bint] = regres(...)
-   [B,bint,r] = regres(...)
-   [B,bint,r,rint] = regres(...)
-   [B,bint,r,rint,stats] = regres(...)
-   [B,bint,r,rint,stats,fullstats] = regres(...)
+   B = regress(y,X)
+   B = regress(y,X,level)
+   [B,bint] = regress(...)
+   [B,bint,r] = regress(...)
+   [B,bint,r,rint] = regress(...)
+   [B,bint,r,rint,stats] = regress(...)
+   [B,bint,r,rint,stats,fullstats] = regress(...)
    
    </synopsis>
 </refsynopsisdiv>
@@ -118,7 +118,7 @@ Assuming that X and y are column vectors,
 the simplest way to perform a simple linear regression
 is to use the statement
 <screen>
-B = regres(y,[ones(X),X])
+B = regress(y,[ones(X),X])
 </screen>
 This adds a column of 1s, so that the model has a constant
 term.
@@ -171,7 +171,7 @@ This would not have been possible with the <literal>stats</literal>
 variable alone.
    </para>
    <para>
-The <literal>regres</literal> function name was chosen because
+The <literal>regress</literal> function name was chosen because
 <literal>regress</literal> already exists in Scilab, but Scilab's
 <literal>regress</literal> is not Matlab-compatible, and has much
 less features.
@@ -208,7 +208,7 @@ Y = [
 289.
 294.
 ];
-B = regres(Y,[ones(X),X])
+B = regress(Y,[ones(X),X])
 expected = [4.8222564;1.9671389];
 // Visually check the result:
 scf();
@@ -234,7 +234,7 @@ Mass =[
 ];
 Height = Height(:);
 Mass = Mass(:);
-[B,bint] = regres(Mass,[ones(Height),Height])
+[B,bint] = regress(Mass,[ones(Height),Height])
 Bexpected = [
 -39.062
 61.272
@@ -251,7 +251,7 @@ plot(Height,L,"r-")
 legend(["Data","Linear Fit"]);
 xtitle("Linear Regression","Height","Mass");
 // Compute the residuals
-[B,bint,r] = regres(Mass,[ones(Height),Height]);
+[B,bint,r] = regress(Mass,[ones(Height),Height]);
 // Visually see the residuals
 scf();
 plot(Height,r,"bo");
@@ -265,7 +265,7 @@ xtitle("Linear Regression","Height","Residuals");
 [data,txt] = getdata(24);
 Y=data(:,1);
 X=data(:,2:7);
-[B,bint,r,rint,stats,fullstats] = regres(y,X)
+[B,bint,r,rint,stats,fullstats] = regress(y,X)
 // Print an analysis of variance table
 regresprint(fullstats)
 
@@ -289,7 +289,7 @@ sigma = 50;
 e = distfun_normrnd(0,sigma,N,1);
 y = int(y + e);
 // Linear regression
-[B,bint,r,rint,stats,fullstats] = regres(y,X);
+[B,bint,r,rint,stats,fullstats] = regress(y,X);
 // Compare B (exact) with B (estimate)
 [B,Bexact]
 L = X*B;
@@ -307,7 +307,7 @@ X = distfun_normrnd(0.,1.,N,1);
 noise = distfun_normrnd(0.,1.,N,1);
 Y = 2+3*X+noise;
 model=[ones(X),X];
-B = regres(Y,model);
+B = regress(Y,model);
 scf();
 plot(X,model*B,"r-")
 plot(X,Y,"bo")
@@ -319,7 +319,7 @@ legend(["Regression","Observations"],loc=2);
 // Click middle button to leave.
 
 // Draw Parity Plot
-[B,bint,r,rint,stats,fullstats] = regres(Y,model);
+[B,bint,r,rint,stats,fullstats] = regress(Y,model);
 scf();
 title(msprintf("Regression - R2=%.2f%%",fullstats.R2*100))
 plot(Y,model*B,"bo")
@@ -343,7 +343,7 @@ ylabel("Predictions")
    <title>Bibliography</title>
    <para>[1] "Introduction to probability and statistics for engineers and scientists.", Third Edition, Sheldon Ross, Elsevier Academic Press, 2004</para>
    <para>[2] http://en.wikipedia.org/wiki/Linear_regression</para>
-   <para>[3] Octave's regres, William Poetra Yoga Hadisoeseno</para>
+   <para>[3] Octave's regress, William Poetra Yoga Hadisoeseno</para>
    <para>[4] http://www.itl.nist.gov/div898/strd/lls/data/LINKS/DATA/Longley.dat</para>
 </refsection>
 </refentry>

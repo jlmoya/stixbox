@@ -60,12 +60,12 @@ function [z, p] = cmpmod(Y, Xsub, X);
     ns = size(Xsub,2);
     nl = size(X,2);
     // Estimate sub-model
-    Bsub = regres(Y,Xsub);
+    Bsub = regress(Y,Xsub);
     Ysub = Xsub*Bsub;
 
     esub = Y-Ysub;
     // Estimate full model
-    Bl = regres(Y,X);
+    Bl = regress(Y,X);
     Yl = X*Bl;
     e = Y-Yl;
     // Compute sum of squares

@@ -8,17 +8,17 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-function [B,bint,r,rint,stats,fullstats] = regres(varargin)
+function [B,bint,r,rint,stats,fullstats] = regress(varargin)
     // Multiple linear regression
     //
     // Calling Sequence
-    //   B = regres(y,X)
-    //   B = regres(y,X,level)
-    //   [B,bint] = regres(...)
-    //   [B,bint,r] = regres(...)
-    //   [B,bint,r,rint] = regres(...)
-    //   [B,bint,r,rint,stats] = regres(...)
-    //   [B,bint,r,rint,stats,fullstats] = regres(...)
+    //   B = regress(y,X)
+    //   B = regress(y,X,level)
+    //   [B,bint] = regress(...)
+    //   [B,bint,r] = regress(...)
+    //   [B,bint,r,rint] = regress(...)
+    //   [B,bint,r,rint,stats] = regress(...)
+    //   [B,bint,r,rint,stats,fullstats] = regress(...)
     //
     // Parameters
     // y : a m-by-1 matrix of doubles, the responses.
@@ -84,7 +84,7 @@ function [B,bint,r,rint,stats,fullstats] = regres(varargin)
     // the simplest way to perform a simple linear regression 
     // is to use the statement
     // <screen>
-    // B = regres(y,[ones(X),X])
+    // B = regress(y,[ones(X),X])
     // </screen>
     // This adds a column of 1s, so that the model has a constant 
     // term.
@@ -130,7 +130,7 @@ function [B,bint,r,rint,stats,fullstats] = regres(varargin)
     // This would not have been possible with the <literal>stats</literal> 
     // variable alone.
     //
-    // The <literal>regres</literal> function name was chosen because 
+    // The <literal>regress</literal> function name was chosen because 
     // <literal>regress</literal> already exists in Scilab, but Scilab's 
     // <literal>regress</literal> is not Matlab-compatible, and has much 
     // less features.
@@ -161,7 +161,7 @@ function [B,bint,r,rint,stats,fullstats] = regres(varargin)
     //     289.  
     //     294.  
     // ];
-    // B = regres(Y,[ones(X),X])
+    // B = regress(Y,[ones(X),X])
     // expected = [4.8222564;1.9671389];
     // // Visually check the result:
     // scf();
@@ -187,7 +187,7 @@ function [B,bint,r,rint,stats,fullstats] = regres(varargin)
     // ];
     // Height = Height(:);
     // Mass = Mass(:);
-    // [B,bint] = regres(Mass,[ones(Height),Height])
+    // [B,bint] = regress(Mass,[ones(Height),Height])
     // Bexpected = [
     // -39.062
     // 61.272
@@ -204,7 +204,7 @@ function [B,bint,r,rint,stats,fullstats] = regres(varargin)
     // legend(["Data","Linear Fit"]);
     // xtitle("Linear Regression","Height","Mass");
     // // Compute the residuals
-    // [B,bint,r] = regres(Mass,[ones(Height),Height]);
+    // [B,bint,r] = regress(Mass,[ones(Height),Height]);
     // // Visually see the residuals
     // scf();
     // plot(Height,r,"bo");
@@ -218,7 +218,7 @@ function [B,bint,r,rint,stats,fullstats] = regres(varargin)
     // [data,txt] = getdata(24);
     // Y=data(:,1);
     // X=data(:,2:7);
-    // [B,bint,r,rint,stats,fullstats] = regres(y,X)
+    // [B,bint,r,rint,stats,fullstats] = regress(y,X)
     // // Print an analysis of variance table
     // regresprint(fullstats)
     //
@@ -242,7 +242,7 @@ function [B,bint,r,rint,stats,fullstats] = regres(varargin)
     // e = distfun_normrnd(0,sigma,N,1);
     // y = int(y + e);
     // // Linear regression
-    // [B,bint,r,rint,stats,fullstats] = regres(y,X);
+    // [B,bint,r,rint,stats,fullstats] = regress(y,X);
     // // Compare B (exact) with B (estimate)
     // [B,Bexact]
     // L = X*B;
@@ -260,7 +260,7 @@ function [B,bint,r,rint,stats,fullstats] = regres(varargin)
     // noise = distfun_normrnd(0.,1.,N,1);
     // Y = 2+3*X+noise;
     // model=[ones(X),X];
-    // B = regres(Y,model);
+    // B = regress(Y,model);
     // scf();
     // plot(X,model*B,"r-")
     // plot(X,Y,"bo")
@@ -272,7 +272,7 @@ function [B,bint,r,rint,stats,fullstats] = regres(varargin)
     // // Click middle button to leave.
     //
     // // Draw Parity Plot
-    // [B,bint,r,rint,stats,fullstats] = regres(Y,model);
+    // [B,bint,r,rint,stats,fullstats] = regress(Y,model);
     // scf();
     // title(msprintf("Regression - R2=%.2f%%",fullstats.R2*100))
     // plot(Y,model*B,"bo")
@@ -288,31 +288,31 @@ function [B,bint,r,rint,stats,fullstats] = regres(varargin)
     // Bibliography
     // [1] "Introduction to probability and statistics for engineers and scientists.", Third Edition, Sheldon Ross, Elsevier Academic Press, 2004
     // [2] http://en.wikipedia.org/wiki/Linear_regression
-    // [3] Octave's regres, William Poetra Yoga Hadisoeseno
+    // [3] Octave's regress, William Poetra Yoga Hadisoeseno
     // [4] http://www.itl.nist.gov/div898/strd/lls/data/LINKS/DATA/Longley.dat
 
     // Check number of input arguments
     [lhs,rhs] = argn();
-    apifun_checkrhs("regres",rhs,2:3);
-    apifun_checklhs("regres",lhs,1:6);
+    apifun_checkrhs("regress",rhs,2:3);
+    apifun_checklhs("regress",lhs,1:6);
     //
     y = varargin(1)
     X = varargin(2)
     level = apifun_argindefault ( varargin , 3 , 1.-0.95 )
     //
     // Check type
-    apifun_checktype("regres",X,"X",1,"constant");
-    apifun_checktype("regres",y,"y",2,"constant");
-    apifun_checktype("regres",level,"level",3,"constant");
+    apifun_checktype("regress",X,"X",1,"constant");
+    apifun_checktype("regress",y,"y",2,"constant");
+    apifun_checktype("regress",level,"level",3,"constant");
     //
     // Check size
     [m,n] = size(X)
     n = n - 1
-    apifun_checkdims("regres",y,"y",2,[m 1]);
-    apifun_checkscalar("regres",level,"level",3);
+    apifun_checkdims("regress",y,"y",2,[m 1]);
+    apifun_checkscalar("regress",level,"level",3);
     //
     // Check content
-    apifun_checkrange("regres",level,"level",3,0,0.5);
+    apifun_checkrange("regress",level,"level",3,0,0.5);
     //
     // Proceed...
     // Workaround for the lack of accuracy of backslash

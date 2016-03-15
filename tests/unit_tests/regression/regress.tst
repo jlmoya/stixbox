@@ -6,12 +6,16 @@
 // you should have received as part of this distribution.  The terms
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
+
 // <-- CLI SHELL MODE -->
+
+
 // We use dataset provided by NIST in
 // http://www.itl.nist.gov/div898/strd/lls/data/LINKS/DATA/Longley.dat
 // Longley.dat contains 1 Response Variable y, 6 Predictor Variables x 
 // and 16 Observations.
 // The model used is Y = B0 + B1*x1 + B2*x2 +...Bn*xn
+
 // Known Inputs and Outputs
 [data,txt] = getdata(24);
 Y=data(:,1);
@@ -26,13 +30,15 @@ Bexpected = [
 1829.15146461355
 ];
 X = [ones(size(X,"r"),1) X];
-[B,bint,r,rint,stats,fullstats] = regres(Y,X);
+[B,bint,r,rint,stats,fullstats] = regress(Y,X);
 //
 assert_checkalmostequal(B,Bexpected,[],[],"element");
 assert_checkalmostequal(fullstats.ResidualSS,836424.055505915,1.e-12);
 assert_checkalmostequal(fullstats.ResidualMean,92936.0061673238,1.e-12);
 assert_checkalmostequal(fullstats.R2,0.995479004577296,1.e-12);
 assert_checkalmostequal(fullstats.F,330.285339234588,1.e-11);
+
+
 Bstddev = [
  890420.383607373
  84.9149257747669
@@ -105,6 +111,7 @@ stats_expected = [
 92936.0061673238
 ];
 assert_checkalmostequal(stats,stats_expected,1.e-7,[],"element");
+
 // "Introduction to probability and statistics for engineers and scientists.", 
 // Third Edition, Sheldon Ross, Elsevier Academic Press, 2004
 // Example 9.10a
@@ -122,6 +129,7 @@ X = [
 4200   32.6 
 633     32.5 
 ];
+
 Y = [
 11.6
 16.1
@@ -132,16 +140,19 @@ Y = [
 11.3
 8.4
 ];
+
 B_expected = [
   3.50735335946465
   -2.47709904245734e-4
   2.60946557606973e-1
 ];
+
 bint_expected = [
   -7.69538991001717  1.47100966289465e1
   -1.35033441754429e-3  8.54914609052820e-4
   -1.47391682627427e-1  6.69284797841373e-1
 ];
+
 r_expected = [
    0.328066314266224
    4.046117090166510
@@ -152,6 +163,7 @@ r_expected = [
    0.326170460380111
   -3.431316112303725
 ];
+
 rint_expected = [
   -6.303957321158832   6.960089949691280
    0.560936547000659   7.531297633332360
@@ -162,8 +174,10 @@ rint_expected = [
   -5.979919938074893   6.632260858835114
   -7.944536914582465   1.081904689975015
 ];
+
 X = [ones(size(X,"r"),1) X];
-[B_computed,bint_computed,r_computed,rint_computed,stats,fullstats] = regres(Y,X);
+[B_computed,bint_computed,r_computed,rint_computed,stats,fullstats] = regress(Y,X);
+
 rtol = 1.e-13;
 assert_checkalmostequal(B_expected,B_computed,rtol,[],"element");
 assert_checkalmostequal(bint_expected,bint_computed,rtol,[],"element");
@@ -225,6 +239,7 @@ X = [
     448.9  
     0.5    
 ];
+
 Y = [
     0.1    
     338.8  
@@ -267,10 +282,10 @@ expected = [
 -0.262323073774029
 1.00211681802045
 ];
-B = regres(Y,[ones(X),X]);
+B = regress(Y,[ones(X),X]);
 assert_checkalmostequal(B,expected,[],[],"element");
 // Check more data
-[B,bint,r,rint,stats,fullstats] = regres(Y,[ones(X),X]);
+[B,bint,r,rint,stats,fullstats] = regress(Y,[ones(X),X]);
 Bintexpected = [
   -0.7354667    0.2108205  
    1.0012434    1.0029903  
@@ -318,13 +333,16 @@ assert_checkalmostequal(r,Rexpected,1.e-6,[],"element");
 assert_checkalmostequal(fullstats.R2,0.999993745883712,1.e-15);
 assert_checkalmostequal(fullstats.ResidualSS,26.6173985294224,1.e-13);
 assert_checkalmostequal(fullstats.ResidualMean,0.782864662630069,1.e-13);
+
 //
 // "Introduction to probability and statistics for engineers 
+
 // and scientists.", 
 // Third Edition, Sheldon Ross, Elsevier Academic Press, 2004
 // Example 9.4a
 // X : Speed
 // Y : Miles per Gallon
+
 X = [
 45
 50
@@ -343,7 +361,7 @@ Y = [
 20.6
 19.8
 ];
-[B,bint] = regres(Y,[ones(X),X]);
+[B,bint] = regress(Y,[ones(X),X]);
 Bintexpected = [
    29.094968   35.647889  
   -0.2217218  -0.1139925  
@@ -359,6 +377,7 @@ scf();
 plot(X,Y,"bo")
 xtitle("","Speed","Miles per Gallon")
 end
+
 // http://en.wikipedia.org/wiki/Simple_linear_regression
 // "Okun's law in macroeconomics is an example of the simple 
 // linear regression. Here the dependent variable (GDP growth) 
@@ -812,7 +831,7 @@ plot(unempch,gdpch,"bo")
 xtitle("","Quaterly change in the unemployment rate (D%)",..
 "Quaterly change in GDP (D%)")
 end
-[B,bint] = regres(gdpch,[ones(unempch),unempch]);
+[B,bint] = regress(gdpch,[ones(unempch),unempch]);
 Bexpected = [
 0.859
 -1.817
@@ -820,6 +839,7 @@ Bexpected = [
 Bintexpected = [
 0.76 0.96
 -2.06 -1.58
+
 ];
 assert_checkalmostequal(B,Bexpected,[],1.e-3,"element");
 assert_checkalmostequal(bint,Bintexpected,[],1.e-2,"element");
@@ -827,7 +847,7 @@ assert_checkalmostequal(bint,Bintexpected,[],1.e-2,"element");
 // http://en.wikipedia.org/wiki/Simple_linear_regression
 Height = [1.47	1.50	1.52	1.55	1.57	1.60	1.63	1.65	1.68	1.70	1.73	1.75	1.78	1.80	1.83]';
 Mass =[52.21	53.12	54.48	55.84	57.20	58.57	59.93	61.29	63.11	64.47	66.28	68.10	69.92	72.19	74.46]';
-[B,bint] = regres(Mass,[ones(Height),Height]);
+[B,bint] = regress(Mass,[ones(Height),Height]);
 Bexpected = [
 -39.062
 61.272
@@ -847,7 +867,7 @@ assert_checkalmostequal(bint,Bintexpected,[],1.e-1,"element");
 // Y : Moisture Content
 X = [46 53 29 61 36 39 47 49 52 38 55 32 57 54 44]';
 Y = [12 15 7 17 10 11 11 12 14 9 16 8 18 14 12]';
-[B,bint] = regres(Y,[ones(X),X]);
+[B,bint] = regress(Y,[ones(X),X]);
 Bexpected = [
 -2.51
 -0.32
@@ -858,14 +878,16 @@ Bintexpected = [
 ];
 [flag,errormsg]=assert_checkalmostequal(B,Bexpected,1.e-2,[],"element");
 [flag,errormsg]=assert_checkalmostequal(bint,Bintexpected,1.e-2,[],"element");
+
 // http://forge.scilab.org/index.php/p/stixbox/issues/1613/
 // Fail 1
 m=30;
 X = ones(m,1);
 Y = 2+3*X+ones(m,1);
-B = regres(Y,[ones(X),X]);
+B = regress(Y,[ones(X),X]);
 exact=[3 3]';
 assert_checkalmostequal(B,exact);
+
 // http://forge.scilab.org/index.php/p/stixbox/issues/1613/
 // Fail 2
 m=5;
@@ -878,7 +900,7 @@ X6 = (1:m)';
 X7 = (1:m)';
 X=[X1,X2,X3,X4,X5,X6,X7];
 Y = 2+X1+X2+X3+X4+X5+X6+X7;
-B = regres(Y,[ones(X),X]);
+B = regress(Y,[ones(X),X]);
 exact=[    0.2857143  
     0.2857143  
     0.2857143  
@@ -895,14 +917,16 @@ exact=[    0.2857143
     1.         
 ];
 assert_checkalmostequal(B,exact,1.e-6);
+
 // Small data
 X=1.;
 Y=2.;
-B = regres(Y,X);
+B = regress(Y,X);
 assert_checkalmostequal(B,2);
+
 // http://forge.scilab.org/index.php/p/stixbox/issues/1633/
 x=[-26 -11 -50 19 115 -21 -25 -75 7 30 9 2]';
 y=[-15 -90 12 282 51  -14 62 47 -40 -64 -34 -14]';
-B = regres(y,x);
+B = regress(y,x);
 expected=0.1905072;
 assert_checkalmostequal(B,expected,1.e-6);

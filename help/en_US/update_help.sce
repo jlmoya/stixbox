@@ -37,8 +37,8 @@ helptbx_helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename , %t )
 mprintf("Updating stixbox/regression\n");
 helpdir = fullfile(cwd,"regression");
 funmat = [
-  "regres"
-  "regresprint"
+  "regress"
+  "regressprint"
   "lsselect"
   "cmpmod"
   ];

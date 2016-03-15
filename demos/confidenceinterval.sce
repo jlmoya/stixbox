@@ -87,7 +87,7 @@ function demostixbox()
     p=0.9
     [Imb,y] = ciboot(X,list(quantile,p),[],0.9,1000);
     subplot(2,2,3)
-    histo(y,[],%t);
+    histo(y,[],"Normalization","pdf");
     [f,xi]=ksdensity(y);
     plot(xi,f)
     xlabel("x")

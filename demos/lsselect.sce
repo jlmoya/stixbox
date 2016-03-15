@@ -64,7 +64,7 @@ Bexpected = [
 nobs=size(X,"r");
 X = [X,ones(nobs,1)];
 //
-[B,bint,r,rint,stats,fullstats] = regres(Y,X);
+[B,bint,r,rint,stats,fullstats] = regress(Y,X);
 // 
 // Draw parity plot
 scf();
@@ -123,7 +123,7 @@ y = [
 69331
 70551
 ];
-[B,bint,r,rint,stats,fullstats] = regres(y,X)
+[B,bint,r,rint,stats,fullstats] = regress(y,X)
 [Q,I,B,BB,R2]=lsselect(y,X);
 // Fails : TODO : fix this test
 

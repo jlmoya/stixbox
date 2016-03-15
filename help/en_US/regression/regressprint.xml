@@ -2,11 +2,11 @@
 
 <!--
  *
- * This help file was generated from regresprint.sci using help_from_sci().
+ * This help file was generated from regressprint.sci using help_from_sci().
  *
  -->
 
-<refentry version="5.0-subset Scilab" xml:id="regresprint" xml:lang="en"
+<refentry version="5.0-subset Scilab" xml:id="regressprint" xml:lang="en"
           xmlns="http://docbook.org/ns/docbook"
           xmlns:xlink="http://www.w3.org/1999/xlink"
           xmlns:svg="http://www.w3.org/2000/svg"
@@ -16,7 +16,7 @@
           xmlns:db="http://docbook.org/ns/docbook">
 
   <refnamediv>
-    <refname>regresprint</refname>
+    <refname>regressprint</refname>
     <refpurpose>Print linear regression</refpurpose>
   </refnamediv>
 
@@ -24,7 +24,7 @@
 <refsynopsisdiv>
    <title>Calling Sequence</title>
    <synopsis>
-   regresprint(fullstats)
+   regressprint(fullstats)
    
    </synopsis>
 </refsynopsisdiv>
@@ -56,44 +56,11 @@ scidoe_regress or scidoe_multilinreg functions.
 // Longley.dat contains 1 Response Variable y, 6 Predictor Variables x
 // and 16 Observations.
 // Source : [4]
-X = [
-83.0 234289 2356 1590 107608 1947
-88.5 259426 2325 1456 108632 1948
-88.2 258054 3682 1616 109773 1949
-89.5 284599 3351 1650 110929 1950
-96.2 328975 2099 3099 112075 1951
-98.1 346999 1932 3594 113270 1952
-99.0 365385 1870 3547 115094 1953
-100.0 363112 3578 3350 116219 1954
-101.2 397469 2904 3048 117388 1955
-104.6 419180 2822 2857 118734 1956
-108.4 442769 2936 2798 120445 1957
-110.8 444546 4681 2637 121950 1958
-112.6 482704 3813 2552 123366 1959
-114.2 502601 3931 2514 125368 1960
-115.7 518173 4806 2572 127852 1961
-116.9 554894 4007 2827 130081 1962
-];
-Y = [
-60323
-61122
-60171
-61187
-63221
-63639
-64989
-63761
-66019
-67857
-68169
-66513
-68655
-69564
-69331
-70551
-];
-[B,bint,r,rint,stats,fullstats] = regres(Y,[ones(Y),X]);
-regresprint(fullstats)
+[data,txt] = getdata(24);
+Y=data(:,1);
+X=data(:,2:7);
+[B,bint,r,rint,stats,fullstats] = regress(Y,[ones(Y),X]);
+regressprint(fullstats)
 
    ]]></programlisting>
 </refsection>
