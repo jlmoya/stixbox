@@ -364,6 +364,9 @@ function [B,bint,r,rint,stats,fullstats] = regres(varargin)
     if (m-n-1<=0) then
         // More parameters than observations
         Q=0.
+    elseif (n==0) then
+        // Only one input vector X
+        Q=0.
     else
         Q=distfun_fcdf(fullstats.F,n,m-n-1,%f)
     end
