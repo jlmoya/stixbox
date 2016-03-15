@@ -255,6 +255,7 @@ function plotmatrix(varargin)
         end
     end
     //
+    drawlater()
     for j=1:noutput
         for i=1:ninput
             p=(j-1)*ninput + i;
@@ -290,4 +291,5 @@ function plotmatrix(varargin)
             end
         end
     end
+    drawnow()
 endfunction
