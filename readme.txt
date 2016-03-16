@@ -50,8 +50,8 @@ Features
  * Regression
    * cmpmod : Compare linear submodel versus larger one
    * lsselect : Select a predictor subset for regression
-   * regres : Multiple linear regression
-   * regresprint : Print linear regression
+   * regress : Multiple linear regression
+   * regressprint : Print linear regression
  * Resampling
    * T and extra arguments : How to use extra-arguments in T.
    * ciboot : Bootstrap confidence intervals
