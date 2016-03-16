@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ *
+ * This help file was generated from boxcox.sci using help_from_sci().
+ *
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="boxcox" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:scilab="http://www.scilab.org"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+  <refnamediv>
+    <refname>boxcox</refname>
+    <refpurpose>Box-Cox transformation</refpurpose>
+  </refnamediv>
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   [transdat,lambda]=boxcox(data)
+   transdat=boxcox(data,lambda)
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>data :</term>
+      <listitem><para> a m-by-1 matrix of doubles, greater or equal to zero, the data to transform</para></listitem></varlistentry>
+   <varlistentry><term>transdat :</term>
+      <listitem><para> a m-by-1 matrix of doubles, the transformed data</para></listitem></varlistentry>
+   <varlistentry><term>lambda :</term>
+      <listitem><para> a m-by-1 matrix of doubles, the estimated lambda</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+[transdat,lambda]=boxcox(data) estimates the optimal lambda
+parameter and applies the Box-Cox transformation.
+   </para>
+   <para>
+transdat=boxcox(data,lambda) applies the Box-Cox transformation
+using the given value of lambda.
+   </para>
+   <para>
+The Box-Cox transformation is defined by
+   </para>
+   <para>
+<latex>
+\begin{eqnarray}
+y=\frac{x^\lambda-1}{\lambda}
+\end{eqnarray}
+</latex>
+   </para>
+   <para>
+if lambda is nonzero and
+   </para>
+   <para>
+<latex>
+\begin{eqnarray}
+y=\log(x)
+\end{eqnarray}
+</latex>
+   </para>
+   <para>
+if lambda=0.
+   </para>
+   <para>
+If lambda is not provided, the estimate of lambda is done with
+the boxcoxestimate function.
+   </para>
+   <para>
+This transformation has the property that the
+distribution of the transformed data is closer to the
+normal distribution.
+   </para>
+   <para>
+This transformation can only be applied to positive data.
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+data = [0.15 0.09 0.18 0.10 0.05 0.12 0.08];
+lambda=0.7;
+transdat=boxcox(data,lambda)
+// Estimates lambda
+[transdat,lambda]=boxcox(data)
+
+// See chi-square random numbers
+data=distfun_chi2rnd(2,100,1);
+scf();
+subplot(1,2,1);
+histo(data,"Normalization","pdf");
+xlabel("Chi-Square Data");
+ylabel("PDF");
+// Applies Box-Cox : the transformed data
+// is closer to the normal distribution
+[transdat,lambda]=boxcox(data)
+subplot(1,2,2);
+histo(transdat,"Normalization","pdf")
+xlabel("BoxCox(Chi-Square Data)")
+ylabel("PDF")
+title(msprintf("Box-Cox with lambda=%.2f",lambda))
+
+   ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Copyright (C) 2016 - Michael Baudin</member>
+   </simplelist>
+</refsection>
+
+<refsection>
+   <title>Bibliography</title>
+   <para>http://www.itl.nist.gov/div898/handbook/pmc/section5/pmc52.htm</para>
+   <para>https://en.wikipedia.org/wiki/Power_transform</para>
+   <para>https://www.unistat.com/guide/box-cox-regression/</para>
+   <para>http://www.stat.missouri.edu/~amicheas/stat7110/boxcox.html</para>
+   <para>http://robjhyndman.com/talks/RevolutionR/7-Transformations.pdf</para>
+</refsection>
+</refentry>

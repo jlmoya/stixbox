@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ *
+ * This help file was generated from boxcoxinverse.sci using help_from_sci().
+ *
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="boxcoxinverse" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:scilab="http://www.scilab.org"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+  <refnamediv>
+    <refname>boxcoxinverse</refname>
+    <refpurpose>Inverse Box-Cox transformation</refpurpose>
+  </refnamediv>
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   data = boxcoxinverse(transdat,lambda)
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>transdat :</term>
+      <listitem><para> a m-by-1 matrix of doubles, the transformed data</para></listitem></varlistentry>
+   <varlistentry><term>lambda :</term>
+      <listitem><para> a m-by-1 matrix of doubles, the lambda parameter</para></listitem></varlistentry>
+   <varlistentry><term>data :</term>
+      <listitem><para> a m-by-1 matrix of doubles, greater or equal to zero, the data</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+boxcoxinverse applies the inverse Box-Cox transformation.
+   </para>
+   <para>
+The inverse Box-Cox transformation is defined by
+   </para>
+   <para>
+<latex>
+\begin{eqnarray}
+x=\left(\lambda y + 1\right)^{1/\lambda}
+\end{eqnarray}
+</latex>
+   </para>
+   <para>
+if lambda is nonzero and
+   </para>
+   <para>
+<latex>
+\begin{eqnarray}
+x=\exp(y)
+\end{eqnarray}
+</latex>
+   </para>
+   <para>
+if lambda=0.
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+transdat=[0. 0.8921497 1.6538133 2.3414512 2.9788133]
+lambda=0.7
+data = boxcoxinverse(transdat,lambda)
+
+   ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Copyright (C) 2016 - Michael Baudin</member>
+   </simplelist>
+</refsection>
+</refentry>

@@ -9,6 +9,12 @@ statistical tests and plotting facilities.
 Features
 --------
 
+ * Box-Cox
+   * boxcox : Box-Cox transformation
+   * boxcoxestimate : Search optimal lambda
+   * boxcoxinverse : Inverse Box-Cox transformation
+   * boxcoxloglikelihood : Box-Cox log-likelihood
+   * boxcoxplot : Box-Cox plot
  * Datasets
    * getdata : Famous datasets 
    * getdatanumber : Number of available datasets

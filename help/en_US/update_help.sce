@@ -123,4 +123,19 @@ macrosdir = cwd +"../../macros";
 demosdir = [];
 modulename = "stixbox";
 helptbx_helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename , %t );
+//
+// Generate the boxcox help
+mprintf("Updating stixbox/regression\n");
+helpdir = fullfile(cwd,"boxcox");
+funmat = [
+  "boxcox"
+  "boxcoxinverse"
+  "boxcoxplot"
+  "boxcoxloglikelihood"
+  "boxcoxestimate"
+  ];
+macrosdir = cwd +"../../macros";
+demosdir = [];
+modulename = "stixbox";
+helptbx_helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename , %t );
 
