@@ -37,7 +37,6 @@ Features
    * logitfit : Fit a logistic regression model 
  * Miscellaneous
    * betaln : Logarithm of beta function 
-   * cov : Covariance matrix 
    * histocvimse : Cross-validation IMSE of an histogram.
    * histocvsearch : Search optimal CV number of bins in a histogram.
    * ksdensity : Kernel smoothing density estimate
