@@ -81,22 +81,16 @@ Dependencies
 TODO
 -----
 
- * Remove rexpweib : now available in distfun.
- * Remove pks : now available in distfun.
  * Create unit tests for all functions.
  * Add examples where necessary.
  * Put the help content into the Scilab macros, and 
    generate the help with help_from_sci.
  * Add a warnobsolete for the std functions.
  * Merge the stixbox/cov and Scilab/covar functions.
- * Remove the emulation functions mtlb_*.
  * Use apifun where appropriate.
  * Update the stixtest.dem script. 
    Display a listbox with all the available distribution 
    functions instead of letting the user type "Enter" in the console.
- * What is the difference between Stixbox/histo and Scilab/histplot ? 
-   Stixbox/histo returns the number of items in each class, and not Scilab/histplot. 
-   In Scilab/histplot, the number of classes is mandatory, it is optional in Stixbox/histo.
 
 Bibliography
 ------------
