@@ -46,9 +46,12 @@ function varargout = boxcox(varargin)
     // If lambda is not provided, the estimate of lambda is done with 
     // the boxcoxestimate function. 
     //
-    // This transformation has the property that the 
-    // distribution of the transformed data is closer to the 
-    // normal distribution. 
+    // If the lambda parameter is estimated from the data, 
+    // the transformed data has two interesting properties. 
+    // First, the distribution of the transformed data has a variance which 
+    // is closer to constant, i.e. it stabilizes the variance. 
+    // Furthermore, the transformed data has a distribution which may be 
+    // closer to the normal distribution. 
     //
     // This transformation can only be applied to positive data.
     //
@@ -114,7 +117,8 @@ function varargout = boxcox(varargin)
     apifun_checkscalar( "boxcox" , lambda , "lambda" , 2 )
     //
     // Check Content
-    apifun_checkgreq ( "boxcox" , data , "data" , 1 , 0 )
+    tiniest=number_properties("tiniest")
+    apifun_checkgreq ( "boxcox" , data , "data" , 1 , tiniest )
     //
     if (lambda==0.) then
         transdat=log(data)

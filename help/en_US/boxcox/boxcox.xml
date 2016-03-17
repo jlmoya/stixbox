@@ -80,9 +80,12 @@ If lambda is not provided, the estimate of lambda is done with
 the boxcoxestimate function.
    </para>
    <para>
-This transformation has the property that the
-distribution of the transformed data is closer to the
-normal distribution.
+If the lambda parameter is estimated from the data,
+the transformed data has two interesting properties.
+First, the distribution of the transformed data has a variance which
+is closer to constant, i.e. it stabilizes the variance.
+Furthermore, the transformed data has a distribution which may be
+closer to the normal distribution.
    </para>
    <para>
 This transformation can only be applied to positive data.
