@@ -38,10 +38,17 @@ function data = boxcoxinverse(transdat,lambda)
     //
     // if lambda=0.
     //
+    // Uses a robust implementation which is accurate 
+    // even when lambda is close to zero. 
+    //
     // Examples
     // transdat=[0. 0.8921497 1.6538133 2.3414512 2.9788133]
     // lambda=0.7
     // data = boxcoxinverse(transdat,lambda)
+    //
+    // // Check accuracy when lambda is close to zero
+    // data=boxcoxinverse(0.15,1.e-20)
+    // exact=1.1618342427282831226
     //
     // Authors
     // Copyright (C) 2016 - Michael Baudin
@@ -65,6 +72,6 @@ function data = boxcoxinverse(transdat,lambda)
     if (lambda==0.) then
         data=exp(transdat)
     else
-        data=(lambda*transdat+1).^(1/lambda)
+        data=exp(log1p(lambda*transdat)/lambda)
     end
 endfunction

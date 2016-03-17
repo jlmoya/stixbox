@@ -32,3 +32,8 @@ exact=[
     0.3058214  
 ];
 assert_checkalmostequal(data,exact,1.e-6);
+// 
+// Check accuracy when lambda is close to zero
+data=boxcoxinverse(0.15,1.e-20);
+exact=1.1618342427282831226;
+assert_checkalmostequal(data,exact,1.e-15);

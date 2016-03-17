@@ -70,6 +70,10 @@ x=\exp(y)
 if lambda=0.
    </para>
    <para>
+Uses a robust implementation which is accurate
+even when lambda is close to zero.
+   </para>
+   <para>
 </para>
 </refsection>
 
@@ -79,6 +83,10 @@ if lambda=0.
 transdat=[0. 0.8921497 1.6538133 2.3414512 2.9788133]
 lambda=0.7
 data = boxcoxinverse(transdat,lambda)
+
+// Check accuracy when lambda is close to zero
+data=boxcoxinverse(0.15,1.e-20)
+exact=1.1618342427282831226
 
    ]]></programlisting>
 </refsection>

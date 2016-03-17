@@ -88,6 +88,10 @@ normal distribution.
 This transformation can only be applied to positive data.
    </para>
    <para>
+Uses a robust implementation which is accurate
+even when lambda is close to zero.
+   </para>
+   <para>
 </para>
 </refsection>
 
@@ -115,6 +119,10 @@ histo(transdat,"Normalization","pdf")
 xlabel("BoxCox(Chi-Square Data)")
 ylabel("PDF")
 title(msprintf("Box-Cox with lambda=%.2f",lambda))
+
+// Check accuracy when lambda is close to zero
+transdat=boxcox(0.15,1.e-20)
+exact=-1.897119984885881302
 
    ]]></programlisting>
 </refsection>

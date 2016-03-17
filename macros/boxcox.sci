@@ -50,7 +50,10 @@ function varargout = boxcox(varargin)
     // distribution of the transformed data is closer to the 
     // normal distribution. 
     //
-    // This transformation can only be applied to positive data. 
+    // This transformation can only be applied to positive data.
+    //
+    // Uses a robust implementation which is accurate 
+    // even when lambda is close to zero. 
     //
     // Examples
     // data = [0.15 0.09 0.18 0.10 0.05 0.12 0.08];
@@ -74,6 +77,10 @@ function varargout = boxcox(varargin)
     // xlabel("BoxCox(Chi-Square Data)")
     // ylabel("PDF")
     // title(msprintf("Box-Cox with lambda=%.2f",lambda))
+    //
+    // // Check accuracy when lambda is close to zero
+    // transdat=boxcox(0.15,1.e-20)
+    // exact=-1.897119984885881302
     // 
     // Authors
     // Copyright (C) 2016 - Michael Baudin
@@ -112,7 +119,7 @@ function varargout = boxcox(varargin)
     if (lambda==0.) then
         transdat=log(data)
     else
-        transdat=(data.^lambda-1)/lambda;
+        transdat=specfun_expm1(lambda*log(data))/lambda;
     end
     //
     varargout(1)=transdat

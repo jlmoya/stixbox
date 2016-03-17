@@ -36,3 +36,9 @@ assert_checkequal(size(transdat),size(data));
 // Just check the first, the last
 assert_checkalmostequal(transdat(1),-1.476960340238);
 assert_checkalmostequal(transdat($),-2.038436392769);
+//
+// Check cancellation
+transdat=boxcox(0.15,1.e-20);
+exact=-1.897119984885881302; // Exact up to 17 digits
+assert_checkalmostequal(transdat,exact);
+
