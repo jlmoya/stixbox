@@ -7,7 +7,7 @@
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
 function data = boxcoxinverse(transdat,lambda)
-     // Inverse Box-Cox transformation
+    // Inverse Box-Cox transformation
     //
     // Calling Sequence
     // data = boxcoxinverse(transdat,lambda)
@@ -41,6 +41,10 @@ function data = boxcoxinverse(transdat,lambda)
     // Uses a robust implementation which is accurate 
     // even when lambda is close to zero. 
     //
+    // Transformed data points for which the inverse 
+    // does not exist (i.e. when lambda*y+1<0 ) 
+    // generate NAN floating point numbers.
+    //
     // Examples
     // transdat=[0. 0.8921497 1.6538133 2.3414512 2.9788133]
     // lambda=0.7
@@ -49,6 +53,9 @@ function data = boxcoxinverse(transdat,lambda)
     // // Check accuracy when lambda is close to zero
     // data=boxcoxinverse(0.15,1.e-20)
     // exact=1.1618342427282831226
+    //
+    // // See when the inverse transformation does not exist
+    // data = boxcoxinverse(-4:1,0.7)
     //
     // Authors
     // Copyright (C) 2016 - Michael Baudin
@@ -72,6 +79,11 @@ function data = boxcoxinverse(transdat,lambda)
     if (lambda==0.) then
         data=exp(transdat)
     else
-        data=exp(log1p(lambda*transdat)/lambda)
+        data=zeros(transdat)
+        // Put Nans where appropriate
+        i=find(lambda*transdat+1>0)
+        data(i)=exp(log1p(lambda*transdat(i))/lambda)
+        i=find(lambda*transdat+1<=0)
+        data(i)=%nan
     end
 endfunction

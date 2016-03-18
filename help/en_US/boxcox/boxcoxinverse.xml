@@ -74,6 +74,11 @@ Uses a robust implementation which is accurate
 even when lambda is close to zero.
    </para>
    <para>
+Transformed data points for which the inverse
+does not exist (i.e. when lambda*y+1&lt;0 )
+generate NAN floating point numbers.
+   </para>
+   <para>
 </para>
 </refsection>
 
@@ -87,6 +92,9 @@ data = boxcoxinverse(transdat,lambda)
 // Check accuracy when lambda is close to zero
 data=boxcoxinverse(0.15,1.e-20)
 exact=1.1618342427282831226
+
+// See when the inverse transformation does not exist
+data = boxcoxinverse(-4:1,0.7)
 
    ]]></programlisting>
 </refsection>
