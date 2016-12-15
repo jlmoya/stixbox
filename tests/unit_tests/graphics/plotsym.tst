@@ -36,7 +36,7 @@ clf();
 plotsym(x,y,symbol,"stc","b")
 xtitle("","X","Y");
 // Change the colormap
-h=clf();
+clf();
 plotsym(x,y,symbol);
 h.color_map=autumncolormap(3);
 // Set the symbol size

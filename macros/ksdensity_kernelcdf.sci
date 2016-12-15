@@ -107,10 +107,14 @@ function K=ksdensity_kernelcdf(varargin)
     elseif akernel=="triangle" then
         // Triangular
         K = zeros(u);
-        i=(-1<u&u<=0)
-        K(i)=u(i)+0.5*u(i).^2+0.5
-        i=(0<u&u<=1)
-        K(i)=u(i)-0.5*u(i).^2+0.5
+        i = find(-1<u & u<=0);
+		if i <> [] then
+			K(i) = u(i) + 0.5*u(i).^2 + 0.5;
+		end
+        i = find(0<u & u<=1);
+		if i <> [] then
+			K(i) = u(i) - 0.5*u(i).^2 + 0.5;
+		end
         K(u<-1)=0
         K(u>1)=1
     end

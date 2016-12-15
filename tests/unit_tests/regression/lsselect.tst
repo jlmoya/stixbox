@@ -62,6 +62,7 @@ Bexpected = [
 ];
 nobs=size(X,"r");
 X = [X,ones(nobs,1)];
+warning('on');
 //
 [Q,I,B,BB,R2]=lsselect(Y,X);
 assert_checkequal(I,[2,3,4,7]);
