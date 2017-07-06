@@ -1,6 +1,8 @@
 changelog of the Stixbox Toolbox
 
 stixbox (not released yet)
+ * Fixed bug #1665 : boxcoxinverse now produce 
+histo failed when the sample is constant and zero.
  * Fixed bug #1637 : boxcoxinverse now produce 
  NAN when the inverse transformation is not possible.
  http://forge.scilab.org/index.php/p/stixbox/issues/1637/

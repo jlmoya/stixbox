@@ -1,4 +1,4 @@
-// Copyright (C) 2013 - 2016 - Michael Baudin
+// Copyright (C) 2013 - 2017 - Michael Baudin
 // Copyright (C) 2012 - Scilab Enterprises - Adeline CARNIS
 // Copyright (C) 2010 - Samuel Gougeon
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
@@ -208,7 +208,7 @@ function [h,edges]=histo(varargin)
     // title("Sturges''s rule")
     //
     // Authors
-    // Copyright (C) 2013 - 2016 - Michael Baudin
+    // Copyright (C) 2013 - 2017 - Michael Baudin
     // Copyright (C) 2012 - Scilab Enterprises - Adeline CARNIS
     // Copyright (C) 2010 - Samuel Gougeon
     // Copyright (C) 2010 - DIGITEO - Michael Baudin
@@ -226,8 +226,12 @@ function [h,edges]=histo(varargin)
         h=3.5*sigma/(p**(1/3.))
         xmin=min(x)
         xmax=max(x)
-        n=ceil((xmax-xmin)/h)
-        n=max(n,1)
+        if (h==0) then
+            n=1
+        else
+            n=ceil((xmax-xmin)/h)
+            n=max(n,1)
+        end
     endfunction
     function i=histo_searchiteminlist(mylist,myitem)
         // Returns the indice of the first item in list.

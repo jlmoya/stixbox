@@ -100,7 +100,7 @@ http://www.maths.lth.se/matstat/stixbox/
 Authors
 -------
 
-* Copyright (C) 2012-2016 - Michael Baudin
+* Copyright (C) 2012-2017 - Michael Baudin
 * Copyright (C) 2010-2011 - DIGITEO - Michael Baudin
 * Copyright (C) 2008 - INRIA - Allan CORNET
 * Copyright (C) 2006 - INRIA - Serge Steer
