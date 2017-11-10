@@ -33,6 +33,8 @@ assert_checkalmostequal(fullstats.ResidualSS,836424.055505915,1.e-11);
 assert_checkalmostequal(fullstats.ResidualMean,92936.0061673238,1.e-11);
 assert_checkalmostequal(fullstats.R2,0.995479004577296,1.e-12);
 assert_checkalmostequal(fullstats.F,330.285339234588,1.e-11);
+assert_checkalmostequal(fullstats.F,330.285339234588,1.e-11);
+assert_checkalmostequal(fullstats.LogLikelihood,-109.61743,1.e-6);
 Bstddev = [
  890420.383607373
  84.9149257747669
@@ -879,7 +881,8 @@ X7 = (1:m)';
 X=[X1,X2,X3,X4,X5,X6,X7];
 Y = 2+X1+X2+X3+X4+X5+X6+X7;
 B = regress(Y,[ones(X),X]);
-exact=[    0.2857143  
+exact=[
+    0.2857143  
     0.2857143  
     0.2857143  
     0.2857143  
@@ -906,3 +909,94 @@ y=[-15 -90 12 282 51  -14 62 47 -40 -64 -34 -14]';
 B = regress(y,x);
 expected=0.1905072;
 assert_checkalmostequal(B,expected,1.e-6);
+//
+// Check the log-likelihood value
+m = 10;
+grid1D = linspace(-1,1,m)';
+X = [ones(m,1),grid1D];
+Bexact = [
+7
+-3
+];
+sigma = 0.1;
+if (%t) then
+    epsilon = [
+    -0.00973
+    -0.23097
+     0.04962
+     0.07548
+     0.01595
+     0.06116
+     0.04583
+    -0.05479
+     0.07672
+     0.08573
+    ]
+ epsilon  =
+ 
+  - 0.00973  
+  - 0.23097  
+    0.04962  
+    0.07548  
+    0.01595  
+    0.06116  
+    0.04583  
+  - 0.05479  
+    0.07672  
+    0.08573  
+else
+    // In order to create the test
+    epsilon = distfun_normrnd(0.,sigma,m,1);
+end
+Y = X*Bexact + epsilon;
+[B,bint,r,rint,stats,fullstats] = regress(Y,X);
+if (%t) then
+    LLexact = 11.031781;
+else
+    // In order to compute the value
+    // But this requires distfun, which is not a dependency of 
+    // Stixbox.
+    sigmahat = sqrt(sum(r.^2)/m);
+    p = distfun_normpdf(r,0.,sigmahat);
+    LLexact = sum(log(p));
+end
+assert_checkalmostequal(fullstats.LogLikelihood,LLexact,1.e-6);
+// Compare with R
+X1  = [
+0.0347,0.2907,0.7281,0.1159,0.5827,0.4252,
+0.2364,0.1412,0.6001,0.4012,0.6730,0.2579,
+0.1088,0.8359,0.8901,0.7902,0.1908,0.9758,
+0.5654,0.9088,0.5046,0.7401,0.3540,0.1533];
+X2  = [
+0.2662,0.0124,0.7543,0.8760,0.0192,0.2527,
+0.9749,0.6532,0.9149,0.1707,0.4815,0.7834,
+0.9553,0.5665,0.7376,0.6103,0.6219,0.6909,
+0.9003,0.7077,0.8645,0.5074,0.8446,0.2476];
+X3  = [
+0.7370,0.8346,0.2942,0.1357,0.8272,0.6813,
+0.9632,0.4751,0.6013,0.3198,0.5165,0.6522,
+0.5008,0.1423,0.9971,0.4761,0.5383,0.9722,
+0.2025,0.2320,0.8598,0.0648,0.0448,0.2453];
+X4  = [
+0.5063,0.8832,0.8224,0.5422,0.5350,0.2305,
+0.9332,0.6723,0.8660,0.2458,0.8177,0.1795,
+0.5419,0.3646,0.3218,0.9328,0.3889,0.4514,
+0.7206,0.4750,0.2901,0.2373,0.4673,0.1375];
+Y = [
+  1.9717,  4.3491, -8.8461, -4.9137,  2.5945,  0.2962,
+-12.9975, -3.5715,-10.2054,  3.8164, -3.4891, -6.4370,
+ -7.7802, -3.3569,-13.9829, -7.9869, -3.5401,-13.0302,
+ -9.3743, -6.7564,-11.4339,  0.1361, -4.0540,  5.5463];
+X1=X1(:);
+X2=X2(:);
+X3=X3(:);
+X4=X4(:);
+Y=Y(:);
+X  = [ones(X1),X1,X2,X3,X4];
+[B,bint,r,rint,stats,fullstats] = regress(Y,X);
+assert_checkalmostequal(fullstats.LogLikelihood,-26.75898,1.e-6);
+b_true = [14,-7,-17,-7,-3];
+b_estimated = [12.8403,-6.5107,-16.9171,-7.2781,-1.0222]';
+assert_checkalmostequal(B,b_estimated,1.e-4);
+assert_checkalmostequal(fullstats.R2,0.9832,1.e-4);
+assert_checkalmostequal(fullstats.F,278.2,1.e-3);

@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ *
+ * This help file was generated from stepwiselm.sci using help_from_sci().
+ *
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="stepwiselm" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:scilab="http://www.scilab.org"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+  <refnamediv>
+    <refname>stepwiselm</refname>
+    <refpurpose>Stepwise model selection based on linear regression</refpurpose>
+  </refnamediv>
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   mdl = stepwiselm(y,x)
+   mdl = stepwiselm(y,x,direction)
+   mdl = stepwiselm(y,x,direction,criteria)
+   mdl = stepwiselm(y,x,direction,criteria,nitermax)
+   mdl = stepwiselm(y,x,direction,criteria,nitermax,verbose)
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>y :</term>
+      <listitem><para> a m-by-1 matrix of doubles, the responses.</para></listitem></varlistentry>
+   <varlistentry><term>X :</term>
+      <listitem><para> a m-by-n matrix of doubles, the inputs, where m is the number of observations and n is the number of variables.</para></listitem></varlistentry>
+   <varlistentry><term>direction :</term>
+      <listitem><para> a string, the direction of search. Available values are "forward", "backward" and "both" (default direction = "forward").</para></listitem></varlistentry>
+   <varlistentry><term>criteria :</term>
+      <listitem><para> a string, the criteria. Available values are "AIC" and "BIC" (default criteria = "BIC")</para></listitem></varlistentry>
+   <varlistentry><term>nitermax :</term>
+      <listitem><para> a double, integer value, greater or equal to 1, the maximum number of iterations (default nitermax = 100)</para></listitem></varlistentry>
+   <varlistentry><term>verbose :</term>
+      <listitem><para> a boolean, true if messages are to be printed (default verbose = %f)</para></listitem></varlistentry>
+   <varlistentry><term>mdl :</term>
+      <listitem><para> a struct. See below for details</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+This function tries to find the model which maximizes the given criterion.
+   </para>
+   <para>
+The fields in mdl are the following.
+<itemizedlist>
+<listitem> <para>
+"selection" : a 1-by-n matrix of doubles, zeros or ones. Variable X(i) is selected if selection(i)==1.
+</para> </listitem>
+<listitem> <para>
+"Z" : a m-by-nbselected matrix of doubles, the columns of the selected inputs
+</para> </listitem>
+<listitem> <para>
+"selectionHistory" : a 1-by-nbselected matrix of doubles, the indices of the selected inputs, in the order where each variable was selected
+</para> </listitem>
+<listitem> <para>
+"criteriaHistory" : a 1-by-nbselected matrix of doubles, the values of the criteria of the selected inputs, in the order where each variable was selected
+</para> </listitem>
+</itemizedlist>
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+path = stixbox_getpath ();
+csvfile = fullfile(path,"tests","unit_tests","regression","data_Linthurst-1979.csv");
+separator = " ";
+decimal = ".";
+// BIO SAL pH K Na Zn
+data = csvRead(csvfile, separator, decimal);
+m = size(data,"r");
+BIO = data(:,1);
+SAL = data(:,2);
+pH = data(:,3);
+K  = data(:,4);
+Na  = data(:,5);
+Zn = data(:,6);
+X = [ones(m,1) SAL pH K Na Zn];
+y = BIO;
+// With default parameters
+mdl = stepwiselm(y,X)
+// With "backward" and "AIC"
+mdl = stepwiselm(y,X,"backward","AIC");
+// With "both"
+mdl = stepwiselm(y,X,"both");
+
+// Search an order 2 model
+modelspec = 2;
+[X,multiindices]=stepwiselm_generate([SAL pH K Na Zn],modelspec);
+mdl = stepwiselm(y,X,"forward","AIC");
+
+// Print the selection
+inputlabels = ["SAL" "pH" "K" "Na" "Zn"];
+// Apply the selection on the model
+selectionindices = find(mdl.selection==1)';
+multiindices = multiindices(selectionindices,:);
+str = stepwiselm_print(multiindices,inputlabels);
+disp(str)
+// Use this selection to make a prediction
+[B,bint,r,rint,stats,fullstats] = regress(y,mdl.Z);
+yPredicted = mdl.Z*B;
+scf();
+plot(y,yPredicted,"b.")
+plot(y,y,"r-")
+xlabel("Observations")
+ylabel("Predictions")
+
+   ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Copyright (C) 2017 - Michael Baudin</member>
+   </simplelist>
+</refsection>
+</refentry>

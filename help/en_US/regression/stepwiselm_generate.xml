@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ *
+ * This help file was generated from stepwiselm_generate.sci using help_from_sci().
+ *
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="stepwiselm_generate" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:scilab="http://www.scilab.org"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+  <refnamediv>
+    <refname>stepwiselm_generate</refname>
+    <refpurpose>Generate a linear model from data and a specification</refpurpose>
+  </refnamediv>
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   X=stepwiselm_generate(data,modelspec)
+   [X,multiindices]=stepwiselm_generate(data,modelspec)
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>data :</term>
+      <listitem><para> a samplesize-by-nbinputs matrix of doubles, the input variables where samplesize is the number of experiments and nbinputs is the number of variables</para></listitem></varlistentry>
+   <varlistentry><term>modelspec :</term>
+      <listitem><para> a 1-by-1 matrix of doubles or string. If modelspec is a double, integer value, greater or equal than 0, the total degree of the polynomial. If modelspec is a string, it can be equal to "constant", "linear", "interactions", "purequadratic", "quadratic" or "polyij". See below for a detailed description of each model.</para></listitem></varlistentry>
+   <varlistentry><term>X :</term>
+      <listitem><para> a n-by-nbcoeffs matrix of doubles, the input of the generated linear model</para></listitem></varlistentry>
+   <varlistentry><term>multiindices :</term>
+      <listitem><para> a nbcoeffs-by-nbinputs matrix of doubles, integer value, greater or equal than 0, the exponents</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+Generate a model from a specification, with required interactions if necessary.
+   </para>
+   <para>
+The variable modelspec allows to choose the total degree of the model.
+   </para>
+   <para>
+The available string values of the modelspec are the following.
+<itemizedlist>
+<listitem> <para>
+"constant" : only a constant term is included (same as modelspec=0)
+</para> </listitem>
+<listitem> <para>
+"linear" : a constant term and each variable are included (same as modelspec=1)
+</para> </listitem>
+<listitem> <para>
+"interactions" : a constant term, each variable and interactions are included (not quadratic term)
+</para> </listitem>
+<listitem> <para>
+"purequadratic" : a constant term, each variable and quadratic terms are included (not interactions)
+</para> </listitem>
+<listitem> <para>
+"quadratic" : a constant term, each variable, interactions and quadratic terms are included (same as modelspec=2)
+</para> </listitem>
+<listitem> <para>
+"polyij" : a polynomial where the maximum degree of each monomial is given. For example, poly402 is for a model with three input variables : the maximum degree for X1 is 4, the maximum degree for X2 is 0, the maximum degree for X3 is 2.
+</para> </listitem>
+</itemizedlist>
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Copyright (C) 2016 - 2017 - Michael Baudin</member>
+   </simplelist>
+</refsection>
+</refentry>

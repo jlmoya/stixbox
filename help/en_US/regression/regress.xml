@@ -79,7 +79,10 @@ The fields in <literal>fullstats</literal> are :
 fullstats.RegressionSS: the sum of squares of the regression
 </para> </listitem>
 <listitem> <para>
-fullstats.RegressionDof: the number of degrees of freedom of the regression
+fullstats.RegressionDof: the number of degrees of freedom of the regression.
+<screen>
+ResidualDof = m-n-1
+</screen>
 </para> </listitem>
 <listitem> <para>
 fullstats.RegressionMean: the mean of the sum of squares of the regression
@@ -91,7 +94,10 @@ fullstats.ResidualSS: the sum of squares of the residuals
 fullstats.ResidualDof: the number of degrees of freedom of the residuals
 </para> </listitem>
 <listitem> <para>
-fullstats.ResidualMean: the mean of the sum of squares of the residuals
+fullstats.ResidualMean: the mean of the sum of squares of the residuals. This is equal to
+<screen>
+ResidualMean = ResidualSS/ResidualDof
+</screen>
 </para> </listitem>
 <listitem> <para>
 fullstats.F: the F statistics
@@ -105,13 +111,33 @@ fullstats.Bstddev: a (n+1)-by-1 matrix of doubles, the standard deviation of B
 <listitem> <para>
 fullstats.R2: the R-squared statistics
 </para> </listitem>
+<listitem> <para>
+fullstats.LogLikelihood: the Log-Likelihood of the regression model with respect to the data
+</para> </listitem>
 </itemizedlist>
    </para>
    <para>
 The residual r is :
 <screen>
-r == y-X*B
+r = y-X*B
 </screen>
+The residual sum of squares ResidualSS is :
+<screen>
+ResidualSS = sum(r.^2)
+</screen>
+The Log-Likelihood is :
+<screen>
+LogLikelihood = -0.5*m*(log(2*%pi*sigma2)+1)
+</screen>
+where sigma2 is the mean residual sum of squares :
+<screen>
+sigma2 = ResidualSS/m
+</screen>
+   </para>
+   <para>
+If a linear model has a good fit, the residual
+sum of squares is close to zero (and positive), which produces
+a Log-Likelihood which is large (and negative).
    </para>
    <para>
 Assuming that X and y are column vectors,

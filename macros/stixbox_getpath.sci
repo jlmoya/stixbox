@@ -10,7 +10,7 @@ function path = stixbox_getpath (  )
     // Returns the path to the current module.
     // 
     // Calling Sequence
-    //   path = distfun_getpath (  )
+    //   path = stixbox_getpath ()
     //
     // Parameters
     //   path : a 1-by-1 matrix of strings, the path to the current module.

@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ *
+ * This help file was generated from criterionBayesian.sci using help_from_sci().
+ *
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="criterionBayesian" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:scilab="http://www.scilab.org"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+  <refnamediv>
+    <refname>criterionBayesian</refname>
+    <refpurpose>Bayesian Information Criterion for estimated model</refpurpose>
+  </refnamediv>
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   c = criterionBayesian(n,logL,m)
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>n :</term>
+      <listitem><para> a 1-by-1 matrix of doubles, integer value, the number of variables in the model</para></listitem></varlistentry>
+   <varlistentry><term>logL :</term>
+      <listitem><para> a 1-by-1 matrix of doubles, integer value, the log-likelihood of the model vs the observations</para></listitem></varlistentry>
+   <varlistentry><term>m :</term>
+      <listitem><para> a 1-by-1 matrix of doubles, integer value, greater or equal to 1, the number of observations in the model</para></listitem></varlistentry>
+   <varlistentry><term>c :</term>
+      <listitem><para> a 1-by-1 matrix of doubles, the value of the criterion</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+This function computes Akaike's information criterion, i.e. AIC :
+   </para>
+   <para>
+<screen>
+c = log(m) * n − 2 * ln (L)
+</screen>
+   </para>
+   <para>
+where L is the likelihood of the model vs the observations.
+   </para>
+   <para>
+If the model has a good fit, the criterion is close to zero
+(and positive).
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+// A simple linear regression
+X = [
+57.
+64.
+69.
+82.
+92.
+111.
+114.
+132.
+144.
+146.
+];
+Y = [
+121.
+129.
+140.
+164.
+188.
+217.
+231.
+264.
+289.
+294.
+];
+[B,bint,r,rint,stats,fullstats] = regress(Y,[ones(X),X])
+logL = fullstats.LogLikelihood
+n = size(X,"c")
+c = criterionAkaike(n,logL)
+
+   ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Copyright (C) 2017 - Michael Baudin</member>
+   </simplelist>
+</refsection>
+</refentry>

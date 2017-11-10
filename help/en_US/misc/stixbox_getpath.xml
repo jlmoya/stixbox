@@ -24,7 +24,7 @@
 <refsynopsisdiv>
    <title>Calling Sequence</title>
    <synopsis>
-   path = distfun_getpath (  )
+   path = stixbox_getpath ()
    
    </synopsis>
 </refsynopsisdiv>

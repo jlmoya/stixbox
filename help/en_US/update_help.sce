@@ -41,6 +41,12 @@ funmat = [
   "regressprint"
   "lsselect"
   "cmpmod"
+  "criterionAkaike"
+  "criterionBayesian"
+  "polymultiindex"
+  "stepwiselm"
+  "stepwiselm_generate"
+  "stepwiselm_print"
   ];
 macrosdir = cwd +"../../macros";
 demosdir = [];

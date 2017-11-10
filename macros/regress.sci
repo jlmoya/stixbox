@@ -1,4 +1,4 @@
-// Copyright (C) 2012-2016 - Michael Baudin
+// Copyright (C) 2012-2017 - Michael Baudin
 // Copyright (C) 2012 - Maria Christopoulou 
 // Copyright (C) 2009 - Yann Collette
 //
@@ -47,7 +47,10 @@ function [B,bint,r,rint,stats,fullstats] = regress(varargin)
     // fullstats.RegressionSS: the sum of squares of the regression
     // </para> </listitem>
     // <listitem> <para>
-    // fullstats.RegressionDof: the number of degrees of freedom of the regression
+    // fullstats.RegressionDof: the number of degrees of freedom of the regression.
+    // <screen>
+    // ResidualDof = m-n-1
+    // </screen>
     // </para> </listitem>
     // <listitem> <para>
     // fullstats.RegressionMean: the mean of the sum of squares of the regression
@@ -59,7 +62,10 @@ function [B,bint,r,rint,stats,fullstats] = regress(varargin)
     // fullstats.ResidualDof: the number of degrees of freedom of the residuals
     // </para> </listitem>
     // <listitem> <para>
-    // fullstats.ResidualMean: the mean of the sum of squares of the residuals
+    // fullstats.ResidualMean: the mean of the sum of squares of the residuals. This is equal to 
+    // <screen>
+    // ResidualMean = ResidualSS/ResidualDof
+    // </screen>
     // </para> </listitem>
     // <listitem> <para>
     // fullstats.F: the F statistics
@@ -73,12 +79,31 @@ function [B,bint,r,rint,stats,fullstats] = regress(varargin)
     // <listitem> <para>
     // fullstats.R2: the R-squared statistics
     // </para> </listitem>
+    // <listitem> <para>
+    // fullstats.LogLikelihood: the Log-Likelihood of the regression model with respect to the data
+    // </para> </listitem>
     // </itemizedlist>
     //
     // The residual r is :
     // <screen>
-    // r == y-X*B
+    // r = y-X*B
     // </screen>
+    // The residual sum of squares ResidualSS is :
+    // <screen>
+    // ResidualSS = sum(r.^2)
+    // </screen>
+    // The Log-Likelihood is :
+    // <screen>
+    // LogLikelihood = -0.5*m*(log(2*%pi*sigma2)+1)
+    // </screen>
+    // where sigma2 is the mean residual sum of squares :
+    // <screen>
+    // sigma2 = ResidualSS/m
+    // </screen>
+    //
+    // If a linear model has a good fit, the residual 
+    // sum of squares is close to zero (and positive), which produces 
+    // a Log-Likelihood which is large (and negative).
     //
     // Assuming that X and y are column vectors, 
     // the simplest way to perform a simple linear regression 
@@ -396,10 +421,21 @@ function [B,bint,r,rint,stats,fullstats] = regress(varargin)
     bint(:,2) = B+Bsig
     // Compute confidence interval on r
     dof1 = m-n-2
-    h = diag(X*IA)
-    dr=T*sqrt ((fullstats.ResidualSS*(1-h)-(r.^2))/dof1)
+    if (dof1==0) then
+        dr = %nan
+    else
+        h = diag(X*IA)
+        dr=T*sqrt ((fullstats.ResidualSS*(1-h)-(r.^2))/dof1)
+    end
     rint(:,1)=r-dr
     rint(:,2)=r+dr
+    // Compute Log-Likelihood
+    sigma2 = fullstats.ResidualSS/m
+    if (sigma2==0) then
+        fullstats.LogLikelihood = %nan
+    else
+        fullstats.LogLikelihood = -0.5*m*(log(2*%pi*sigma2)+1)
+    end
     // Create stats
     stats(1) = fullstats.R2
     stats(2) = fullstats.F

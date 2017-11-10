@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ *
+ * This help file was generated from polymultiindex.sci using help_from_sci().
+ *
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="polymultiindex" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:scilab="http://www.scilab.org"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+  <refnamediv>
+    <refname>polymultiindex</refname>
+    <refpurpose>Returns the multi-indices of the degree d multivariate polynomials with p variables.</refpurpose>
+  </refnamediv>
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   a=mmcool_polymultiindex(p,d)
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>p :</term>
+      <listitem><para> a 1-by-1 matrix of doubles, integer value, greater or equal than 1, the number of variables</para></listitem></varlistentry>
+   <varlistentry><term>d :</term>
+      <listitem><para> a 1-by-1 matrix of doubles, integer value, greater or equal than 0, the total degree of each polynomial</para></listitem></varlistentry>
+   <varlistentry><term>a :</term>
+      <listitem><para> a nbpoly-by-p matrix of doubles, integer value, greater or equal than 0, the exponents</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+Each row a(i,:) represents the i-th polynomial.
+The number of rows is the number of degree d polynomials
+with p variables.
+For each row i, a(i,j) is the exponent of the j-th variable,
+for j=1,2,...,p.
+The sum of exponents for each row is lower or equal to d:
+sum(a(i,:))&lt;=d.
+The first row is the zero-degree polynomial with
+all exponents equal to zero.
+The rows 2 to p+1 are the first degree polynomials:
+all columns are zero, except one entry equal to 1.
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+p=4; // 4 variables
+d=2; // Total degree = 2
+a=mmcool_polymultiindex(p,d)
+
+References
+http://en.wikipedia.org/wiki/Monomial
+
+O.P. Le Maitre and O.M. Knio. Spectral methods for uncertainty quantification. Springer, 2010. Appendix C Implementation of Product and Moment Formulas, C.2.1 Multi-Index Construction
+   ]]></programlisting>
+</refsection>
+</refentry>

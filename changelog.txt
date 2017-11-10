@@ -1,6 +1,16 @@
 changelog of the Stixbox Toolbox
 
 stixbox (not released yet)
+ * Removed bugged and undocumented lsselect.
+ Technically replaced by the more powerful stepwiselm.
+ * Created new functions :
+criterionAkaike
+criterionBayesian
+polymultiindex
+stepwiselm
+stepwiselm_generate
+stepwiselm_print
+ 
  * Fixed bug #1665 : boxcoxinverse now produce 
 histo failed when the sample is constant and zero.
  * Fixed bug #1637 : boxcoxinverse now produce 
