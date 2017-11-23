@@ -17,14 +17,11 @@
   <refsection>
     <title>Description</title>
     <para>
-    Stixbox is a statistics toolbox which provides distribution functions, datasets,
-    statistical tests and plotting facilities.
+    Stixbox is a statistics toolbox which provides datasets,
+    statistical tests, plotting facilities, regression, model selection, 
+	resampling.
     </para>
 
-    <para>    
-    It is compatible with the french examination "agregation de mathematiques".
-    </para>
-    
   </refsection>
 
   <refsection>
