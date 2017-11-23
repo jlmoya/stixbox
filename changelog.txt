@@ -1,8 +1,14 @@
 changelog of the Stixbox Toolbox
 
 stixbox (not released yet)
+ * Created new classification functions :
+glmfit
+glmval
+glmlikelihood
+
  * Removed bugged and undocumented lsselect.
  Technically replaced by the more powerful stepwiselm.
+
  * Created new functions :
 criterionAkaike
 criterionBayesian
