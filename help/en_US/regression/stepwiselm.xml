@@ -103,6 +103,8 @@ mdl = stepwiselm(y,X)
 mdl = stepwiselm(y,X,"backward","AIC");
 // With "both"
 mdl = stepwiselm(y,X,"both");
+// Print outputs
+mdl = stepwiselm(y,X,"both",[],[],%t);
 
 // Search an order 2 model
 modelspec = 2;
@@ -119,11 +121,13 @@ disp(str)
 // Use this selection to make a prediction
 [B,bint,r,rint,stats,fullstats] = regress(y,mdl.Z);
 yPredicted = mdl.Z*B;
+// Make a plot to see the quality
 scf();
 plot(y,yPredicted,"b.")
 plot(y,y,"r-")
 xlabel("Observations")
 ylabel("Predictions")
+title(msprintf("R2=%.2f%%",100*fullstats.R2))
 
    ]]></programlisting>
 </refsection>
