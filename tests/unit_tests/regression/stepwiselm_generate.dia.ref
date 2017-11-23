@@ -169,3 +169,27 @@ expected = [
 assert_checkequal(multiindices,expected);
 assert_checkequal(max(multiindices,"r"),[2 0 3 1]);
 assert_checkequal(size(X),[samplesize,15]);
+//
+// Test generate with selection
+xmin = 0;
+xmax = 4;
+samplesize = 15;
+nbinputs = 3;
+data = distfun_unifrnd(xmin,xmax,[samplesize,nbinputs]);
+inputmodel=2; 
+// Without selection (only for reference)
+[X_full,multiindices_full]=stepwiselm_generate(data,inputmodel);
+// With selection
+selection=ones(1,10);
+// Only keep linear and pure quadratic terms
+selection([6,7,9])=0;
+[X,multiindices]=stepwiselm_generate(data,inputmodel,selection);
+indices=find(selection==1);
+nbpredictors = size(indices,"*");
+assert_checkequal(nbpredictors,7);
+assert_checkequal(size(multiindices),[nbpredictors,nbinputs]);
+assert_checkequal(size(X),[samplesize,nbpredictors]);
+// multiindices is made of selected rows of multiindices_full
+assert_checkequal(multiindices_full(indices,:),multiindices);
+// X is made of selected columns of X_full
+assert_checkequal(X_full(:,indices),X);

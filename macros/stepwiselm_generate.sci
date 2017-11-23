@@ -1,15 +1,17 @@
 // Copyright (C) 2016 - 2017 - Michael Baudin
 
-function [X,multiindices]=stepwiselm_generate(data,modelspec)
+function [X,multiindices]=stepwiselm_generate(varargin)
     // Generate a linear model from data and a specification
     //
     // Calling Sequence
     // X=stepwiselm_generate(data,modelspec)
+    // X=stepwiselm_generate(data,modelspec,selection)
     // [X,multiindices]=stepwiselm_generate(data,modelspec)
     //
     // Parameters
     // data : a samplesize-by-nbinputs matrix of doubles, the input variables where samplesize is the number of experiments and nbinputs is the number of variables
     // modelspec : a 1-by-1 matrix of doubles or string. If modelspec is a double, integer value, greater or equal than 0, the total degree of the polynomial. If modelspec is a string, it can be equal to "constant", "linear", "interactions", "purequadratic", "quadratic" or "polyij". See below for a detailed description of each model.
+	// selection : a 1-by-n matrix of doubles, zeros or ones (default selection=ones(1,n), i.e. all variables are selected). Variable X(i) is selected if selection(i)==1.
     // X : a n-by-nbcoeffs matrix of doubles, the input of the generated linear model
     // multiindices : a nbcoeffs-by-nbinputs matrix of doubles, integer value, greater or equal than 0, the exponents
     //
@@ -44,8 +46,12 @@ function [X,multiindices]=stepwiselm_generate(data,modelspec)
     // Copyright (C) 2016 - 2017 - Michael Baudin
 
     [lhs, rhs] = argn();
-    apifun_checkrhs ( "stepwiselm_generate" , rhs , 2 : 2 )
+    apifun_checkrhs ( "stepwiselm_generate" , rhs , 2 : 3 )
     apifun_checklhs ( "stepwiselm_generate" , lhs , 0:2 )
+    //
+    data = varargin(1)
+    modelspec = varargin(2)
+    selection=apifun_argindefault ( varargin,3,[])
     //
     // Check input arguments
     //
@@ -69,6 +75,7 @@ function [X,multiindices]=stepwiselm_generate(data,modelspec)
     else
         apifun_checkgreq ( "stepwiselm_generate" , modelspec ,   "modelspec" ,  2 , 0 )
     end
+    //
     // 1. Create the required multi-indices
     samplesize = size(data,"r")
     nbinputs=size(data,"c")
@@ -124,16 +131,29 @@ function [X,multiindices]=stepwiselm_generate(data,modelspec)
     end
     // 3. Create the associated input matrix
     nbcoeffs = size(multiindices,"r")
-    X = ones(samplesize,nbcoeffs);
-    for i=1:nbcoeffs
+    if (selection==[]) then
+        // Default case
+        selection = ones(1,nbcoeffs)
+    end
+    indices = find(selection==1)
+    nbpredictors = size(indices,"*")
+    X = ones(samplesize,nbpredictors);
+    // Loop over the selected predictors
+    for k=1:nbpredictors
+        // i : row indice in multiindices array corresponding to the k-th predictor
+        i = indices(k);
         for j=1:nbinputs
+            // j : the indice of the input variable
             // exponent_ij : exponent of the i-th coefficient, of the j-th input variable
             exponent_ij = multiindices(i,j);
             if (exponent_ij>0) then
                 monom_ij = data(:,j).^exponent_ij;
-                X(:,i)=X(:,i).*monom_ij;
+                X(:,k)=X(:,k).*monom_ij;
             end
         end
     end
-
+    // If required, extract the selected rows in multiindices
+    if (selection<>[]) then
+        multiindices = multiindices(indices,:)
+    end
 endfunction
