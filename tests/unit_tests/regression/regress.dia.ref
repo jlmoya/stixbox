@@ -1,4 +1,4 @@
-// Copyright (C) 2012-2016 - Michael Baudin
+// Copyright (C) 2012-2017 - Michael Baudin
 // Copyright (C) 2012 - Maria Christopoulou 
 //
 // This file must be used under the terms of the CeCILL.
@@ -932,22 +932,21 @@ if (%t) then
      0.07672
      0.08573
     ]
- epsilon  =
- 
-  - 0.00973  
-  - 0.23097  
-    0.04962  
-    0.07548  
-    0.01595  
-    0.06116  
-    0.04583  
-  - 0.05479  
-    0.07672  
-    0.08573  
 else
     // In order to create the test
     epsilon = distfun_normrnd(0.,sigma,m,1);
 end
+ epsilon  = 
+  -0.00973
+  -0.23097
+   0.04962
+   0.07548
+   0.01595
+   0.06116
+   0.04583
+  -0.05479
+   0.07672
+   0.08573
 Y = X*Bexact + epsilon;
 [B,bint,r,rint,stats,fullstats] = regress(Y,X);
 if (%t) then

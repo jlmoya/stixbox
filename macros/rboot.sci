@@ -68,5 +68,5 @@ function z=rboot(x,b)
     U=distfun_unifrnd(0,1,nrows,ncols*b)
     I = ceil(nrows*ncols*U)
     z = zeros(nrows,ncols*b)
-    z(:) = x(I)
+    z(:) = x(I)(:)
 endfunction

@@ -110,7 +110,7 @@ function normplot(varargin)
     y3=y(i3)
     t=linspace(x(1),x($),100)
     straightline=(t-x1)*y3/(x3-x1) + (t-x3)*y1/(x1-x3)
-    plot(t,straightline,"r-")
+    plot(t,straightline,symbol+"-")
     //
     xlabel("Data");
     ylabel("Theorical Quantiles");

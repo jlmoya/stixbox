@@ -18,12 +18,10 @@ X=[ones(m,1),X];
 // Create sub-model, close to the full model
 Xsub=X(:,[1,2,3,4,5,7]);
 [z,p] = cmpmod(Y, Xsub, X)
- p  =
- 
-    0.8262118  
- z  =
- 
-    0.0510991  
+ z  = 
+   0.0510991
+ p  = 
+   0.8262118
 assert_checkalmostequal(z,0.0510991,1.e-6);
 assert_checkalmostequal(p,0.8262118,1.e-6);
 //

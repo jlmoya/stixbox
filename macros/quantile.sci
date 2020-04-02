@@ -118,5 +118,5 @@ function q=quantile(x,p,method)
         d = (i-il)*ones(1,size(x,2));
         qq = x(il,:) .* (1-d)+x(iu,:) .* d;
     end
-    q(:) = qq;
+    q(:) = qq(:);
 endfunction
