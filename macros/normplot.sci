@@ -16,7 +16,7 @@ function normplot(varargin)
     // normplot(x, symbol)
     //
     // Parameters
-    // x : a n-by-1 matrix of doubles, the data
+    // x : a n-by-m matrix of doubles, the data
     // symbol : a string, the symbol to plot (default="+")
     // 
     // Description
@@ -90,27 +90,54 @@ function normplot(varargin)
     apifun_checktype("normplot",symbol,"symbol",2,"string");
     //
     // Check size
-    apifun_checkvector("normplot",x,"x",1);
-    apifun_checkscalar("normplot",symbol,"symbol",2);
+    sz = size(x);
+    n = sz(1);
+    if n < 2 then
+        str = msprintf(gettext("%s: Argument #%d: Matrix with at least %d rows expected.\n"), "normplot", 1, 2);
+        error(str);
+    end
+    if size(symbol, '*') == 1 then
+        symbol = symbol(ones(sz(1), sz(2)));
+    elseif ~or(n == size(symbol)) then
+        str = msprintf(gettext("%s: Argument #%d: Vector with %d elements expected.\n"), "normplot", 2, n);
+        error(str);
+    end
+    
+    MarksTable = [ "+" "o" "*" "." "x" "square" "diamond" "^" "v" ">" "<" "pentagram"];
+    MarksStyleVal=[1 9 10 0 2 11 5 6 7 12 13 14];
+    
     //
-    x=x(:)
-    // Sort the data in increasing order
-    x = gsort(x,"g","i")
-    n = size(x,"r");
-    p = ((1:n)-1/2)/n;
-    y = distfun_norminv(p,0,1)
+    p = ((1:n)'-1/2)/n;
+    y = distfun_norminv(p,0,1);
     //
-    plot(x',y,symbol);
-    //
-    i1=ceil(0.25*n);
-    i3=ceil(0.75*n);
-    x1=x(i1)
-    x3=x(i3)
-    y1=y(i1)
-    y3=y(i3)
-    t=linspace(x(1),x($),100)
-    straightline=(t-x1)*y3/(x3-x1) + (t-x3)*y1/(x1-x3)
-    plot(t,straightline,symbol+"-")
+    for i=1:sz(2)
+        data = x(:,i);
+        // Sort the data in increasing order
+        data = gsort(data,"g","i");
+        
+        //
+        plot2d(data, y);
+        e1 = unglue(gce());
+        e1.line_mode = 'off';
+        e1.mark_mode = 'on';
+        e1.mark_foreground = i+1;
+        e1.mark_style = MarksStyleVal(find(symbol(i)==MarksTable, 1));
+        
+        //
+        i1=ceil(0.25*n);
+        i3=ceil(0.75*n);
+        x1=data(i1);
+        x3=data(i3);
+        y1=y(i1);
+        y3=y(i3);
+        t=linspace(data(1),data($),100)';
+        straightline=(t-x1)*y3/(x3-x1) + (t-x3)*y1/(x1-x3);
+        plot2d(t, straightline, i+1);
+        e2 = unglue(gce());
+        
+        //
+        glue([e1 e2]);
+    end
     //
     xlabel("Data");
     ylabel("Theorical Quantiles");

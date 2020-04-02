@@ -34,9 +34,9 @@
    <title>Parameters</title>
    <variablelist>
    <varlistentry><term>x :</term>
-      <listitem><para> a n-by-1 matrix of doubles, the data</para></listitem></varlistentry>
+      <listitem><para> a n-by-m matrix of doubles, the data</para></listitem></varlistentry>
    <varlistentry><term>symbol :</term>
-      <listitem><para> a string, the symbol to plot (default="+")</para></listitem></varlistentry>
+      <listitem><para> a string or a 1-by-m vector string, the symbol to plot (default="+")</para></listitem></varlistentry>
    </variablelist>
 </refsection>
 
