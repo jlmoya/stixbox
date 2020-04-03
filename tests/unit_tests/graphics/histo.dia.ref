@@ -11,17 +11,17 @@ scf();
 histo(data);
 //
 // Sets the number of classes
-clf(); 
+clf();
 histo(data,10);
 //
 // See "count" Normalization
-clf(); 
+clf();
 histo(data,[],"Normalization","count");
 // See "pdf" Normalization
-clf(); 
+clf();
 histo(data,[],"Normalization","pdf");
 //
-clf(); 
+clf();
 // See "count" Normalization
 subplot(1,3,1)
 histo(data,"Normalization","count");
@@ -39,7 +39,7 @@ y=distfun_chi2cdf(x,3);
 plot(x,y);
 //
 // See various colors and styles
-clf(); 
+clf();
 subplot(2,3,1)
 histo(data,[],"FaceColor","black");
 subplot(2,3,2)
@@ -52,7 +52,7 @@ subplot(2,3,5)
 histo(data,[],"FaceColor",[255,128,128]);
 //
 X = distfun_unifrnd(0,1,100,1);
-edges = 0:0.2:1.; 
+edges = 0:0.2:1.;
 clf();
 histo(X,edges);
 //
@@ -113,3 +113,5 @@ for binmethod=["scott","sturges"]
     clf();
     histo(x,"BinMethod",binmethod);
 end
+// tests with all parameters
+histo(1:10,"Normalization","pdf","FaceColor","red","BinMethod","sturges");

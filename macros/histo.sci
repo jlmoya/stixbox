@@ -247,7 +247,7 @@ function [h,edges]=histo(varargin)
     endfunction
 
     [lhs,rhs]=argn()
-    apifun_checkrhs ( "histo" , rhs , 1:6 )
+    apifun_checkrhs ( "histo" , rhs , 1:7 )
     apifun_checklhs ( "histo" , lhs , 0:2 )
     //
     // 1. Set the defaults

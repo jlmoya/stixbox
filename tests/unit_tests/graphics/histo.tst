@@ -119,4 +119,6 @@ for binmethod=["scott","sturges"]
     histo(x,"BinMethod",binmethod);
 end
 
+// tests with all parameters
+histo(1:10,"Normalization","pdf","FaceColor","red","BinMethod","sturges");
 
