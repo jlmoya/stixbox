@@ -17,7 +17,7 @@
 
   <refnamediv>
     <refname>summary</refname>
-    <refpurpose>Descriptive basic statistics summary of some data</refpurpose>
+    <refpurpose>Descriptive five-number summary of some data</refpurpose>
   </refnamediv>
 
 
@@ -35,10 +35,12 @@
    <title>Description</title>
    <para>
 Compute a struct with various descriptive statistics on the input data. These statistics are computed by:
-* min() stored as min
-* quart() stored as firstquartile, median, thirdquartile
-* mean() stored as mean
-* max() stored as max
+<itemizedlist>
+<listitem><para><code>min()</code> stored as min</para></listitem>
+<listitem><para><code>quart()</code> stored as firstquartile, median, thirdquartile</para></listitem>
+<listitem><para><code>mean()</code> stored as mean</para></listitem>
+<listitem><para><code>max()</code> stored as max</para></listitem>
+</itemizedlist>
    </para>
    <para>
 </para>
@@ -53,10 +55,25 @@ summary(rand(100,1))
    ]]></programlisting>
 </refsection>
 
+<refsection role="see also">
+   <title>See also</title>
+   <simplelist type="inline">
+   <member><link linkend="min">min</link></member>
+   <member><link linkend="quart">quart</link></member>
+   <member><link linkend="mean">mean</link></member>
+   <member><link linkend="max">max</link></member>
+   </simplelist>
+</refsection>
+
 <refsection>
    <title>Authors</title>
    <simplelist type="vert">
    <member>Copyright (C) 2014 - Michael Baudin</member>
    </simplelist>
+</refsection>
+
+<refsection>
+   <title>Bibliography</title>
+   <para><ulink url="https://en.wikipedia.org/wiki/Five-number_summary">Five-number summary</ulink></para>
 </refsection>
 </refentry>
