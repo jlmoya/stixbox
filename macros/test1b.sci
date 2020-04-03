@@ -1,4 +1,4 @@
-// Copyright (C) 2013 - Michael Baudin
+// Copyright (C) 2013 - 2017 - Michael Baudin
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
 // Copyright (C) 1993 - 1995 - Anders Holtsberg
 //
@@ -57,7 +57,7 @@ function [pval,cimean,cistd]=test1b(x,c,b)
     // [pval,cimean,cistd]=test1b(x)
     //
     // Authors
-    // Copyright (C) 2013 - Michael Baudin
+    // Copyright (C) 2013 - 2017 - Michael Baudin
     // Copyright (C) 2010 - DIGITEO - Michael Baudin
     // Copyright (C) 1993 - 1995 - Anders Holtsberg
 
@@ -73,30 +73,36 @@ function [pval,cimean,cistd]=test1b(x,c,b)
     if nargin<3 then
         b = 2000;
     end
+    // Compute the mean, the standard deviation
     n = size(x,"*")
-    m = sum(x)/n;
+    m = mean(x);
     s = stdev(x);
-    //
+    // Create xB containing b bootstrap resample of x
     xB = zeros(n,b);
-    U=distfun_unifrnd(0,1,n*b,1)
-    J = ceil(U*n);
-    xB(:) = x(J);
-    mB = mean(xB);
+    // J is a n-by-b matrix contains indices in {1,2,...,n}
+    J = distfun_unidrnd(n,n,b);
+    xB(:) = x(J)(:);
+    // Compute the bootstrap means and standard deviations
+    mB = mean(xB,"r");
     sB = stdev(xB,"r");
+    // Standardize the bootstrap means
     z = (mB-m) ./ sB;
+    // Compute the quantiles of the standardized mean
     t = quantile(z,[(1-c)/2,1-(1-c)/2]);
-    cimean = [m-t(2)*s,m,m-t(1)*s];
-    //
+    // Compute the p-value
     tt = m/s;
     if tt>0 then
         pval = 2*sum((mB-tt*sB)>=m)/b;
     else
         pval = 2*sum((mB-tt*sB)<=m)/b;
     end
-
+    // 
+    if nargout>1 then
+        cimean = [m-t(2)*s,m,m-t(1)*s];
+    end
+    // If required, compute cistd
     if nargout>2 then
         d = quantile(sB/s,[(1-c)/2,1-(1-c)/2]);
         cistd = [s/d(2),s,s/d(1)];
     end
-
 endfunction

@@ -75,3 +75,4 @@ cimean_expected=[2.3353305    3.1755212    5.280849];
 assert_checkalmostequal(cimean,cimean_expected,[],0.5);
 cistd_expected=[1.6549289    2.3720602    5.6008671];
 assert_checkalmostequal(cistd,cistd_expected,[],0.5);
+
