@@ -24,7 +24,7 @@
 <refsynopsisdiv>
    <title>Calling Sequence</title>
    <synopsis>
-   imax=getdatanumber
+   imax=getdatanumber()
    
    </synopsis>
 </refsynopsisdiv>
