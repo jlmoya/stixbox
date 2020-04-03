@@ -408,7 +408,6 @@ function [B,bint,r,rint,stats,fullstats] = regress(varargin)
         fullstats.R2 = 1-fullstats.ResidualSS/SYY
     end
     // Compute 100*(1-level) confidence interval
-    level = 0.05
     Q = level/2
     if (m-n-1<=0) then
         // More parameters than observations
