@@ -67,10 +67,10 @@ function [pval,cimean,cistd]=test1b(x,c,b)
     [nargout,nargin] = argn(0)
     //
     x = x(:);
-    if nargin<2 then
+    if nargin<2 || c == [] then
         c = 0.95;
     end
-    if nargin<3 then
+    if nargin<3 || b == [] then
         b = 2000;
     end
     // Compute the mean, the standard deviation

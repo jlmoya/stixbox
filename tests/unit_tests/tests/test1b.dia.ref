@@ -61,6 +61,11 @@ pval=test1b(x,0.9);
 assert_checkequal(pval,0);
 // Set the number of bootstrap samples
 pval=test1b(x,[],100);
+operation -: Warning adding a matrix with the empty matrix will give an empty matrix result.
+operation -: Warning adding a matrix with the empty matrix will give an empty matrix result.
+operation -: Warning adding a matrix with the empty matrix will give an empty matrix result.
+operation +: Warning adding a matrix with the empty matrix will give an empty matrix result.
+operation -: Warning adding a matrix with the empty matrix will give an empty matrix result.
 assert_checkequal(pval,0);
 // Get a confidence interval for the mean
 [pval,cimean]=test1b(x);
@@ -75,4 +80,3 @@ cimean_expected=[2.3353305    3.1755212    5.280849];
 assert_checkalmostequal(cimean,cimean_expected,[],0.5);
 cistd_expected=[1.6549289    2.3720602    5.6008671];
 assert_checkalmostequal(cistd,cistd_expected,[],0.5);
-
