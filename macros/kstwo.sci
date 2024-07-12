@@ -65,9 +65,7 @@ end
  
 d = max(dt);
 // maximum of difference
-N = sqrt(dx*dy/(dx+dy));
-//p=probks((N+0.12+0.11/N)*d);		% calculate probability
-//p = 1-pks((N+0.12+0.11/N)*d);
-p = 1 - distfun_kscdf(d, N);
+N = dx*dy/(dx+dy);
 // calculate probability
+p = 1 - distfun_kscdf(d, N); 
 endfunction

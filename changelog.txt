@@ -1,5 +1,8 @@
 changelog of the Stixbox Toolbox
 
+2.6.1
+ * Fixed issue #4: `kstwo` function no more worked.
+
 2.6
  * Created new classification functions :
 glmfit
