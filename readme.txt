@@ -44,9 +44,6 @@ Features
    * ksdensity_kernelpdf : Evaluate kernel for PDF
    * quantile : Empirical quantile (percentile). 
    * stixbox_getpath : Returns the path to the current module.
- * Polynomials
-   * polyfit : Polynomial curve fitting 
-   * polyval : Polynomial evaluation 
  * Regression
    * cmpmod : Compare linear submodel versus larger one
    * lsselect : Select a predictor subset for regression

@@ -1,5 +1,9 @@
 changelog of the Stixbox Toolbox
 
+2.9
+  * Removed polyfit and polyval functions: 
+  these functions are now available in Scilab 2025.0.0
+
 2.6.1
  * Fixed issue #4: `kstwo` function no more worked.
 
