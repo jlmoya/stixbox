@@ -54,7 +54,6 @@ function z=rboot(x,b)
     // Copyright (C) 1993 - 1995 - Anders Holtsberg
 
     z=[];
-    [nargout,nargin] = argn(0)
 
     if min(size(x))==1 then
         x = x(:);

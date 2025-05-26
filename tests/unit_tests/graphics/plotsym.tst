@@ -38,7 +38,7 @@ xtitle("","X","Y");
 // Change the colormap
 clf();
 plotsym(x,y,symbol);
-h.color_map=autumncolormap(3);
+h.color_map=autumn(3);
 // Set the symbol size
 clf();
 plotsym(x,y,symbol,[],[],0.5);

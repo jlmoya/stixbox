@@ -55,7 +55,6 @@ function [pval,cimean,cistd]=test1n(x,c)
     pval=[];
     cimean=[];
     cistd=[];
-    [nargout,nargin] = argn(0)
     // 
     x = x(:);
     if nargin<2 then

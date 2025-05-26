@@ -41,19 +41,10 @@ function regressprint(fullstats)
     // [3] Octave's regress, William Poetra Yoga Hadisoeseno
     // [4] http://www.itl.nist.gov/div898/strd/lls/data/LINKS/DATA/Longley.dat
 
-    // Check number of input arguments
-    [lhs,rhs] = argn();
-    apifun_checkrhs("regressprint",rhs,1);
-    apifun_checklhs("regressprint",lhs,0:1);
-    //
-    // Check type
-    apifun_checktype("regressprint",fullstats,"fullstats",1,"st");
-    //
-    // Check size : nothing to do
-    //
-    // Check content : nothing to do
-    //
-    // Proceed...
+    arguments
+        fullstats {mustBeA(fullstats, "struct")}
+    end
+    
     fmtmax = max(format())
     fmtstr = msprintf("%ds",fmtmax)
     fmttmplate = msprintf("%%%s %%%s %%%s %%%s %%%s",..

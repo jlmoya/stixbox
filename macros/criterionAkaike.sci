@@ -63,22 +63,10 @@ function c = criterionAkaike(n,logL)
     // Authors
     // Copyright (C) 2017 - Michael Baudin
 
-    // Check number of input arguments
-    [lhs,rhs] = argn();
-    apifun_checkrhs("criterionAkaike",rhs,2:2);
-    apifun_checklhs("criterionAkaike",lhs,1:1);
-    //
-    // Check type
-    apifun_checktype("criterionAkaike",n,"n",1,"constant");
-    apifun_checktype("criterionAkaike",logL,"logL",2,"constant");
-    //
-    // Check size
-    apifun_checkscalar("criterionAkaike",n,"n",1);
-    apifun_checkscalar("criterionAkaike",logL,"logL",2);
-    //
-    // Check content
-    apifun_checkflint("criterionAkaike",n,"n",1);
-    apifun_checkgreq("criterionAkaike",n,"n",1,1);
-    //
+    arguments
+        n (1,1) {mustBeA(n, "double"), mustBeInteger, mustBeGreaterThanOrEqual(n, 1)}
+        logL (1,1) {mustBeA(logL, "double")}
+    end
+    
     c = 2 * n - 2 * logL
 endfunction

@@ -9,7 +9,6 @@
 
 function [p]=loddsinv(z,b)
 p=[];
-[nargout,nargin] = argn(0)
 //LODDSINV Compute the inverse of log odds.
 //
 //	  p = loddsinv(z,b)
@@ -23,7 +22,7 @@ p=[];
 
 
  
-if nargin>1 then
+if nargin > 1 then
   X = z;
   n = max(size(b));
   if size(X,2)<n then

@@ -67,20 +67,13 @@ function [s,y]=stdjack(x,T)
     // Copyright (C) 2010 - DIGITEO - Michael Baudin
     // Copyright (C) 1993 - 1995 - Anders Holtsberg
 
-    [lhs,rhs] = argn();
-    apifun_checkrhs("stdjack",rhs,2:3);
-    apifun_checklhs("stdjack",lhs,0:2);
-    //
-    // Check type
-    apifun_checktype("stdjack",x,"x",1,"constant");
-    apifun_checktype("stdjack",T,"T",2,["function","list"]);
-    //
-    // Check size
-    // Nothing to do
-    //
-    // Check content
-    if (typeof(T)=="list") then
-        apifun_checktype("stdjack",T(1),"T(1)",2,"function");
+    arguments
+        x {mustBeA(x, "double")}
+        T {mustBeA(T, ["function", "list"])}
+    end
+
+    if (typeof(T)=="list" & and(typeof(T(1)) ~= ["function", "fptr"])) then
+        error(msprintf(_("%s: Wrong type for input argument %s: a function expected.\n"), "stdjack", "T(1)"));
     end
     //
     [c,y]=covjack(x,T)

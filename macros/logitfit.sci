@@ -9,7 +9,6 @@
 
 function [b,Ib,Vb]=logitfit(y,x,C)
 b=[];Ib=[];Vb=[];
-[nargout,nargin] = argn(0)
 //LOGITFIT Fit a logistic regression model.
 // 
 //     	  [b, Ib, Vb] = logitfit(y,X,C)
@@ -25,10 +24,7 @@ b=[];Ib=[];Vb=[];
 // 
 //	  See also LODDS and LODDSINV.
  
-       
-
- 
-if nargin<3 then
+if nargin < 3 then
   C = 0.95;
 end
 if size(y,2)>1 then

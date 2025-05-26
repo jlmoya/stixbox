@@ -6,7 +6,7 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-function b = glmfit(varargin)
+function b = glmfit(X, y, b0, maxCalls, maxIter, verbose)
     // Estimates the parameters of the GLM
     //
     // Calling Sequence
@@ -56,17 +56,19 @@ function b = glmfit(varargin)
         end
     endfunction
 
-    X=varargin(1)
-    y=varargin(2)
-    dim=size(X,"c")
-    b0default=zeros(dim+1,1)
-    b0=apifun_argindefault(varargin,3,b0default)
-    maxCalls=apifun_argindefault(varargin,4,1000)
-    maxIter=apifun_argindefault(varargin,5,1000)
-    verbose=apifun_argindefault(varargin,6,%f)    
-    //
-    // Check input arguments
-    apifun_checkveccol ( "glmfit" , b0 ,   "b0" ,  1, dim+1)
+    arguments
+        X
+        y
+        b0 {mustBeVector} = zeros(size(X, "c") +1, 1)
+        maxCalls = 1000
+        maxIter = 1000
+        verbose = %f
+    end
+
+    if or(size(b0, "*") <> (size(X, "c") +1)) then
+        error(msprintf(_("%s: Wrong size for input argument #%d: a vector of size %d expected.\n"), "glmfit", 3, size(X, "c") +1));
+    end
+  
     //
     global _GLMFIT_DATA_
     _GLMFIT_DATA_ = tlist (["GLMDATA", "niter", "nfevals"]);

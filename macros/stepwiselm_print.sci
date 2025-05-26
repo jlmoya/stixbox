@@ -16,23 +16,18 @@ function str=stepwiselm_print(multiindices,inputlabels)
     //
     // Authors
     // Copyright (C) 2016 - 2017 - Michael Baudin
+    arguments
+        multiindices {mustBeA(multiindices, "double"), mustBeInteger, mustBeNonnegative}
+        inputlabels {mustBeA(inputlabels, "string")}
+    end
 
-    [lhs, rhs] = argn();
-    apifun_checkrhs ( "stepwiselm_print" , rhs , 2 : 2 )
-    apifun_checklhs ( "stepwiselm_print" , lhs , 0:1 )
-    //
-    // Check input arguments
-    //
-    // Check type
-    apifun_checktype ( "stepwiselm_print" , multiindices , "multiindices" ,  1 , "constant" )
-    apifun_checktype ( "stepwiselm_print" , inputlabels , "inputlabels" ,  2 , "string" )
+
     // Check size
     nbinputs = size(multiindices,"c")
-    apifun_checkdims ( "stepwiselm_print" , inputlabels , "inputlabels" ,  2 , [1,nbinputs] )
-    // Check content
-    apifun_checkflint ( "stepwiselm_print" , multiindices , "multiindices" ,  1 )
-    apifun_checkgreq ( "stepwiselm_print" , multiindices , "multiindices" ,  1, 0 )
-    //
+    if or(size(inputlabels) <> [1, nbinputs]) then
+        error(msprintf(_("%s: Wrong size for input argument #%d: 1 x %d expected.\n"), "stepwiselm_print", 2, nbinputs))
+    end
+
     str = [];
     k=0;
     nbinputs=size(inputlabels,"c")

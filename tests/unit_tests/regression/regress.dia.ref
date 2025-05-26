@@ -936,7 +936,7 @@ else
     // In order to create the test
     epsilon = distfun_normrnd(0.,sigma,m,1);
 end
- epsilon  = 
+ epsilon = [10x1 double]
   -0.00973
   -0.23097
    0.04962

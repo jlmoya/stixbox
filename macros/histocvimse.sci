@@ -69,24 +69,12 @@ function jhat=histocvimse(x,n)
     // Authors
     // Copyright (C) 2014 - Michael Baudin
 
-    [lhs,rhs]=argn()
-    apifun_checkrhs ( "histocvimse" , rhs , 2:2 )
-    apifun_checklhs ( "histocvimse" , lhs , 0:1 )
-    //
-    // Check Type
-    apifun_checktype ( "histocvimse" , x , "x" , 1 , "constant" )
-    apifun_checktype ( "histocvimse" , n , "n" , 2 , "constant" )
-    //
-    // Check Size
-    apifun_checkvector ( "histocvimse" , x , "x" , 1 )
-    apifun_checkvector ( "histocvimse" , n , "n" , 2 )
-    //
-    // Check Content
-    apifun_checkgreq ( "histocvimse" , n , "n" , 2 , 1 )
-    // 
-    // Proceed...
+    arguments
+        x {mustBeA(x, "double"), mustBeVector}
+        n {mustBeA(n, "double"), mustBeVector, mustBeGreaterThanOrEqual(n, 1)}
+    end
 
-    function jhat=histo_cvmsesingle(n)
+    function jhat=histo_cvmsesingle(x, n)
         if (n==1) then
             jhat=%inf
             return
@@ -103,6 +91,6 @@ function jhat=histocvimse(x,n)
     jhat=zeros(n)
     bins=size(n,"*")
     for i=1:size(n,"*")
-        jhat(i)=histo_cvmsesingle(n(i))
+        jhat(i)=histo_cvmsesingle(x, n(i))
     end
 endfunction

@@ -8,7 +8,7 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-function R=corrcoef(varargin)
+function R=corrcoef(x, y)
     // Correlation coefficient
     //
     // Calling Sequence
@@ -107,32 +107,21 @@ function R=corrcoef(varargin)
     // [2] http://en.wikipedia.org/wiki/Correlation_and_dependence
     // [3] Pearson product-moment correlation coefficient, http://en.wikipedia.org/wiki/Pearson_product-moment_correlation_coefficient
 
-    [lhs, rhs] = argn();
-    apifun_checkrhs ( "corrcoef" , rhs , 1 : 2 )
-    apifun_checklhs ( "corrcoef" , lhs , 0:1 )
-    //
-    x=varargin(1)
-    y=apifun_argindefault(varargin,2,[])
-    //
-    // Check input arguments
-    //
-    // Check type
-    apifun_checktype ( "corrcoef" , x ,   "x" ,  1 , "constant" )
-    if (y<>[]) then
-        apifun_checktype ( "corrcoef" , y ,   "y" ,  2 , "constant" )
+    arguments
+        x {mustBeA(x, "double")}
+        y {mustBeA(y, "double")} = []
     end
-    //
-    // Check size
+
     if (y<>[]) then
-        apifun_checkvector ( "corrcoef" , x , "x" , 1 , size(x,"*") )
-        apifun_checkdims ( "corrcoef" , y ,    "y" ,    2 , size(x) )
-        apifun_checkvector ( "corrcoef" , y , "y" , 1 , size(y,"*") )
+        if ~isvector(x) then
+            error(msprintf(_("%: Wrong size for input argument #%d: A vector expected.\n"), "corrcoef", 1));
+        end
+        if or(size(x) <> size(y)) then
+            error(msprintf(_("%: Wrong size for input argument #%d: Must be of the same dimensions of #%d.\n"), "corrcoef", 2, 1));
+        end
     end
-    //
-    // Check content
-    // Nothing to check
-    //
-    if (rhs==1) then
+    
+    if (nargin==1) then
         C=cov(x);
         D=sqrt(diag(C)*diag(C)');
         R=C./D
@@ -146,4 +135,3 @@ function R=corrcoef(varargin)
         R = x'*y / sx / sy
     end
 endfunction
-

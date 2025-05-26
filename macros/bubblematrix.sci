@@ -6,7 +6,7 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-function bubblematrix(varargin)
+function bubblematrix(X, Y, Z, fill, maxR, scale)
     // Plot a bubble chart
     //
     // Calling Sequence
@@ -130,41 +130,36 @@ function bubblematrix(varargin)
     // [1] Categorical Data, Michelle Lacey, Yale University, Department of Statistics, http://www.stat.yale.edu/Courses/1997-98/101/catdat.htm
     // 
 
-    [lhs,rhs]=argn()
-    apifun_checkrhs ( "bubblematrix" , rhs , 3 : 6 )
-    apifun_checklhs ( "bubblematrix" , lhs , 0 : 1 )
-    //
-    X = varargin ( 1 )
-    Y = varargin ( 2 )
-    Z = varargin ( 3 )
+    arguments
+        X {mustBeA(X, "double"), mustBeVector}
+        Y {mustBeA(Y, "double"), mustBeVector}
+        Z {mustBeA(Z, "double"), mustBeNonnegative}
+        fill {mustBeA(fill, "double")} = 4
+        maxR (1,1) {mustBeA(maxR, "double")} = 1
+        scale (1,1){mustBeA(scale, "boolean")} = %t
+    end
+
+    
     nx=size(Z,"r")
     ny=size(Z,"c")
-    fill = apifun_argindefault(varargin,4,4)
-    maxR = apifun_argindefault(varargin,5,1)
-    scale = apifun_argindefault(varargin,6,%t)
-    //
-    // Check Type
-    apifun_checktype ( "bubblematrix" , X , "X" , 1 , "constant" )
-    apifun_checktype ( "bubblematrix" , Y , "Y" , 2 , "constant" )
-    apifun_checktype ( "bubblematrix" , Z , "Z" , 3 , "constant" )
-    apifun_checktype ( "bubblematrix" , fill , "fill" , 4 , "constant" )
-    apifun_checktype ( "bubblematrix" , maxR , "maxR" , 5 , "constant" )
-    apifun_checktype ( "bubblematrix" , scale , "scale" , 6 , "boolean" )
-    //
-    // Check Size
-    apifun_checkvector ( "bubblematrix" , X , "X" , 1 , nx )
-    apifun_checkvector ( "bubblematrix" , Y , "Y" , 2 , ny )
-    apifun_checkdims ( "bubblechart" , Z , "Z" , 3 , [nx ny] )
-    if (size(fill,"*")<>1) then
-        apifun_checkvector ( "bubblematrix" , fill , "fill" , 4 , nx*ny )
+
+    if size(X, "*") <> nx then
+        error(msprintf(_("%s: Wrong size for input argument #%d: a vector of size %d expected.\n"), "bubblematrix", 1, nx))
     end
-    apifun_checkscalar ( "bubblematrix" , maxR , "maxR" , 5 )
-    apifun_checkscalar ( "bubblematrix" , scale , "scale" , 6 )
-    //
-    // Check Content
-    apifun_checkgreq ( "bubblematrix" , Z , "Z" , 3 , 0 )
+
+    if size(Y, "*") <> ny then
+        error(msprintf(_("%s: Wrong size for input argument #%d: a vector of size %d expected.\n"), "bubblematrix", 2, ny))
+    end
+
+    if (size(fill,"*")<>1 & size(fill, "*") <> nx * ny) then
+        error(msprintf(_("%s: Wrong size for input argument #%d: a vector of size %d expected.\n"), "bubblematrix", 4, nx * ny))
+    end
+
     tiny=number_properties("tiny")
-    apifun_checkgreq ( "bubblematrix" , maxR , "maxR" , 5 , tiny )
+    if maxR < tiny then
+        error(msprintf(_("%s: Wrong value for input argument #%d: Must be greater or equal to %d.\n"), "bubblematrix", 1, tiny));
+    end
+
     //
     X=X(:)
     Y=Y(:)

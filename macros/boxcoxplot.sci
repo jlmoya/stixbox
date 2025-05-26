@@ -6,7 +6,7 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-function boxcoxplot(varargin)
+function boxcoxplot(data, nbpoints)
     // Box-Cox plot
     //
     // Calling Sequence
@@ -30,24 +30,10 @@ function boxcoxplot(varargin)
     // Authors
     // Copyright (C) 2016 - Michael Baudin
 
-    [lhs, rhs] = argn()
-    apifun_checkrhs ( "boxcoxplot" , rhs , 1:2 )
-    apifun_checklhs ( "boxcoxplot" , lhs , 0:1 )
-    //
-    data = varargin(1)
-    nbpoints=apifun_argindefault(varargin,2,100)
-    //
-    // Check Type
-    apifun_checktype ( "boxcoxplot" , data , "data" , 1 , "constant" )
-    apifun_checktype ( "boxcoxplot" , nbpoints , "nbpoints" , 2 , "constant" )
-    //
-    // Check Size
-    apifun_checkvector ( "boxcoxplot" , data , "data" , 1 )
-    apifun_checkscalar ( "boxcoxplot" , nbpoints , "nbpoints" , 2 )
-    //
-    // Check Content
-    apifun_checkgreq ( "boxcoxplot" , data , "data" , 1 , 0 )
-    apifun_checkgreq ( "boxcoxplot" , nbpoints , "nbpoints" , 2 , 1 )
+    arguments
+        data {mustBeA(data, "double"), mustBeVector, mustBeNonnegative}
+        nbpoints (1,1) {mustBeA(nbpoints, "double"), mustBeGreaterThanOrEqual(nbpoints, 1)} = 100
+    end
 
     lambda=linspace(-3,3,nbpoints)';
     for i=1:nbpoints

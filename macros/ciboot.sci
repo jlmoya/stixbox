@@ -8,7 +8,7 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-function [ci,y]=ciboot(varargin)
+function [ci,y]=ciboot(x, T, method, c, b)
     // Bootstrap confidence intervals
     //  
     // Calling Sequence
@@ -122,36 +122,26 @@ function [ci,y]=ciboot(varargin)
     // Copyright (C) 2010 - DIGITEO - Michael Baudin
     // Copyright (C) 1993 - 1995 - Anders Holtsberg
 
-    [lhs,rhs] = argn();
-    apifun_checkrhs("ciboot",rhs,2:5);
-    apifun_checklhs("ciboot",lhs,0:2);
-    //
-    x=varargin(1)
-    T=varargin(2)
-    method=apifun_argindefault(varargin,3,5)
-    c=apifun_argindefault(varargin,4,0.9)
-    b=apifun_argindefault(varargin,5,200)
-    //
-    // Check type
-    apifun_checktype("ciboot",x,"x",1,"constant");
-    apifun_checktype("ciboot",T,"T",2,["function","list"]);
-    apifun_checktype("ciboot",method,"method",3,"constant");
-    apifun_checktype("ciboot",c,"c",4,"constant");
-    apifun_checktype("ciboot",b,"b",5,"constant");
-    //
-    // Check size
-    apifun_checkscalar("ciboot",method,"method",3);
-    apifun_checkscalar("ciboot",c,"c",4);
-    apifun_checkscalar("ciboot",b,"b",5);
-    //
-    // Check content
-    if (typeof(T)=="list") then
-        apifun_checktype("ciboot",T(1),"T(1)",2,"function");
+    arguments
+        x {mustBeA(x, "double")}
+        T {mustBeA(T, ["function", "list"])}
+        method {mustBeA(method, "double"), mustBeScalarOrEmpty, mustBeMember(method, {[],1,2,3,4,5,6})} = []
+        c {mustBeA(c, "double"), mustBeScalarOrEmpty, mustBeInRange(c, 0, 1)} = 0.9
+        b {mustBeA(b, "double"), mustBeScalarOrEmpty, mustBeInteger, mustBeGreaterThanOrEqual(b, 1)} = 200
     end
-    apifun_checkoption("ciboot",method,"method",3,1:6);
-    apifun_checkrange("ciboot",c,"c",4,0,1);
-    apifun_checkgreq("ciboot",b,"b",5,1);
-    apifun_checkflint("ciboot",b,"b",5);
+
+    if (typeof(T)=="list" & and(typeof(T(1)) ~= ["function", "fptr"])) then
+        error(msprintf(_("%s: Wrong type for input argument %s: a function expected.\n"), "covjack", "T(1)"));
+    end
+
+    if method == [] then
+        method = 5;
+    end
+
+    if c == [] then
+        c = 0.9;
+    end
+
     //
     ci=[];
     y=[];

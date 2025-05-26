@@ -21,8 +21,8 @@ function [ci]=ciquant(x,p,C)
 //         that is P(q<LeftLimit) <= C/2 and similarly for the upper limit.
 // 
 //	  See also QUANTILE.
-[lhs,rhs]=argn(0); 
-if rhs <= 2 then C = 0.95 ; end 
+
+if nargin <= 2 then C = 0.95 ; end 
 if size(x,1)==1 then x = x'; end
 [n,m] = size(x);
 if min(m,n)==1 then x= gsort(x,'g','i'),else x=gsort(x,'r','i'),end

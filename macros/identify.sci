@@ -8,7 +8,7 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-function v=identify(varargin)
+function v=identify(x, y, plotsymbol, textvector)
     // Identify points on a plot with mouse clicks
     //  
     // Calling Sequence
@@ -82,30 +82,17 @@ function v=identify(varargin)
     // Copyright (C) 2010 - DIGITEO - Michael Baudin
     // Copyright (C) 1993 - 1995 - Anders Holtsberg
 
-    [lhs,rhs] = argn();
-    apifun_checkrhs("identify",rhs,2:4);
-    apifun_checklhs("identify",lhs,0:1);
-    //
-    x=varargin(1)
-    y=varargin(2)
-    n=size(x,"*")
-    plotsymbol = apifun_argindefault ( varargin , 3 , "*" )
-    textvector = apifun_argindefault ( varargin , 4 , 1:n )
-    //
-    // Check type
-    apifun_checktype("identify",x,"x",1,"constant");
-    apifun_checktype("identify",y,"y",2,"constant");
-    apifun_checktype("identify",plotsymbol,"plotsymbol",3,"string");
-    apifun_checktype("identify",textvector,"textvector",4,["constant" "string"]);
-    //
-    // Check size
-    apifun_checkvector("identify",x,"x",1,n);
-    apifun_checkvector("identify",y,"y",2,n);
-    //
-    // Check content
-    // Nothing to do
-    //
-    // Proceed...
+    arguments
+        x {mustBeA(x, "double")}
+        y {mustBeA(y, "double"), mustBeEqualDims(x, y)}
+        plotsymbol {mustBeA(plotsymbol, "string")} = "*"
+        textvector {mustBeA(textvector, ["double", "string"])} = []
+    end
+
+    if textvector == [] then
+        textvector = 1:size(x, "*");
+    end
+
     v=[];
     x=x(:)
     y=y(:)
@@ -115,8 +102,10 @@ function v=identify(varargin)
     cy = cov(y);
     v = [];
     B = 1;
+
+    fig = gcf();
     while B==1|B==4 then
-        xinfo(msprintf(gettext("%s : Click left to get a point, click middle to leave."),"identify"))
+        fig.info_message = msprintf(gettext("%s : Click left to get a point, click middle to leave."),"identify");
         [B,xc,yc]=xclick();
         B=B+1;
         if B==1|B==4 then
@@ -135,5 +124,5 @@ function v=identify(varargin)
             end
         end
     end
-    xinfo("")
+    fig.info_message = "";
 endfunction

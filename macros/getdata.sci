@@ -132,39 +132,37 @@ function [x,txt]=getdata(varargin)
     // Copyright (C) 2010 - DIGITEO - Michael Baudin
     // Copyright (C) 1993 - 1995 - Anders Holtsberg
 
-    [lhs, rhs] = argn()
-    apifun_checkrhs ( "getdata" , rhs , 0:1 )
-    apifun_checklhs ( "getdata" , lhs , 1:2 )
-    //
-    if ( rhs==0 ) then
-        //
-        imax=getdatanumber();
-        dd=[];
+    select nargin
+    case 0
+        imax = getdatanumber();
+        dd = [];
         for i = 1 : imax
-            [x,txt] = getdata(i);
-            txt_title=txt(1);
-            dd(i)=msprintf("%d %s\n",i,txt_title);
+            [x, txt] = getdata(i);
+            txt_title = txt(1);
+            dd(i) = msprintf("%d %s\n", i, txt_title);
         end
-        i=x_choose(dd,"DATASETS Famous datasets");
+        i = x_choose(dd, "DATASETS Famous datasets");
         if (i == 0) then
             x = []
             txt = ""
             return
         end
+    else
+        i = varargin(1)
+        %getdata(i)
+        execstr("[x,txt]=datas"+string(i)+"()")
+        if ( nargout == 1 ) then 
+            messagebox(txt)
+        end
+    end
+endfunction
+
+function %getdata(i)
+    arguments
+        i {mustBeA(i, "double"), mustBeScalar, mustBeInteger, mustBeGreaterThanOrEqual(i, 1)}
     end
     imax=getdatanumber();
-    // Get dataset indice
-    i = varargin(1)
-    // Check type
-    apifun_checktype("getdata",i,"i",1,"constant");
-    // Check size
-    apifun_checkscalar("getdata",i,"i",1);
-    // Check content
-    apifun_checkflint("getdata",i,"i",1);
-    apifun_checkrange ( "getdata" , i , "i" , 1 , 1 , imax )
-    //
-    execstr("[x,txt]=datas"+string(i)+"()")
-    if ( lhs==1 ) then 
-        messagebox(txt)
+    if i > imax then
+        error(msprintf(_("%s: Wrong value for input argument #%d: Must be lower or equal to %d.\n"), "getdata", 1, imax))
     end
 endfunction

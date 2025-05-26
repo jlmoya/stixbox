@@ -8,7 +8,7 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-function [B,bint,r,rint,stats,fullstats] = regress(varargin)
+function [B,bint,r,rint,stats,fullstats] = regress(y, X, level)
     // Multiple linear regression
     //
     // Calling Sequence
@@ -243,9 +243,9 @@ function [B,bint,r,rint,stats,fullstats] = regress(varargin)
     // [data,txt] = getdata(24);
     // Y=data(:,1);
     // X=data(:,2:7);
-    // [B,bint,r,rint,stats,fullstats] = regress(y,X)
+    // [B,bint,r,rint,stats,fullstats] = regress(Y,X)
     // // Print an analysis of variance table
-    // regresprint(fullstats)
+    // regressprint(fullstats)
     //
     // // Create an example with known coefficients
     // // The number of observations
@@ -316,28 +316,19 @@ function [B,bint,r,rint,stats,fullstats] = regress(varargin)
     // [3] Octave's regress, William Poetra Yoga Hadisoeseno
     // [4] http://www.itl.nist.gov/div898/strd/lls/data/LINKS/DATA/Longley.dat
 
-    // Check number of input arguments
-    [lhs,rhs] = argn();
-    apifun_checkrhs("regress",rhs,2:3);
-    apifun_checklhs("regress",lhs,1:6);
-    //
-    y = varargin(1)
-    X = varargin(2)
-    level = apifun_argindefault ( varargin , 3 , 1.-0.95 )
-    //
-    // Check type
-    apifun_checktype("regress",X,"X",1,"constant");
-    apifun_checktype("regress",y,"y",2,"constant");
-    apifun_checktype("regress",level,"level",3,"constant");
-    //
+    arguments
+        y {mustBeA(y, "double"), mustBeVector}
+        X {mustBeA(X, "double")}
+        level (1,1) {mustBeA(level, "double"), mustBeInRange(level, 0, 0.5)} = 1.-0.95
+    end
+
     // Check size
     [m,n] = size(X)
     n = n - 1
-    apifun_checkdims("regress",y,"y",2,[m 1]);
-    apifun_checkscalar("regress",level,"level",3);
-    //
-    // Check content
-    apifun_checkrange("regress",level,"level",3,0,0.5);
+    if or(size(y) <> [m 1]) then
+        error(msprintf(_("%s: Wrong size for input argument #%d: A vector of size %d x 1 expected.\n"), "regress", 1, m));
+    end
+
     //
     // Proceed...
     // Workaround for the lack of accuracy of backslash

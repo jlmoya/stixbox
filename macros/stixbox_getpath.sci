@@ -20,10 +20,6 @@ function path = stixbox_getpath (  )
     //
     // Authors
     //   Copyright (C) 2014 - Michael Baudin
-
-    [lhs, rhs] = argn()
-    apifun_checkrhs ( "stixbox_getpath" , rhs , 0 )
-    apifun_checklhs ( "stixbox_getpath" , lhs , 1 )
     
     path = get_function_path("stixbox_getpath")
     path = fullpath(fullfile(fileparts(path),".."))

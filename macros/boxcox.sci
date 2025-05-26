@@ -6,7 +6,7 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-function varargout = boxcox(varargin)
+function varargout = boxcox(data, lambda)
     // Box-Cox transformation
     //
     // Calling Sequence
@@ -95,31 +95,17 @@ function varargout = boxcox(varargin)
     // http://www.stat.missouri.edu/~amicheas/stat7110/boxcox.html
     // http://robjhyndman.com/talks/RevolutionR/7-Transformations.pdf
 
-    [lhs, rhs] = argn()
-    apifun_checkrhs ( "boxcox" , rhs , 1:2 )
-
-    //
-    data = varargin ( 1 )
-    if (rhs==1) then
-        lambda = boxcoxestimate(data)
-        apifun_checklhs ( "boxcox" , lhs , 2 )
-    else
-        lambda = varargin(2)
-        apifun_checklhs ( "boxcox" , lhs , 1 )
+    arguments
+        data {mustBeA(data, "double"), mustBeVector}
+        lambda (1,1) {mustBeA(lambda, "double")} = boxcoxestimate(data)
     end
-    //
-    // Check Type
-    apifun_checktype ( "boxcox" , data , "data" , 1 , "constant" )
-    apifun_checktype ( "boxcox" , lambda , "lambda" , 2 , "constant" )
-    //
-    // Check Size
-    apifun_checkvector ( "boxcox" , data , "data" , 1 )
-    apifun_checkscalar( "boxcox" , lambda , "lambda" , 2 )
-    //
+
     // Check Content
     tiniest=number_properties("tiniest")
-    apifun_checkgreq ( "boxcox" , data , "data" , 1 , tiniest )
-    //
+    if data < tiniest then
+        error(msprintf(_("%s: Wrong value for input argument #%d: Must be greater or equal to %d.\n"), "boxcox", 1, tiniest));
+    end
+
     if (lambda==0.) then
         transdat=log(data)
     else
@@ -127,7 +113,7 @@ function varargout = boxcox(varargin)
     end
     //
     varargout(1)=transdat
-    if (rhs==1) then
+    if (nargin == 1) then
         varargout(2)=lambda
     end
 endfunction

@@ -51,13 +51,13 @@ bubblechart(data,legen,2)
 //
 // Different colors, with datatips
 h=scf();
-h.color_map = rainbowcolormap(10);
+h.color_map = rainbow(10);
 xtitle("","Life Expectancy", "Fertility Rate")
 bubblechart(data,legen,1:10)
 //
 // With a separate legend
 h=scf();
-h.color_map = rainbowcolormap(10);
+h.color_map = rainbow(10);
 xtitle("","Life Expectancy", "Fertility Rate")
 bubblechart(data)
 legend(legen,"in_upper_right");
@@ -68,7 +68,7 @@ xtitle("","Life Expectancy", "Fertility Rate")
 // 1 = CAN, USA (North America)
 // 2 = Europe (DEU, DNK, GBR, RUS)
 // 3 = Arab/Persian/Hebrew (EGY,IRN,IRQ,ISR)
-h.color_map = rainbowcolormap(3);
+h.color_map = rainbow(3);
 fill=[
 1
 2
@@ -86,7 +86,7 @@ bubblechart(data,legen,fill)
 // Without contours on the bubbles
 h=scf();
 xtitle("","Life Expectancy", "Fertility Rate")
-h.color_map = rainbowcolormap(3);
+h.color_map = rainbow(3);
 bubblechart(data,legen,-fill)
 
 // Reference : [3]
@@ -98,7 +98,7 @@ data =[
 h=scf();
 xtitle("Industry Market Share Study","Number of products",...
 "Sales");
-h.color_map = rainbowcolormap(3);
+h.color_map = rainbow(3);
 legen=string(1:3);
 bubblechart(data,legen)
 
@@ -122,14 +122,14 @@ legen=[
 h=scf();
 xtitle("Salary Study","Years with Firm",...
 "% Salary Increase");
-h.color_map = rainbowcolormap(6);
+h.color_map = rainbow(6);
 bubblechart(data,legen)
 //
 // With a separate legend
 h=scf();
 xtitle("Salary Study","Years with Firm",...
 "% Salary Increase");
-h.color_map = rainbowcolormap(6);
+h.color_map = rainbow(6);
 bubblechart(data)
 legend(legen,"in_upper_left");
 
@@ -169,7 +169,7 @@ h=scf();
 xtitle("Area of bubble : Number of Students Fall 2011",..
 "Undergraduate tuition ($$Thousands)",..
 "2011 endowment funds ($ Billions)")
-h.color_map = rainbowcolormap(10);
+h.color_map = rainbow(10);
 tags=string((1:10)');
 bubblechart(data,tags,[],4)
 legend(tags+":"+legen,"in_upper_left");

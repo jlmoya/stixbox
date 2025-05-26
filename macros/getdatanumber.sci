@@ -25,9 +25,9 @@ function imax=getdatanumber()
     // Copyright (C) 2016 - Michael Baudin
     //
 
-    [lhs, rhs] = argn()
-    apifun_checkrhs ( "getdatanumber" , rhs , 0 )
-    apifun_checklhs ( "getdatanumber" , lhs , 0:1 )
-    //
+    if nargin <> 0 then
+        error(msprintf(_("%s: Wrong number of input argument: %d expected.\n"), "getdatanumber", 0));
+    end
+
     imax=24
 endfunction

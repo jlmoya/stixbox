@@ -6,7 +6,7 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-function [lambdaopt,loglikeopt] = boxcoxestimate(varargin)
+function [lambdaopt,loglikeopt] = boxcoxestimate(data, lambda0)
     // Search optimal lambda
     //
     // Calling Sequence
@@ -34,24 +34,11 @@ function [lambdaopt,loglikeopt] = boxcoxestimate(varargin)
     // Authors
     // Copyright (C) 2016 - Michael Baudin
 
-    [lhs,rhs]=argn()
-    apifun_checkrhs ( "boxcoxestimate" , rhs , 1:2 )
-    apifun_checklhs ( "boxcoxestimate" , lhs , 0:6 )
-    //
-    data=varargin(1)
-    lambda0=apifun_argindefault(varargin,2,0.)
-    //
-    // Check Type
-    apifun_checktype ( "boxcoxestimate" , data , "data" , 1 , "constant" )
-    apifun_checktype ( "boxcoxestimate" , lambda0 , "lambda0" , 2 , "constant" )
-    //
-    // Check Size
-    apifun_checkvector ( "boxcoxestimate" , data , "data" , 1 )
-    apifun_checkscalar ( "boxcoxestimate" , lambda0 , "lambda0" , 1 )
-    //
-    // Check Content
-    apifun_checkgreq ( "boxcoxplot" , data , "data" , 1 , 0 )
-    //
+    arguments
+        data {mustBeA(data, "double"), mustBeVector, mustBeNonnegative}
+        lambda0 (1,1) {mustBeA(lambda0, "double")}= 0
+    end
+
     function boxcoxll=internalboxcoxloglike(lambda, data)
         // Reverse the arguments with respect to boxcoxloglikelihood
         // and add a minus sign 

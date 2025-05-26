@@ -192,23 +192,53 @@ function boxplot(varargin)
     //
     // Bibliography
     // http://en.wikipedia.org/wiki/Box_plot
-    [lhs,rhs] = argn();
-    apifun_checkrhs("boxplot",rhs,1:6);
-    apifun_checklhs("boxplot",lhs,0:1);
-    //
-    X=varargin(1)
-    apifun_checktype("boxplot",X,"X",1,["constant","list"]);
-    //
-    // Get n, get the labels
-    if (modulo(rhs,2)==1) then
-        // boxplot(X,[option pairs])
-        startpairs=2 
-        X_ONLY=%t
+    plotstyle = "traditional";
+    whisker = 1.5;
+    symbol = "r+";
+    orientation = "vertical";
+    G = "";
+    X_ONLY = %f;
+    rhs = nargin;
+
+    if rhs == 0 then
+        error(msprintf(_("%s: Wrong number of input argument: At least %d expected.\n"), "boxplot", 1));
+    end
+
+    if rhs == 1 then
+        X = varargin(1);
+        X_ONLY = %t;
+    elseif rhs == 2 then
+        X = varargin(1)
+        G = varargin(2)
     else
-        // boxplot(X,G,[option pairs])
-        startpairs=3 
-        X_ONLY=%f
-    end    
+        X = varargin(1);
+        startpairs = 3;
+        if modulo(rhs, 2) == 1 then
+            // boxplot(X,[option pairs])
+            startpairs = 2 
+            X_ONLY = %t
+        else
+            G = varargin(2)
+        end
+
+        for i = startpairs:2:rhs
+            option = varargin(i);
+            select option
+            case "plotstyle"
+                plotstyle = varargin(i+1);
+            case "whisker"
+                whisker = varargin(i+1);
+            case "symbol"
+                symbol = varargin(i+1);
+            case "orientation"
+                orientation = varargin(i+1);
+            else
+                error(msprintf(_("%s: Wrong value for input argument #%d: %s expected.\n"), "boxplot", i, sci2exp(["plotstyle", "whisker", "symbol", "orientation"])));
+            end
+        end
+    end
+    %boxplot(X, G, plotstyle, whisker, symbol, orientation)
+    
 
     if (X_ONLY) then
         // boxplot(X)
@@ -220,44 +250,10 @@ function boxplot(varargin)
         datalabels=string(1:n)
     else
         // boxplot(X,G)
-        G=varargin(2)
-        apifun_checktype("boxplot",G,"G",2,"string");
         datalabels=unique(G)
         n=size(datalabels,"*")
     end
-    //
-    // 1. Set the defaults
-    default=struct(..
-    "plotstyle","traditional", ..
-    "whisker",1.5,..
-    "symbol","r+",..
-    "orientation","vertical")
-    //
-    // 2. Manage (key,value) pairs    
-    options=apifun_keyvaluepairs (default,varargin(startpairs:$))
-    //
-    // 3. Get parameters
-    plotstyle = options.plotstyle
-    whisker = options.whisker
-    symbol = options.symbol
-    orientation = options.orientation
-    //
 
-    // Check options
-    apifun_checktype("boxplot",plotstyle,"plotstyle",startpairs,"string");
-    apifun_checktype("boxplot",whisker,"whisker",startpairs,"constant");
-    apifun_checktype("boxplot",symbol,"symbol",startpairs,"string");
-    apifun_checktype("boxplot",orientation,"orientation",startpairs,"string");
-    //
-    apifun_checkscalar("boxplot",plotstyle,"plotstyle",startpairs)
-    apifun_checkscalar("boxplot",whisker,"whisker",startpairs)
-    apifun_checkscalar("boxplot",symbol,"symbol",startpairs)
-    apifun_checkscalar("boxplot",orientation,"orientation",startpairs)
-    //
-    apifun_checkoption("boxplot",plotstyle,"plotstyle",startpairs,["traditional","compact"])
-    tiny=number_properties("tiny")
-    apifun_checkgreq("boxplot",whisker,"whisker",startpairs,tiny)
-    apifun_checkoption("boxplot",orientation,"orientation",startpairs,["vertical","horizontal"])
     //
     // Draw boxes
     xmin=%inf // Min. of all samples
@@ -289,6 +285,23 @@ function boxplot(varargin)
         a.data_bounds(1,1)=xmin
         a.box="off"
     end
+endfunction
+
+function %boxplot(X, G, plotstyle, whisker, symbol, orientation)
+    arguments
+        X {mustBeA(X, ["double", "list"])}
+        G {mustBeA(G, "string")}
+        plotstyle (1,1) {mustBeA(plotstyle, "string"), mustBeMember(plotstyle, ["traditional","compact"])}
+        whisker (1,1) {mustBeA(whisker, "double")}
+        symbol (1,1) {mustBeA(symbol, "string")}
+        orientation (1,1) {mustBeA(orientation, "string"), mustBeMember(orientation, ["vertical","horizontal"])}
+    end
+
+    tiny=number_properties("tiny")
+    if whisker < tiny then
+        error(msprintf(_("%s: Wrong value for input argument ""%s"": Must be greater or equal to %d.\n"), "boxplot", "whisker", tiny));
+    end
+
 endfunction
 
 function minbound=boxplot_data(i,x,plotstyle,whisker,symbol,orientation)

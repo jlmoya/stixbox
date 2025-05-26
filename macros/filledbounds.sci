@@ -65,39 +65,44 @@ function filledbounds(varargin)
     // Authors
     // Copyright (C) 2014 - Michael Baudin
 
-    [lhs,rhs] = argn();
-    apifun_checkrhs("filledbounds",rhs,[2,4,6]);
-    apifun_checklhs("filledbounds",lhs,0:1);
-    //
-    x=varargin(1)
-    bounds=varargin(2)
-    //
-    // 1. Set the defaults
-    default=struct(..
-    "foreground",color("gray50"), ..
-    "background",color("gray75"))
-    //
-    // 2. Manage (key,value) pairs
-    options=apifun_keyvaluepairs (default,varargin(3:$))
-    //
-    // 3. Get parameters
-    foreground = options.foreground
-    background = options.background
-    //
-    //
-    // Check type
-    apifun_checktype("filledbounds",x,"x",1,"constant");
-    apifun_checktype("filledbounds",bounds,"bounds",2,"constant");
-    //
-    // Check size
-    apifun_checkvector("filledbounds",x,"x",1);
-    n=size(x,"*")
-    apifun_checkdims("filledbounds",bounds,"bounds",2,[n,2]);
-    apifun_checkscalar("filledbounds",foreground,"foreground",3);
-    apifun_checkscalar("filledbounds",background,"background",3);
-    //
-    // Get content : nothing to do
-    //
+    rhs = nargin;
+    if rhs <> [2 4 6] then
+        error(msprintf(_("%s: Wrong number of input argument: %d, %d or %d expected.\n"), "filledbounds", 2, 4, 6));
+    end
+
+    foreground = color("gray50");
+    background = color("gray75");
+
+    for i = 3:2:rhs
+        option = varargin(i);
+        select option
+        case "foreground"
+            foreground = varargin(i+1);
+        case "background"
+            background = varargin(i+1);
+        else
+            error(msprintf(_("%s: Wrong value for input argument #%d: %s expected.\n"), "boxplot", i, sci2exp(["foreground", "background"])));
+        end
+    end
+
+    %filledbounds(x, bounds, foreground, background)
+
+endfunction
+
+function %filledbounds(x, bounds, foreground, background)
+
+    arguments
+        x {mustBeA(x, "double")}
+        bounds {mustBeA(bounds, "double")}
+        foreground (1,1)
+        background (1,1)
+    end
+
+    n=size(x,"*");
+    if or(size(bounds) <> [n 2]) then
+        error(msprintf(_("%s: Wrong size for input argument #%d: Must be of size %d x 2.\n"), "filledbounds", 2, n))
+    end
+
     lowerbound=bounds(:,1)
     upperbound=bounds(:,2)
     xfpoly([x,x($:-1:1)],[lowerbound,upperbound($:-1:1)]); 

@@ -103,8 +103,6 @@ function qqplot(x,y,ps)
     // Copyright (C) 2010 - DIGITEO - Michael Baudin
     // Copyright (C) 1993 - 1995 - Anders Holtsberg
 
-    [nargout,nargin] = argn(0)
-
     if nargin<3 then
         ps = '*';
     end

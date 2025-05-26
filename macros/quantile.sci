@@ -72,7 +72,6 @@ function q=quantile(x,p,method)
     // Copyright (C) 1998 - 2000 - Mathematique Universite de Paris-Sud - Jean Coursol
     //
     q=[];
-    [nargout,nargin] = argn(0)
 
     if nargin<3 then
         method = 1;

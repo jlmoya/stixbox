@@ -8,7 +8,7 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-function plotsym(varargin)
+function plotsym(x, y, symbol, symboltable, colortable, symsize)
     // Plot with symbols
     //  
     // Calling Sequence
@@ -144,53 +144,50 @@ function plotsym(varargin)
     // Copyright (C) 2010 - DIGITEO - Michael Baudin
     // Copyright (C) 1993 - 1995 - Anders Holtsberg
 
-    [lhs,rhs]=argn()
-    apifun_checkrhs ( "plotsym" , rhs , 2:7 )
-    apifun_checklhs ( "plotsym" , lhs , 0:1 )
-    //
-    // Manage the arguments
-    // Set symboltable, colortable, symbol, clr, symsize
-    x=varargin(1)
-    y=varargin(2)
-    n =size(x,"*");
-    symbol=apifun_argindefault(varargin,3,ones(n,1))
-    symboltable=apifun_argindefault(varargin,4,"stcidlr")
-    colortable=apifun_argindefault(varargin,5,"rbgcmywk")
-    symsize=apifun_argindefault(varargin,6,ones(n,1))
-    //
-    // Check Type
-    apifun_checktype ( "plotsym" , x , "x" , 1 , "constant" )
-    apifun_checktype ( "plotsym" , y , "y" , 2 , "constant" )
-    apifun_checktype ( "plotsym" , symbol , "symbol" , 3 , "constant" )
-    apifun_checktype ( "plotsym" , symboltable , "symboltable" , 4 , "string" )
-    apifun_checktype ( "plotsym" , colortable , "colortable" , 5 , "string" )
-    apifun_checktype ( "plotsym" , symsize , "symsize" , 6 , "constant" )
-    //
+    arguments
+        x {mustBeA(x, "double")}
+        y {mustBeA(y, "double"), mustBeEqualDims(x, y)}
+        symbol {mustBeA(symbol, "double"), mustBeVector, mustBeInteger, mustBeGreaterThanOrEqual(symbol, 1)} = ones(size(x, "*"), 1)
+        symboltable {mustBeA(symboltable, ["string", "empty"])} = "stcidlr"
+        colortable {mustBeA(colortable, ["string", "empty"])} = "rbgcmywk"
+        symsize {mustBeA(symsize, "double")} = ones(size(x, "*"), 1)
+    end
+
+    if symboltable == [] then
+        symboltable = "stcidlr";
+    end
+    if colortable == [] then
+        colortable = "rbgcmywk";
+    end
+
+    n = size(x, "*");
     // Check Size
-    apifun_checkdims( "plotsym" , x , "x" , 1 , [n 1])
-    apifun_checkdims( "plotsym" , y , "y" , 2 , [n 1])
-    if (size(symbol,"*")<>1) then
+    if (size(symbol,"*") <> 1 & or(size(symbol) <> [n, 1])) then
         // symbol is either scalar or n-by-1
-        apifun_checkdims ( "plotsym" , symbol , "symbol" , 3, [n 1] )
+        error(msprintf(_("%s: Wrong size for input argument #%d: A scalar or a vector of size [%d, %d] expected.\n"), "plotsym", 3, n, 1));
     end
     nunique=size(unique(symbol),"*")
     if (length(symboltable)<nunique) then
         error(msprintf(gettext("%s: Not enough symbols in symboltable."),"plotsym"))
     end
-    if (size(symsize,"*")<>1) then
-        apifun_checkdims ( "plotsym" , symsize , "symsize" , 6, [n 1] )
+    if (size(symsize,"*")<>1 & or(size(symsize) <> [n, 1]))  then
+        error(msprintf(_("%s: Wrong size for input argument #%d: A scalar or a vector of size [%d, %d] expected.\n"), "plotsym", 6, n, 1));
     end
     //
     // Check content
-    apifun_checkrange ( "plotsym" , symbol , "symbol" , 3 , 1,n)
-    apifun_checkflint ( "plotsym" , symbol , "symbol" , 3 )
+    if or(symbol > n) then
+        error(msprintf(_("%s: Wrong value for input argument #%d: Must be lower or equal to %d.\n"), "plotsym", 3, n));
+    end
+
     tiny=number_properties("tiny")
-    apifun_checkgreq ( "plotsym" , symsize , "symsize" , 6 , tiny)
+    if or(symsize < tiny) then
+        error(msprintf(_("%s: Wrong value for input argument #%d: Must be greater or equal to %d.\n"), "plotsym", 6, tiny));
+    end
+
     //
     // Extend the symbol table if required
     if (size(symbol,"*")==1) then
-        v=size(x)
-        symbol=apifun_expandfromsize(1,symbol,v)
+        symbol= symbol * ones(x);
     end
     //
     // If clr is undefined

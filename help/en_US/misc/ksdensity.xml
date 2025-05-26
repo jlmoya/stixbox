@@ -122,7 +122,7 @@ is provided in the help of ksdensity_kernel.
 X=distfun_normrnd(0,1,1000,1);
 [f,xi,width]=ksdensity(X);
 scf();
-histo(X,[],%t);
+histo(X, "Normalization", "pdf");
 plot(xi,f,"r-");
 xtitle("Kernel density estimate","X","Density");
 legend(["Data","PDF estimate"]);
@@ -131,14 +131,14 @@ legend(["Data","PDF estimate"]);
 X=distfun_normrnd(0,1,1000,1);
 [f,xi,width]=ksdensity(X,"width",0.5);
 scf();
-histo(X,[],%t);
+histo(X,"Normalization", "pdf");
 plot(xi,f,"r-");
 
 // Set the number of points
 X=distfun_normrnd(0,1,1000,1);
 [f,xi,width]=ksdensity(X,"npoints",500);
 scf();
-histo(X,[],%t);
+histo(X,"Normalization", "pdf");
 plot(xi,f,"r-");
 
 // Set the kernel
@@ -146,28 +146,28 @@ scf();
 X=distfun_normrnd(0,1,1000,1);
 //
 subplot(2,2,1);
-histo(X,[],%t);
+histo(X,"Normalization", "pdf");
 [f,xi,width]=ksdensity(X,"kernel","normal");
 plot(xi,f,"r-");
 xtitle("Gaussian Density Estimate","X","Density")
 legend(["Data","PDF estimate"]);
 //
 subplot(2,2,2);
-histo(X,[],%t);
+histo(X,"Normalization", "pdf");
 [f,xi,width]=ksdensity(X,"kernel","epanechnikov");
 plot(xi,f,"r-");
 xtitle("Epanechnikov Density Estimate","X","Density")
 legend(["Data","PDF estimate"]);
 //
 subplot(2,2,3);
-histo(X,[],%t);
+histo(X,"Normalization", "pdf");
 [f,xi,width]=ksdensity(X,"kernel","biweight");
 plot(xi,f,"r-");
 xtitle("Biweight Density Estimate","X","Density")
 legend(["Data","PDF estimate"]);
 //
 subplot(2,2,4);
-histo(X,[],%t);
+histo(X,"Normalization", "pdf");
 [f,xi,width]=ksdensity(X,"kernel","triangle");
 plot(xi,f,"r-");
 xtitle("Triangular Density Estimate","X","Density")
@@ -179,25 +179,25 @@ scf();
 //
 [f,xi,width]=ksdensity(X,"width",0.1);
 subplot(2,2,1)
-histo(X,[],%t);
+histo(X,"Normalization", "pdf");
 plot(xi,f,"r-");
 xtitle("width=0.1")
 //
 [f,xi,width]=ksdensity(X,"width",0.25);
 subplot(2,2,2)
-histo(X,[],%t);
+histo(X,"Normalization", "pdf");
 plot(xi,f,"r-");
 xtitle("width=0.25")
 //
 [f,xi,width]=ksdensity(X,"width",0.5);
 subplot(2,2,3)
-histo(X,[],%t);
+histo(X,"Normalization", "pdf");
 plot(xi,f,"r-");
 xtitle("width=0.5")
 //
 [f,xi,width]=ksdensity(X,"width",1.);
 subplot(2,2,4)
-histo(X,[],%t);
+histo(X,"Normalization", "pdf");
 plot(xi,f,"r-");
 xtitle("width=1.")
 

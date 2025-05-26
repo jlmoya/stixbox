@@ -8,7 +8,7 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-function stairs(varargin)
+function stairs(x, y)
     // Stairstep graph
     //
     // Calling Sequence
@@ -73,13 +73,9 @@ function stairs(varargin)
     // Copyright (C) 2010 - DIGITEO - Michael Baudin
     // Copyright (C) 2006 - INRIA - Serge Steer
     //
-
-    [lhs,rhs]=argn()
-    apifun_checkrhs ( "stairs" , rhs , 1:2 )
-    apifun_checklhs ( "stairs" , lhs , 0:1 )
     //
-    if (rhs==1) then
-        y=varargin(1)
+    if (nargin==1) then
+        y=x;
         if ((size(y,"r")==1)|(size(y,"c")==1)) then
             // y is a (row or column)vector
             // Make it column
@@ -92,8 +88,6 @@ function stairs(varargin)
             x=(1:n)'
         end
     else
-        x = varargin ( 1 )
-        y = varargin ( 2 )
         x=x(:)
     end
     //

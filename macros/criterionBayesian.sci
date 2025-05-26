@@ -65,25 +65,12 @@ function c = criterionBayesian(n,logL,m)
     // Copyright (C) 2017 - Michael Baudin
 
     // Check number of input arguments
-    [lhs,rhs] = argn();
-    apifun_checkrhs("criterionBayesian",rhs,3:3);
-    apifun_checklhs("criterionBayesian",lhs,1:1);
-    //
-    // Check type
-    apifun_checktype("criterionBayesian",n,"n",1,"constant");
-    apifun_checktype("criterionBayesian",logL,"logL",2,"constant");
-    apifun_checktype("criterionBayesian",m,"m",3,"constant");
-    //
-    // Check size
-    apifun_checkscalar("criterionBayesian",n,"n",1);
-    apifun_checkscalar("criterionBayesian",logL,"logL",2);
-    apifun_checkscalar("criterionBayesian",m,"m",1);
-    //
-    // Check content
-    apifun_checkflint("criterionBayesian",n,"n",1);
-    apifun_checkgreq("criterionBayesian",n,"n",1,1);
-    apifun_checkflint("criterionBayesian",m,"m",3);
-    apifun_checkgreq("criterionBayesian",m,"m",3,1);
-    //
+
+    arguments
+        n (1,1) {mustBeA(n, "double"), mustBeInteger, mustBeGreaterThanOrEqual(n, 1)}
+        logL (1,1) {mustBeA(logL, "double")}
+        m (1,1) {mustBeA(m, "double"), mustBeInteger, mustBeGreaterThanOrEqual(m, 1)}
+    end
+
     c = log(m) * n - 2 * logL
 endfunction

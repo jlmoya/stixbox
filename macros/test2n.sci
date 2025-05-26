@@ -57,7 +57,6 @@ function [pval,cimean,cisigma]=test2n(x,y,c)
     pval=[];
     cimean=[];
     cisigma=[];
-    [nargout,nargin] = argn(0)
     //
     x = x(:);
     y = y(:);

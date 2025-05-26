@@ -8,7 +8,7 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-function normplot(varargin)
+function normplot(x, symbol)
     // Normal probability plot
     //
     // Calling Sequence
@@ -78,16 +78,11 @@ function normplot(varargin)
     // http://fr.mathworks.com/help/stats/normplot.html
 
     // Check number of input arguments
-    [lhs,rhs] = argn();
-    apifun_checkrhs("normplot",rhs,1:2);
-    apifun_checklhs("normplot",lhs,0:1);
-    //
-    x = varargin(1)
-    symbol = apifun_argindefault ( varargin , 2 , "+" )
-    //
-    // Check type
-    apifun_checktype("normplot",x,"x",1,"constant");
-    apifun_checktype("normplot",symbol,"symbol",2,"string");
+    arguments
+        x {mustBeA(x, "double")}
+        symbol {mustBeA(symbol, "string")} = "+"
+    end
+
     //
     // Check size
     sz = size(x);

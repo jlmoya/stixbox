@@ -60,21 +60,11 @@ function data = boxcoxinverse(transdat,lambda)
     // Authors
     // Copyright (C) 2016 - Michael Baudin
 
-    [lhs, rhs] = argn()
-    apifun_checkrhs ( "boxcoxinverse" , rhs , 2 )
-    apifun_checklhs ( "boxcoxinverse" , lhs , 0:1 )
-    //
-    // Check Type
-    apifun_checktype ( "boxcoxinverse" , transdat , "transdat" , 1 , "constant" )
-    apifun_checktype ( "boxcoxinverse" , lambda , "lambda" , 2 , "constant" )
-    //
-    // Check Size
-    apifun_checkvector ( "boxcoxinverse" , transdat , "transdat" , 1 )
-    apifun_checkscalar ( "boxcoxinverse" , lambda , "lambda" , 1 )
-    //
-    // Check Content
-    // Nothing to do
-    //
+    arguments
+        transdat {mustBeA(transdat, "double"), mustBeVector}
+        lambda {mustBeA(lambda, "double"), mustBeVector}
+    end
+
     n=size(transdat,"*")
     if (lambda==0.) then
         data=exp(transdat)

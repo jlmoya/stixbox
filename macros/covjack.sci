@@ -63,20 +63,14 @@ function [c,y]=covjack(x,T)
     // Copyright (c) 2010 - DIGITEO - Michael Baudin
     // Copyright (c) 1993 - 1995 - Anders Holtsberg
 
-    [lhs,rhs] = argn();
-    apifun_checkrhs("covjack",rhs,2);
-    apifun_checklhs("covjack",lhs,0:2);
-    //
-    // Check type
-    apifun_checktype("covjack",x,"x",1,"constant");
-    apifun_checktype("covjack",T,"T",2,["function","list"]);
-    //
-    // Check size
-    // Nothing to do
-    //
+    arguments
+        x {mustBeA(x, "double")}
+        T {mustBeA(T, ["function", "list"])}
+    end
+
     // Check content
-    if (typeof(T)=="list") then
-        apifun_checktype("covjack",T(1),"T(1)",2,"function");
+    if (typeof(T)=="list" & and(typeof(T(1)) ~= ["function", "fptr"])) then
+        error(msprintf(_("%s: Wrong type for input argument %s: a function expected.\n"), "covjack", "T(1)"));
     end
     //
     c=[];

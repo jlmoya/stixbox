@@ -90,7 +90,7 @@ stairs(x,y)
 n=10000;
 y=(1:n)/n;
 lambda=1;
-R=rexpweib(n,lambda);
+R=distfun_wblrnd(1/lambda,1,n,1);
 x=gsort(R,"g","i");
 scf();
 stairs(x,y);

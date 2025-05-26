@@ -8,7 +8,7 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-function [c,y]=covboot(varargin)
+function [c,y]=covboot(x, T, b)
     // Bootstrap estimate of the variance of a parameter estimate.
     //  
     // Calling Sequence
@@ -91,28 +91,16 @@ function [c,y]=covboot(varargin)
     // Copyright (C) 2010 - DIGITEO - Michael Baudin
     // Copyright (C) 1993 - 1995 - Anders Holtsberg
 
-    [lhs,rhs] = argn();
-    apifun_checkrhs("covboot",rhs,2:3);
-    apifun_checklhs("covboot",lhs,0:2);
-    //
-    x=varargin(1)
-    T=varargin(2)
-    b=apifun_argindefault(varargin,3,200)
-    //
-    // Check type
-    apifun_checktype("covboot",x,"x",1,"constant");
-    apifun_checktype("covboot",T,"T",2,["function","list"]);
-    apifun_checktype("covboot",b,"b",3,"constant");
-    //
-    // Check size
-    apifun_checkscalar("covboot",b,"b",3);
-    //
-    // Check content
-    apifun_checkgreq("covboot",b,"b",3,1);
-    apifun_checkflint("covboot",b,"b",3);
-    if (typeof(T)=="list") then
-        apifun_checktype("covboot",T(1),"T(1)",2,"function");
+    arguments
+        x {mustBeA(x, "double")}
+        T {mustBeA(T, ["function", "list"])}
+        b (1,1) {mustBeA(b, "double"), mustBeInteger, mustBeGreaterThanOrEqual(b, 1)} = 200
     end
+
+    if (typeof(T)=="list" & and(typeof(T(1)) ~= ["function", "fptr"])) then
+        error(msprintf(_("%s: Wrong type for input argument %s: a function expected.\n"), "covjack", "T(1)"));
+    end
+
     //
     c=[];
     y=[];

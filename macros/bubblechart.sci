@@ -6,7 +6,7 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-function bubblechart(varargin)
+function bubblechart(data,legen,fill,maxR,scale)
     // Plot a bubble chart
     //
     // Calling Sequence
@@ -124,13 +124,13 @@ function bubblechart(varargin)
     // //
     // // Different colors, with datatips
     // h=scf();
-    // h.color_map = rainbowcolormap(10);
+    // h.color_map = rainbow(10);
     // xtitle("","Life Expectancy", "Fertility Rate")
     // bubblechart(data,legen,1:10)
     // //
     // // With a separate legend
     // h=scf();
-    // h.color_map = rainbowcolormap(10);
+    // h.color_map = rainbow(10);
     // xtitle("","Life Expectancy", "Fertility Rate")
     // bubblechart(data,[],1:10)
     // legend(legen,"in_upper_right");
@@ -141,7 +141,7 @@ function bubblechart(varargin)
     // // 1 = CAN, USA (North America)
     // // 2 = Europe (DEU, DNK, GBR, RUS)
     // // 3 = Arab/Persian/Hebrew (EGY,IRN,IRQ,ISR)
-    // h.color_map = rainbowcolormap(3);
+    // h.color_map = rainbow(3);
     // fill=[
     // 1
     // 2
@@ -159,7 +159,7 @@ function bubblechart(varargin)
     // // Without contours on the bubbles
     // h=scf();
     // xtitle("","Life Expectancy", "Fertility Rate")
-    // h.color_map = rainbowcolormap(3);
+    // h.color_map = rainbow(3);
     // bubblechart(data,legen,-fill)
     //
     // // Reference : [3]
@@ -171,7 +171,7 @@ function bubblechart(varargin)
     // h=scf();
     // xtitle("Industry Market Share Study","Number of products",...
     // "Sales");
-    // h.color_map = rainbowcolormap(3);
+    // h.color_map = rainbow(3);
     // legen=string(1:3);
     // bubblechart(data,legen)
     //
@@ -195,14 +195,14 @@ function bubblechart(varargin)
     // h=scf();
     // xtitle("Salary Study","Years with Firm",...
     // "% Salary Increase");
-    // h.color_map = rainbowcolormap(6);
+    // h.color_map = rainbow(6);
     // bubblechart(data,legen,1:6)
     // //
     // // With a separate legend
     // h=scf();
     // xtitle("Salary Study","Years with Firm",...
     // "% Salary Increase");
-    // h.color_map = rainbowcolormap(6);
+    // h.color_map = rainbow(6);
     // bubblechart(data,[],1:6)
     // legend(legen,"in_upper_left");
     //
@@ -242,7 +242,7 @@ function bubblechart(varargin)
     // xtitle("Area of bubble : Number of Students Fall 2011",..
     // "Undergraduate tuition ($ Thousands)",..
     // "2011 endowment funds ($ Billions)")
-    // h.color_map = rainbowcolormap(10);
+    // h.color_map = rainbow(10);
     // tags=string((1:10)');
     // bubblechart(data,tags,1:10,4)
     // legend(tags+":"+legen,"in_upper_left");
@@ -308,41 +308,29 @@ function bubblechart(varargin)
     endfunction
 
 
-    [lhs,rhs]=argn()
-    apifun_checkrhs ( "bubblechart" , rhs , 1:5 )
-    apifun_checklhs ( "bubblechart" , lhs , 0:1 )
-    //
-    data = varargin ( 1 )
+    arguments
+        data (:, 3) {mustBeA(data, "double")}
+        legen {mustBeA(legen, ["string", "empty"])} = []
+        fill {mustBeA(fill, "double")} = 4
+        maxR {mustBeA(maxR, "double"), mustBeScalarOrEmpty, mustBeNonnegative} = 1
+        scale {mustBeA(scale, "boolean"), mustBeScalar} = %t
+    end
+
     n=size(data,"r")
-    legen = apifun_argindefault(varargin,2,[])
-    fill = apifun_argindefault(varargin,3,4)
-    maxR = apifun_argindefault(varargin,4,1)
-    scale = apifun_argindefault(varargin,5,%t)
-    //
-    // Check Type
-    apifun_checktype ( "bubblechart" , data , "data" , 1 , "constant" )
-    if (legen<>[]) then
-        apifun_checktype ( "bubblechart" , legen , "legen" , 2 , "string" )
+
+    if (legen<>[]) & size(legen, "*") <> n then
+        error(msprintf(_("%s: Wrong size for input argument #%d: A vector of size %d expected.\n"), "bubblechart", 2, n));
     end
-    apifun_checktype ( "bubblechart" , fill , "fill" , 3 , "constant" )
-    apifun_checktype ( "bubblechart" , maxR , "maxR" , 4 , "constant" )
-    apifun_checktype ( "bubblechart" , scale , "scale" , 5 , "boolean" )
-    //
-    // Check Size
-    apifun_checkdims ( "bubblechart" , data , "data" , 1 , [n 3] )
-    if (legen<>[]) then
-        apifun_checkvector ( "bubblechart" , legen , "legen" , 2 , n )
+    if fill == [] then
+        fill = 4;
     end
-    if (size(fill,"*")<>1) then
-        apifun_checkvector ( "bubblechart" , fill , "fill" , 3 , n )
+    if maxR == [] then
+        maxR = 1;
     end
-    apifun_checkscalar ( "bubblechart" , maxR , "maxR" , 4 )
-    apifun_checkscalar ( "bubblechart" , scale , "scale" , 5 )
-    //
-    // Check Content
-    apifun_checkgreq ( "bubblechart" , maxR , "maxR" , 4 , 0 )
-    //
-    n=size(legen,"*");
+    if (size(fill,"*")<>1) & size(fill, "*") <> n then
+        error(msprintf(_("%s: Wrong size for input argument #%d: A vector of size %d expected.\n"), "bubblechart", 3, n));
+    end
+
     X=data(:,1)
     Y=data(:,2)
     Z=data(:,3)
@@ -351,9 +339,11 @@ function bubblechart(varargin)
     // the code compute a nonzero radius.
     tiny = number_properties("tiny")
     Z(Z==0)=tiny
-    // Generate an error for negative values
-    apifun_checkgreq ( "bubblechart" , Z , "Z" , 1 , tiny )
-    n=size(data,"r")
+
+    if Z < tiny then
+        error(msprintf(_("%s: Wrong value for input argument ""%s"": Must be greater or equal to %d.\n"), "bubblechart", "Z", tiny));
+    end
+
     //
     fill=fill(:)
     if (size(fill,"*")==1) then

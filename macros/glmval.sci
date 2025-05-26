@@ -41,9 +41,17 @@ function yhat=glmval(b,X)
     // http://fr.mathworks.com/help/stats/glmfit.html
     // http://eric.univ-lyon2.fr/~ricco/cours/slides/regression_logistique.pdf
 
-    dim=size(X,"c")
-    apifun_checkveccol ( "glmval" , b ,   "b" ,  1, dim+1)
-    //
+    arguments
+        b {mustBeA(b, "double")}
+        X {mustBeA(X, "double")}
+    end
+
+    dim=size(X,"c");
+
+    if size(b) <> [dim + 1, 1] then
+        error(msprintf(_("%s: Wrong size for input argument #%d: %d x 1 expected.\n"), "glmval", dim+1));
+    end
+    
     c=b(1)+X*b(2:$)
     yhat =1 ./ (1+exp(-c))
 endfunction

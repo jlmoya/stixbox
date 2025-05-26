@@ -246,164 +246,192 @@ function [h,edges]=histo(varargin)
         end
     endfunction
 
-    [lhs,rhs]=argn()
-    apifun_checkrhs ( "histo" , rhs , 1:7 )
-    apifun_checklhs ( "histo" , lhs , 0:2 )
-    //
-    // 1. Set the defaults
-    default=struct(..
-    "Normalization","count", ..
-    "FaceColor","black",..
-    "BinMethod","scott")
-    //
-    // 2. Manage (key,value) pairs
-    if (modulo(rhs,2)==0) then
-        options=apifun_keyvaluepairs (default,varargin(3:$))
-    else
-        options=apifun_keyvaluepairs (default,varargin(2:$))
-    end
-    //
-    // 3. Get parameters
-    Normalization = options.Normalization
-    FaceColor = options.FaceColor
-    BinMethod = options.BinMethod
-    //
-    x=varargin ( 1 );
-    //
-    // Check Type
-    apifun_checktype ( "histo" , x , "x" , 1 , "constant" )
-    apifun_checktype ( "histo" , Normalization , "Normalization" , 3 , "string" )
-    apifun_checktype ( "histo" , FaceColor , "FaceColor" , 3 , ["string","constant"] )
-    apifun_checktype ( "histo" , BinMethod , "BinMethod" , 3 , "string" )
-    //
-    // Check Size
-    apifun_checkvector ( "histo" , x , "x" , 1 )
-    apifun_checkscalar ( "histo" , Normalization , "Normalization" , 3 )
-    if (typeof(FaceColor)=="string") then
-        apifun_checkscalar ( "histo" , FaceColor , "FaceColor" , 3 )
-    else
-        apifun_checkvector ( "histo" , FaceColor , "FaceColor" , 3 ,3)
-    end
-    apifun_checkscalar ( "histo" , BinMethod , "BinMethod" , 3 )
-    //
-    // Check Content
-    avail=["count","pdf","cdf"]
-    apifun_checkoption( "histo" , Normalization , "Normalization" , 3 , avail)
-    FaceColorShort=["y" "m" "c" "r" "g" "b" "w" "k"]';
-    FaceColorLong=[
-    "yellow"
-    "magenta"
-    "cyan"
-    "red"
-    "green"
-    "blue"
-    "white"
-    "black"
-    ];
-    if (typeof(FaceColor)=="string") then
-        avail=[FaceColorLong;FaceColorShort]
-        apifun_checkoption( "histo" , FaceColor , "FaceColor" , 3 , avail)
-    else
-        apifun_checkrange( "histo" , FaceColor , "FaceColor" , 3 , 0 , 256)
-        apifun_checkflint( "histo" , FaceColor , "FaceColor" , 3 )
-    end
-    avail=["sturges","integers","scott"]
-    apifun_checkoption( "histo" , BinMethod , "BinMethod" , 3 , avail)
-    //
-    if (BinMethod=="sturges") then
-        ndefault=histo_sturges(x)
-    else
-        ndefault=histo_scott(x)
-    end
-    if (modulo(rhs,2)==1) then
-        // histo(x)
-        // histo(x,Name1,Value1)
-        // histo(x,Name1,Value1,Name2,Value2)
-        // key-value pairs are given : n is implicit
-        n=ndefault
-    else
-        // histo(x,n)
-        // histo(x,n,Name1,Value1)
-        // histo(x,n,Name1,Value1,Name2,Value2)
-        // n is given : get it and check it.
-        n=apifun_argindefault(varargin,2,ndefault)
-        apifun_checktype ( "histo" , n , "n" , 2 , "constant" )
-        apifun_checkvector ( "histo" , n , "n" , 2 )
-        // Caution : histo(x,n,"BinMethod",value) is forbidden
-        i=histo_searchiteminlist(varargin,"BinMethod")
-        if (i<>0) then
-            errmsg = msprintf(gettext("%s: Both the number of classes %d and the ""BinMethod"" option cannot be set at the same time."), "histo", n);
-            error(errmsg)
+    function [h, edges, n, FaceColor] = %histo(x, n, Normalization, FaceColor, BinMethod)
+        arguments
+            x {mustBeA(x, "double"), mustBeVector}
+            n {mustBeA(n , "double")} = []
+            Normalization (1,1) {mustBeA(Normalization, "string"), mustBeMember(Normalization, ["count", "pdf", "cdf"])} = "count"
+            FaceColor {mustBeA(FaceColor, ["double", "string"]), mustBeVector} = "black"
+            BinMethod (1,1) {mustBeA(BinMethod, "string"), mustBeMember(BinMethod, ["sturges","integers","scott"])} = "scott"
         end
-    end
-    //
-    // Compute the edges
-    if (size(n,"*")>1) then
-        // n represents the edges.
-        edges = matrix(n,1,-1)   // force row form
-        if min(diff(edges)) <= 0 then
-            error(msprintf(gettext("%s: Wrong values for input argument #%d: Elements must be in increasing order.\n"),"histo",2))
+    
+        FaceColorShort=["y" "m" "c" "r" "g" "b" "w" "k"]';
+        FaceColorLong=[
+        "yellow"
+        "magenta"
+        "cyan"
+        "red"
+        "green"
+        "blue"
+        "white"
+        "black"
+        ];
+    
+        if (typeof(FaceColor)=="string") then
+            if size(FaceColor, "*") <> 1 then
+                error(msprintf(_("%s: Wrong size for input argument ""%s"": A scalar expected.\n"), "histo", "FaceColor"));
+            end
+            
+            avail=[FaceColorLong;FaceColorShort];
+            
+            if and(FaceColor <> avail) then
+                error(msprintf(_("%s: Wrong value for input argument ""%s"": %s expected.\n"), "histo", "FaceColor", sci2exp(avail)));
+            end
+        else
+            if size(FaceColor, "*") == 1 then
+                error(msprintf(_("%s: Wrong size for input argument ""%s"": A vector expected.\n"), "histo", "FaceColor"));
+            end
+    
+            if FaceColor <> floor(FaceColor) then
+                error(msprintf(_("%s: Wrong value for input argument ""%"": An integer value expected.\n"), "histo", "FaceColor"));
+            end
+    
+            if FaceColor < 0 | FaceColor > 256 then
+                error(msprintf(_("%s: Wrong value for input argument ""%"": Must be in range [%d, %d].\n"), "histo", "FaceColor", 0, 256));
+            end
+    
         end
-        n = length(edges)-1
-    elseif (BinMethod=="integers") then
-        centers=unique(x)
-        n=size(centers,"*")
-        edges=linspace(centers(1)-0.5,centers($)+0.5,n+1)
+        //
+        if n == [] then
+            if (BinMethod=="sturges") then
+                n=histo_sturges(x)
+            else
+                n=histo_scott(x)
+            end
+        else
+            [nrows, ncols] = size(n)
+            if nrows > 1 & ncols > 1 then
+                error(msprintf(_("%s: Wrong size for input argument #%d: A vector expected.\n"), "histo", 2));
+            end
+        end
+    
+        //
+        // Compute the edges
+        if (size(n,"*")>1) then
+            // n represents the edges.
+            edges = matrix(n,1,-1)   // force row form
+            if min(diff(edges)) <= 0 then
+                error(msprintf(gettext("%s: Wrong values for input argument #%d: Elements must be in increasing order.\n"),"histo",2))
+            end
+            n = length(edges)-1
+        elseif (BinMethod=="integers") then
+            centers=unique(x)
+            n=size(centers,"*")
+            edges=linspace(centers(1)-0.5,centers($)+0.5,n+1)
+        else
+            // n is the number of classes.
+            minx = min(x);
+            maxx = max(x);
+            if (minx == maxx) then
+                minx = minx - floor(n/2); 
+                maxx = maxx + ceil(n/2);
+            end
+            edges = linspace(minx, maxx, n+1);
+        end
+        //
+        // Compute the histogram
+        [ind , h] = dsearch(x, edges);
+        //
+        // Normalize
+        p=size(x,"*");
+        if (Normalization=="pdf") then 
+            h=h ./ (p *(edges(2:$)-edges(1:$-1)))
+        elseif (Normalization=="cdf") then
+            h=cumsum(h)/p;
+        end       
+    endfunction
+
+    rhs = nargin;
+
+    if rhs == 0 then
+        error(msprintf(_("%s: Wrong number of input argument: At least %d expected.\n"), "histo", 1));
+    end
+
+    if rhs == 1 then
+        x = varargin(1);
+        [h, edges, n, FaceColor] = %histo(x)
+    elseif rhs == 2 then
+        x = varargin(1);
+        n = varargin(2);
+        [h, edges, n, FaceColor] = %histo(x, n)
     else
-        // n is the number of classes.
-        minx = min(x);
-        maxx = max(x);
-        if (minx == maxx) then
-            minx = minx - floor(n/2); 
-            maxx = maxx + ceil(n/2);
+        x = varargin(1);
+        haveN = %f;
+        if modulo(rhs, 2) == 0 then
+            startpairs = 3;
+            n = varargin(2);
+            haveN = %t;
+        else
+            startpairs = 2;
+            n = [];
         end
-        edges = linspace(minx, maxx, n+1);
-    end
-    //
-    // Compute the histogram
-    [ind , h] = dsearch(x, edges);
-    //
-    // Normalize
-    p=size(x,"*");
-    if (Normalization=="pdf") then 
-        h=h ./ (p *(edges(2:$)-edges(1:$-1)))
-    elseif (Normalization=="cdf") then
-        h=cumsum(h)/p;
-    end
-    //
-    // If only computing is required, return (do not plot)
-    if (lhs==2) then
-        return
-    end
-    //
-    // Create the polyline
-    //    X = [x1 x1 x2 x2 x2 x3 x3 x3  x4 ...   xn xn+1 xn+1]'
-    //    Y = [0  y1 y1 0  y2 y2 0  y3  y3 ... 0 yn yn   0 ]'
-    X = [edges(1);edges(1);matrix([1;1;1]*edges(2:n),-1,1);edges(n+1);edges(n+1)];
-    // BUG#1885
-    // We start the histplot line to %eps rather than 0
-    // So when switching to logarithmic mode we do not fall
-    // in log(0) special behaviour.
-    Y = [matrix([%eps;1;1]*h,-1,1);%eps];
-    //
-    // Plot
-    plot2d(X,Y)
-    //
-    // Configure FaceColor
-    if (typeof(FaceColor)=="string") then
-        icolor=find(FaceColor==FaceColorLong)
-        if (icolor==[]) then
-            // Name is short
-            icolor=find(FaceColor==FaceColorShort)
-            FaceColor=FaceColorLong(icolor)
+
+        Normalization = "count";
+        FaceColor = "black";
+        BinMethod = "scott";
+
+        for i = startpairs:2:rhs
+            option = varargin(i);
+            select option
+            case "Normalization"
+                Normalization = varargin(i+1);
+            case "FaceColor"
+                FaceColor = varargin(i+1);
+            case "BinMethod"
+                BinMethod = varargin(i+1);
+                if haveN then
+                    msprintf(gettext("%s: Both the number of classes ""n"" and the ""BinMethod"" option cannot be set at the same time."), "histo");
+                end
+            else
+                error(msprintf(_("%s: Wrong value for input argument #%d: %s expected.\n"), "boxplot", i, sci2exp(["Normalization", "FaceColor", "BinMethod"])));
+            end
         end
-        // Name is long
-        colorindex=color(FaceColor)
-    else
-        // Color is RGB
-        names=rgb2name(FaceColor(1),FaceColor(2),FaceColor(3))
-        colorindex=color(names(1))
+
+        [h, edges, n, FaceColor] = %histo(x, n, Normalization, FaceColor, BinMethod);
     end
-    e=gce();
-    e.children.foreground=colorindex;
+
+    if (nargout < 2) then
+        //
+        // Create the polyline
+        //    X = [x1 x1 x2 x2 x2 x3 x3 x3  x4 ...   xn xn+1 xn+1]'
+        //    Y = [0  y1 y1 0  y2 y2 0  y3  y3 ... 0 yn yn   0 ]'
+        X = [edges(1);edges(1);matrix([1;1;1]*edges(2:n),-1,1);edges(n+1);edges(n+1)];
+        // BUG#1885
+        // We start the histplot line to %eps rather than 0
+        // So when switching to logarithmic mode we do not fall
+        // in log(0) special behaviour.
+        Y = [matrix([%eps;1;1]*h,-1,1);%eps];
+        //
+        // Plot
+        plot2d(X,Y)
+        //
+        // Configure FaceColor
+        if (typeof(FaceColor)=="string") then
+            FaceColorShort=["y" "m" "c" "r" "g" "b" "w" "k"]';
+            FaceColorLong=[
+            "yellow"
+            "magenta"
+            "cyan"
+            "red"
+            "green"
+            "blue"
+            "white"
+            "black"
+            ];
+            icolor=find(FaceColor==FaceColorLong)
+            if (icolor==[]) then
+                // Name is short
+                icolor=find(FaceColor==FaceColorShort)
+                FaceColor=FaceColorLong(icolor)
+            end
+            // Name is long
+            colorindex=color(FaceColor)
+        else
+            // Color is RGB
+            names=rgb2name(FaceColor(1),FaceColor(2),FaceColor(3))
+            colorindex=color(names(1))
+        end
+        e=gce();
+        e.children.foreground=colorindex;
+    end
 endfunction

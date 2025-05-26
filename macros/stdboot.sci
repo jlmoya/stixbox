@@ -8,7 +8,7 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-function [s,y]=stdboot(varargin)
+function [s,y]=stdboot(x, T, b)
     // Bootstrap estimate of the parameter standard deviation.
     //  
     // Calling Sequence
@@ -73,29 +73,16 @@ function [s,y]=stdboot(varargin)
     // Copyright (C) 2010 - DIGITEO - Michael Baudin
     // Copyright (C) 1993 - 1995 - Anders Holtsberg
 
-    [lhs,rhs] = argn();
-    apifun_checkrhs("stdboot",rhs,2:3);
-    apifun_checklhs("stdboot",lhs,0:2);
-    //
-    x=varargin(1)
-    T=varargin(2)
-    b=apifun_argindefault(varargin,3,200)
-    //
-    // Check type
-    apifun_checktype("stdboot",x,"x",1,"constant");
-    apifun_checktype("stdboot",T,"T",2,["function","list"]);
-    apifun_checktype("stdboot",b,"b",3,"constant");
-    //
-    // Check size
-    apifun_checkscalar("stdboot",b,"b",3);
-    //
-    // Check content
-    apifun_checkgreq("stdboot",b,"b",3,1);
-    apifun_checkflint("stdboot",b,"b",3);
-    if (typeof(T)=="list") then
-        apifun_checktype("stdboot",T(1),"T(1)",2,"function");
+    arguments
+        x {mustBeA(x, "double")}
+        T {mustBeA(T, ["function", "list"])}
+        b (1,1) {mustBeA(b, "double"), mustBeInteger, mustBeGreaterThanOrEqual(b, 1)} = 200
     end
-    //
+
+    if (typeof(T)=="list" & and(typeof(T(1)) ~= ["function", "fptr"])) then
+        error(msprintf(_("%s: Wrong type for input argument %s: a function expected.\n"), "stdjack", "T(1)"));
+    end
+    
     [c,y]=covboot(x,T,b)
     s = sqrt(diag(c));
 endfunction

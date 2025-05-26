@@ -6,7 +6,7 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-function mdl = stepwiselm(varargin)
+function mdl = stepwiselm(y,X,direction,criteria,nitermax,verbose)
     // Stepwise model selection based on linear regression
     //
     // Calling Sequence
@@ -95,37 +95,29 @@ function mdl = stepwiselm(varargin)
     // Authors
     // Copyright (C) 2017 - Michael Baudin
 
-    // Check number of input arguments
-    [lhs,rhs] = argn();
-    apifun_checkrhs("stepwiselm",rhs,2:6);
-    apifun_checklhs("stepwiselm",lhs,0:1);
-    //
-    y = varargin(1)
-    X = varargin(2)
-    direction = apifun_argindefault ( varargin , 3 , "forward" )
-    criteria = apifun_argindefault ( varargin , 4 , "BIC" )
-    nitermax = apifun_argindefault ( varargin , 5 , 100 )
-    verbose = apifun_argindefault ( varargin , 6 , %f )
-    //
-    // Check type
-    apifun_checktype("stepwiselm",y,"y",1,"constant");
-    apifun_checktype("stepwiselm",X,"X",2,"constant");
-    apifun_checktype("stepwiselm",direction,"direction",3,"string");
-    apifun_checktype("stepwiselm",criteria,"criteria",4,"string");
-    apifun_checktype("stepwiselm",nitermax,"nitermax",5,"constant");
-    //
+    arguments
+        y {mustBeA(y, "double")}
+        X {mustBeA(X, "double")}
+        direction (1,1) {mustBeA(direction, "string"), mustBeMember(direction, ["forward", "backward", "both"])} = "forward"
+        criteria {mustBeA(criteria, ["string", "double"]), mustBeScalarOrEmpty, mustBeMember(criteria, {[], "BIC", "AIC"})} = "BIC"
+        nitermax {mustBeA(nitermax, "double"), mustBeScalarOrEmpty, mustBeInteger, mustBeGreaterThanOrEqual(nitermax, 1)} = 100
+        verbose = %f
+    end
+
     // Check size
     m = size(X,"r");
-    apifun_checkdims("regress",y,"y",1,[m 1]);
-    apifun_checkscalar("stepwiselm",direction,"direction",3);
-    apifun_checkscalar("stepwiselm",criteria,"criteria",4);
-    apifun_checkscalar("stepwiselm",nitermax,"nitermax",5);
-    //
-    // Check content
-    apifun_checkoption("stepwiselm",direction,"direction",3,["forward","backward","both"]);
-    apifun_checkoption("stepwiselm",criteria,"criteria",4,["BIC","AIC"]);
-    apifun_checkflint("stepwiselm",nitermax,"nitermax",5);
-    apifun_checkgreq("stepwiselm",nitermax,"nitermax",5,1);
+    if or(size(y) <> [m, 1]) then
+        error(msprintf(_("%s: Wrong size for input argument #%d: A vector of size %d x 1 expected.\n"), "stepwiselm", 1, m))
+    end
+
+    if criteria == [] then
+        criteria = "BIC"
+    end
+
+    if nitermax == [] then
+        nitermax = 100
+    end
+
     //
     if (direction=="forward") then
         [s,selectionHistory,criteriaHistory] = stepwiselm_forward(y,X,criteria,nitermax,verbose)
@@ -134,6 +126,7 @@ function mdl = stepwiselm(varargin)
     else
         [s,selectionHistory,criteriaHistory] = stepwiselm_both(y,X,criteria,nitermax,verbose)
     end
+
     indices = find(s==1)
     Z = X(:,indices)
     mdl = struct("selection",s,"Z",Z,"selectionHistory",selectionHistory,"criteriaHistory",criteriaHistory)

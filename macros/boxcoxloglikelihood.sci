@@ -29,22 +29,11 @@ function boxcoxll = boxcoxloglikelihood(data,lambda)
     // Authors
     // Copyright (C) 2016 - Michael Baudin
 
-
-    [lhs, rhs] = argn()
-    apifun_checkrhs ( "boxcoxloglikelihood" , rhs , 2 )
-    apifun_checklhs ( "boxcoxloglikelihood" , lhs , 0:1 )
-    //
-    // Check Type
-    apifun_checktype ( "boxcoxloglikelihood" , data , "data" , 1 , "constant" )
-    apifun_checktype ( "boxcoxloglikelihood" , lambda , "lambda" , 2 , "constant" )
-    //
-    // Check Size
-    apifun_checkvector ( "boxcoxloglikelihood" , data , "data" , 1 )
-    apifun_checkscalar ( "boxcoxloglikelihood" , lambda , "lambda" , 1 )
-    //
-    // Check Content
-    apifun_checkgreq ( "boxcoxloglikelihood" , data , "data" , 1 , 0 )
-    //    
+    arguments
+        data {mustBeA(data, "double"), mustBeVector, mustBeGreaterThanOrEqual(data, 0)}
+        lambda (1,1) {mustBeA(lambda, "double")}
+    end
+ 
     transdat = boxcox(data,lambda)
     n=size(data,"*")
     v=sum((transdat-mean(transdat)).^2)

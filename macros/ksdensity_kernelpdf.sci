@@ -6,7 +6,7 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-function K=ksdensity_kernelpdf(varargin)
+function K=ksdensity_kernelpdf(u, akernel)
     // Evaluate kernel for PDF
     //  
     // Calling Sequence
@@ -108,26 +108,12 @@ function K=ksdensity_kernelpdf(varargin)
     //
     // Bibliography
     // http://en.wikipedia.org/wiki/Kernel_(statistics)#Kernel_functions_in_common_use
-    
-    [lhs,rhs]=argn()
-    apifun_checkrhs ( "ksdensity_kernelpdf" , rhs , 1:2 )
-    apifun_checklhs ( "ksdensity_kernelpdf" , lhs , 0:1 )
-    //
-    u=varargin(1)
-    akernel=apifun_argindefault(varargin,2,"normal")
-    //
-    // Check type
-    apifun_checktype ( "ksdensity_kernelpdf" , u , "u" , 1 , "constant" )
-    apifun_checktype ( "ksdensity_kernelpdf" , akernel , "kernel" , 2 , "string" )
-    //
-    // Check size
-    // Do not check u : can be matrix or vector
-    apifun_checkscalar ( "ksdensity_kernelpdf" , akernel , "kernel" , 2 )
-    //
-    // Check content
-    apifun_checkoption ( "ksdensity_kernelpdf" , akernel , "akernel" , 2 , ..
-    ["normal","biweight","triangle","epanechnikov"] )
-    // 
+
+    arguments
+        u {mustBeA(u, "double")}
+        akernel (1,1) {mustBeA(akernel, "string"), mustBeMember(akernel, ["normal", "biweight", "triangle", "epanechnikov"])} = "normal"
+    end
+     
     if akernel=="normal" then
         // Normal
         K = exp(-0.5*u.^2)/sqrt(2*%pi);

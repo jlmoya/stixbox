@@ -1,6 +1,6 @@
 // Copyright (C) 2016 - 2017 - Michael Baudin
 
-function [X,multiindices]=stepwiselm_generate(varargin)
+function [X,multiindices]=stepwiselm_generate(data,modelspec,selection)
     // Generate a linear model from data and a specification
     //
     // Calling Sequence
@@ -45,23 +45,12 @@ function [X,multiindices]=stepwiselm_generate(varargin)
     // Authors
     // Copyright (C) 2016 - 2017 - Michael Baudin
 
-    [lhs, rhs] = argn();
-    apifun_checkrhs ( "stepwiselm_generate" , rhs , 2 : 3 )
-    apifun_checklhs ( "stepwiselm_generate" , lhs , 0:2 )
-    //
-    data = varargin(1)
-    modelspec = varargin(2)
-    selection=apifun_argindefault ( varargin,3,[])
-    //
-    // Check input arguments
-    //
-    // Check type
-    apifun_checktype ( "stepwiselm_generate" , data , "data" ,  1 , "constant" )
-    if (typeof(modelspec)~="string") then
-        apifun_checktype ( "stepwiselm_generate" , modelspec , "modelspec" ,  2 , "constant" )
+    arguments
+        data {mustBeA(data, "double")}
+        modelspec (1,1) {mustBeA(modelspec, ["double", "string"])}
+        selection = []
     end
-    // Check size
-    apifun_checkscalar ( "stepwiselm_generate" , modelspec , "modelspec" ,  2 )
+
     // Check content
     ispolyspec = %f
     if (typeof(modelspec)=="string") then
@@ -70,10 +59,14 @@ function [X,multiindices]=stepwiselm_generate(varargin)
             // OK 
             ispolyspec = %t
         else
-            apifun_checkoption ( "stepwiselm_generate" , modelspec ,   "modelspec" ,  2 , ["constant","linear","interactions","purequadratic","quadratic"] )
+            if and(modelspec <> ["constant","linear","interactions","purequadratic","quadratic"]) then
+                error(msprintf(_("%s: Wrong value for input argument #%d: Must be member of %s.\n"), "stepwiselm_generate", 2, sci2exp(["constant","linear","interactions","purequadratic","quadratic"])))
+            end
         end
     else
-        apifun_checkgreq ( "stepwiselm_generate" , modelspec ,   "modelspec" ,  2 , 0 )
+        if modelspec < 0 then
+            error(msprintf(_("%s: Wrong value for input argument #%d: Must be >= %d.\n"), "stepwiselm_generate", 2, 0))
+        end
     end
     //
     // 1. Create the required multi-indices

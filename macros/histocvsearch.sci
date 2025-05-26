@@ -6,7 +6,7 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-function [n,jhat]=histocvsearch(varargin)
+function [n,jhat]=histocvsearch(x, nstep, nmax)
     // Search optimal CV number of bins in a histogram.
     //
     // Calling Sequence
@@ -60,7 +60,7 @@ function [n,jhat]=histocvsearch(varargin)
     // [n,jhat]=histocvsearch(x)
     // title(string(m)+" observations")
     // subplot(1,2,2)
-    // histo(x,n,%t);
+    // histo(x,n);
     // xtitle("n="+string(n)+" bins");
     // xlabel("X")
     // ylabel("Frequency")
@@ -75,30 +75,25 @@ function [n,jhat]=histocvsearch(varargin)
     // Authors
     // Copyright (C) 2014 - Michael Baudin
 
-    [lhs,rhs]=argn()
-    apifun_checkrhs ( "histocvsearch" , rhs , 1:3 )
-    apifun_checklhs ( "histocvsearch" , lhs , 0:2 )
-    //
-    x=varargin(1)
-    nstep=apifun_argindefault(varargin,2,1)
-    m=size(x,"*") // Number of observations
-    nmax=apifun_argindefault(varargin,3,m)
-    //
-    // Check Type
-    apifun_checktype ( "histocvsearch" , x , "x" , 1 , "constant" )
-    apifun_checktype ( "histocvsearch" , nstep , "nstep" , 2 , "constant" )
-    apifun_checktype ( "histocvsearch" , nmax , "nmax" , 3 , "constant" )
-    //
-    // Check Size
-    apifun_checkvector ( "histocvsearch" , x , "x" , 1 )
-    apifun_checkscalar ( "histocvsearch" , nstep , "nstep" , 2 )
-    apifun_checkscalar ( "histocvsearch" , nmax , "nmax" , 3 )
-    //
-    // Check Content
-    apifun_checkrange ( "histocvsearch" , nstep , "nstep" , 2 , 1 , m )
-    apifun_checkrange ( "histocvsearch" , nmax , "nmax" , 3 , 1, m )
-    //
-    // Proceed...
+    arguments
+        x {mustBeA(x, "double"), mustBeVector}
+        nstep {mustBeA(nstep, "double"), mustBeScalarOrEmpty} = 1
+        nmax (1,1) {mustBeA(nmax, "double")} = size(x, "*")
+    end
+
+    m = size(x, "*");
+    if nstep == [] then
+        nstep = 1;
+    else
+        if nstep < 1 | nstep > m then
+            error(msprintf(_("%s: Wrong value for input argument #%d: Must be in range [%d, %d].\n"), "histocvsearch", 2, 1, m));
+        end
+    end
+
+    if nmax < 1 | nmax > m then
+        error(msprintf(_("%s: Wrong value for input argument #%d: Must be in range [%d, %d].\n"), "histocvsearch", 3, 1, m));
+    end
+
     nbins=1:nstep:nmax
     alljhat=histocvimse(x,nbins)
     [jhat,indice]=min(alljhat)

@@ -140,156 +140,146 @@ function plotmatrix(varargin)
     // Authors
     // Copyright (C) 2013 - 2016 - Michael Baudin
 
-    [lhs,rhs]=argn()
-    apifun_checkrhs ( "plotmatrix" , rhs , 1:12 )
-    apifun_checklhs ( "plotmatrix" , lhs , 0:1 )
-    //
-    x = varargin ( 1 )
-    //
-    // First string arg. = start of options
-    startOptions=0
-    for i=1:rhs
-        if (typeof(varargin(i))=="string") then
-            startOptions=i
-            break
+    function %plotmatrix(x, y, xlabels, ylabels, ptsize, valuelabels, symbol, histogram, nbclasses, histoYlabel)
+        arguments
+            x {mustBeA(x, "double")}
+            y {mustBeA(y, "double")}
+            xlabels {mustBeA(xlabels, ["string", "empty"])} = []
+            ylabels {mustBeA(ylabels, ["string", "empty"])} = []
+            ptsize (1,1) {mustBeA(ptsize, "double"), mustBeInteger, mustBeGreaterThanOrEqual(ptsize, 1)} = 2
+            valuelabels (1,1) {mustBeA(valuelabels, "boolean")} = %t
+            symbol  (1,1) {mustBeA(symbol, "string")} = "b."
+            histogram (1,1) {mustBeA(histogram, "boolean")} = %t
+            nbclasses {mustBeA(nbclasses, "double"), mustBeScalarOrEmpty, mustBeInteger, mustBeGreaterThanOrEqual(nbclasses, 1)} = []
+            histoYlabel (1,1) {mustBeA(histoYlabel, "string")} = "Frequency"
         end
-    end
-    if (startOptions==0) then
-        startOptions=rhs+1
-    end
-    // Decide if we are in X/Y mode or in X/X mode
-    if (startOptions==2) then
-        plotmode="XX"
-    else
-        plotmode="XY"
-    end
-    //
-    if (plotmode=="XX") then
-        y=x
-    else
-        y=apifun_argindefault(varargin,2,x)
-    end
-    //
-    // 1. Set the defaults
-    default.xlabels = []
-    default.ylabels = []
-    default.ptsize = 2
-    default.valuelabels = %t
-    default.symbol = "b."
-    default.histogram = %t
-    default.nbclasses = []
-    default.histoYlabel = "Frequency"
-    //
-    // 2. Manage (key,value) pairs
-    options=apifun_keyvaluepairs (default,varargin(startOptions:$))
-    //
-    // 3. Get parameters
-    xlabels=options.xlabels
-    ylabels=options.ylabels
-    ptsize = options.ptsize
-    valuelabels = options.valuelabels
-    symbol = options.symbol
-    histogram = options.histogram
-    nbclasses = options.nbclasses
-    histoYlabel = options.histoYlabel
-    //
-    // Check Type
-    apifun_checktype ( "plotmatrix" , x , "x" , 1 , "constant" )
-    apifun_checktype ( "plotmatrix" , y , "y" , 2 , "constant" )
-    if (xlabels<>[]) then
-        apifun_checktype ( "plotmatrix" , xlabels , "xlabels" , startOptions , "string" )
-    end
-    if (ylabels<>[]) then
-        apifun_checktype ( "plotmatrix" , ylabels , "ylabels" , startOptions , "string" )
-    end
-    apifun_checktype ( "plotmatrix" , ptsize , "ptsize" , startOptions , "constant" )
-    apifun_checktype ( "plotmatrix" , valuelabels , "valuelabels" , startOptions , "boolean" )
-    apifun_checktype ( "plotmatrix" , symbol , "symbol" , startOptions , "string" )
-    apifun_checktype ( "plotmatrix" , histogram , "histogram" , 2 , "boolean" )
-    if (nbclasses<>[]) then
-        apifun_checktype ( "plotmatrix" , nbclasses , "nbclasses" , 2 , "constant" )
-    end
-    apifun_checktype ( "plotmatrix" , histoYlabel , "histoYlabel" , 2 , "string" )
-    //
-    // Check Size
-    n=size(x,"r");
-    ninput=size(x,"c")
-    noutput=size(y,"c")
-    //
-    apifun_checkdims ( "plotmatrix" , x , "x" , 1 , [n ninput] )
-    apifun_checkdims ( "plotmatrix" , y , "y" , 2 , [n noutput] )
-    if (xlabels<>[]) then
-        apifun_checkvector ( "plotmatrix" , xlabels , "xlabels" , startOptions , ninput )
-    end
-    if (ylabels<>[]) then
-        apifun_checkvector ( "plotmatrix" , ylabels , "ylabels" , startOptions , noutput )
-    end
-    apifun_checkscalar ( "plotmatrix" , ptsize , "ptsize" , startOptions )
-    apifun_checkscalar ( "plotmatrix" , valuelabels , "valuelabels" , startOptions )
-    apifun_checkscalar ( "plotmatrix" , symbol , "symbol" , startOptions )
-    apifun_checkscalar ( "plotmatrix" , histogram , "histogram" , 2 )
-    if (nbclasses<>[]) then
-        apifun_checkscalar ( "plotmatrix" , nbclasses , "nbclasses" , 2 )
-    end
-    apifun_checkscalar ( "plotmatrix" , histoYlabel , "histoYlabel" , 2 )
-    //
-    // Check Content
-    apifun_checkgreq ( "plotmatrix" , ptsize , "ptsize" , startOptions , 1 )
-    apifun_checkflint ( "plotmatrix" , ptsize , "ptsize" , startOptions )
-    if (nbclasses<>[]) then
-        apifun_checkgreq ( "plotmatrix" , nbclasses , "nbclasses" , 2 , 1 )
-        apifun_checkflint ( "plotmatrix" , nbclasses , "nbclasses" , 2 )
-    end
-    //
-    if (plotmode=="XY") then
-        iserr=%f
-        if (xlabels<>[]&ylabels==[]) then
-            iserr=%t
+
+        [n, ninput] =size(x);
+        noutput = size(y, "c");
+
+        if size(y, "r") <> n then
+            error(msprintf(_("%s: Wrong size for input argument #%d: Must have the same number of rows as #%d.\n"), "plotmatrix", 2, 1));
         end
-        if (xlabels==[]&ylabels<>[]) then
-            iserr=%t
+
+        if (xlabels<>[]) & size(xlabels, "*") <> ninput then
+            error(msprintf(_("%s: Wrong size for input argument ""%s"": A vector of length %d expected.\n"), "plotmatrix", "xlabels", ninput));
         end
-        if (iserr) then
-            errmsg=gettext("%s: xlabels and ylabels are both expected.")
-            error(msprintf(errmsg,"plotmatrix"))
+        if (ylabels<>[]) & size(ylabels, "*") <> noutput then
+            error(msprintf(_("%s: Wrong size for input argument ""%s"": A vector of length %d expected.\n"), "plotmatrix", "ylabels", noutput));
         end
-    end
-    //
-    drawlater()
-    for j=1:noutput
-        for i=1:ninput
-            p=(j-1)*ninput + i;
-            subplot(noutput,ninput,p);
-            if (i==j&plotmode=="XX") then
-                if (histogram) then
-                    if (nbclasses==[]) then
-                        histo(x(:,i))
+            
+        if (plotmode=="XY") then
+            iserr=%f
+            if (xlabels<>[]&ylabels==[]) then
+                iserr=%t
+            end
+            if (xlabels==[]&ylabels<>[]) then
+                iserr=%t
+            end
+            if (iserr) then
+                errmsg=gettext("%s: xlabels and ylabels are both expected.")
+                error(msprintf(errmsg,"plotmatrix"))
+            end
+        end
+        //
+        drawlater()
+        for j=1:noutput
+            for i=1:ninput
+                p=(j-1)*ninput + i;
+                subplot(noutput,ninput,p);
+                if (i==j&plotmode=="XX") then
+                    if (histogram) then
+                        if (nbclasses==[]) then
+                            histo(x(:,i))
+                        else
+                            histo(x(:,i),nbclasses)
+                        end
+                        if (xlabels<>[]) then
+                            xlabel(xlabels(i))
+                        end
+                        ylabel(histoYlabel)
                     else
-                        histo(x(:,i),nbclasses)
+                        if (xlabels<>[]) then
+                            xstring(0.5,0.5,xlabels(i))
+                        end
                     end
-                    if (xlabels<>[]) then
-                        xlabel(xlabels(i))
-                    end
-                    ylabel(histoYlabel)
                 else
-                    if (xlabels<>[]) then
-                        xstring(0.5,0.5,xlabels(i))
+                    plot(x(:,i),y(:,j),symbol);
+                    e=gce();
+                    e.children.mark_size=ptsize;
+                    if (xlabels<>[]&ylabels<>[]) then
+                        xlabel(xlabels(i))
+                        ylabel(ylabels(j))
                     end
-                end
-            else
-                plot(x(:,i),y(:,j),symbol);
-                e=gce();
-                e.children.mark_size=ptsize;
-                if (xlabels<>[]&ylabels<>[]) then
-                    xlabel(xlabels(i))
-                    ylabel(ylabels(j))
-                end
-                if (~valuelabels) then
-                    a=gca()
-                    a.auto_ticks(1:3)="off";
+                    if (~valuelabels) then
+                        a=gca()
+                        a.auto_ticks(1:3)="off";
+                    end
                 end
             end
         end
+        drawnow()
+    endfunction
+   
+    rhs = nargin;
+    if rhs == 0 then
+        error(msprintf(_("%s: Wrong number of input argument: At least %d expected.\n"), "plotmatrix", 1));
     end
-    drawnow()
+
+    if rhs == 1 then
+        x = varargin(1);
+        plotmode="XX"
+        %plotmatrix(x, x)
+    elseif rhs == 2 then
+        x = varargin(1);
+        y = varargin(2);
+        plotmode="XY"
+        %plotmatrix(x, y)
+    else
+        x = varargin(1);
+        startOptions = 3;
+        if modulo(rhs, 2) == 1 then
+            y = x;
+            startOptions = 2;
+            plotmode="XX"
+        else
+            y = varargin(2);
+            plotmode="XY"
+        end
+
+        xlabels = []
+        ylabels = []
+        ptsize = 2
+        valuelabels = %t
+        symbol = "b."
+        histogram = %t
+        nbclasses = []
+        histoYlabel = "Frequency"
+
+        for i = startOptions:2:rhs
+            option = varargin(i);
+            select option
+            case "xlabels"
+                xlabels = varargin(i+1);
+            case "ylabels"
+                ylabels = varargin(i+1);
+            case "ptsize"
+                ptsize = varargin(i+1);
+            case "valuelabels"
+                valuelabels = varargin(i+1);
+            case "symbol"
+                symbol = varargin(i+1);
+            case "histogram"
+                histogram = varargin(i+1);
+            case "nbclasses"
+                nbclasses = varargin(i+1);
+            case "histoYlabel"
+                histoYlabel = varargin(i+1);
+            else
+                error(msprintf(_("%s: This ""%s"" option is not managed.\n"), "plotmatrix", option));
+            end
+        end
+
+        %plotmatrix(x, y, xlabels, ylabels, ptsize, valuelabels, symbol, histogram, nbclasses, histoYlabel);
+    end    
 endfunction

@@ -33,21 +33,10 @@ function a=polymultiindex(p,d)
     // http://en.wikipedia.org/wiki/Monomial
     //
     // O.P. Le Maitre and O.M. Knio. Spectral methods for uncertainty quantification. Springer, 2010. Appendix C Implementation of Product and Moment Formulas, C.2.1 Multi-Index Construction
-    [lhs, rhs] = argn();
-    apifun_checkrhs ( "polymultiindex" , rhs , 2 : 2 )
-    apifun_checklhs ( "polymultiindex" , lhs , 0:1 )
-    //
-    // Check input arguments
-    //
-    // Check type
-    apifun_checktype ( "polymultiindex" , p ,   "p" ,  1 , "constant" )
-    apifun_checktype ( "polymultiindex" , d ,   "d" ,  2 , "constant" )
-    // Check size
-    apifun_checkscalar ( "polymultiindex" , p ,   "p" ,  1 )
-    apifun_checkscalar ( "polymultiindex" , d ,   "d" ,  2 )
-    // Check content
-    apifun_checkgreq ( "polymultiindex" , p ,   "p" ,  1 , 1 )
-    apifun_checkgreq ( "polymultiindex" , d ,   "d" ,  2 , 0 )
+    arguments
+        p (1,1) {mustBeA(p, "double"), mustBeGreaterThanOrEqual(p, 1)}
+        d (1,1) {mustBeA(d, "double"), mustBeNonnegative}
+    end
 
     // Zero-th order polynomial
     a(1,1:p)=zeros(1,p)

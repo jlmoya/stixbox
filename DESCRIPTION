@@ -1,7 +1,7 @@
 Toolbox: stixbox
 Title: Stixbox
 Summary: Statistics toolbox
-Version: 2.9.1
+Version: 3.0
 Author: Anders Holtsberg 
         Paris Sud University 
         Maurice Goursat 
@@ -10,14 +10,12 @@ Author: Anders Holtsberg
         Allan Cornet 
         Michael Baudin
 Maintainer: Michael Baudin (michael.baudin@contrib.scilab.org) 
-        Allan Cornet (allan.cornet@scilab.org)
+        Adeline CARNIS (adeline.carnis@3ds.com)
 Category: Data Analysis - Statistics
-Entity: INRIA,Scilab Enterprises, Universite Paris Sud, and others
+Entity: Dassault Systèmes S.E.
 WebSite: https://gitlab.com/scilab/forge/stixbox
 License: CeCILL
-ScilabVersion: >= 6.0
-Depends: ~ linalg any
- ~ makematrix any
- ~ helptbx any
+ScilabVersion: >= 2025.1.0
+Depends: ~ helptbx any
  ~ distfun any
-Date: 2017-11-28
+Date: 2025-05-22

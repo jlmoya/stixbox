@@ -291,9 +291,9 @@ xtitle("Linear Regression","Height","Residuals");
 [data,txt] = getdata(24);
 Y=data(:,1);
 X=data(:,2:7);
-[B,bint,r,rint,stats,fullstats] = regress(y,X)
+[B,bint,r,rint,stats,fullstats] = regress(Y,X)
 // Print an analysis of variance table
-regresprint(fullstats)
+regressprint(fullstats)
 
 // Create an example with known coefficients
 // The number of observations

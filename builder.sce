@@ -10,7 +10,7 @@ function builder_main()
   try
     v = getversion("scilab");
   catch
-    error(gettext("Scilab 5.4 or more is required."));
+    error(gettext("Scilab 2025.1.0 or more is required."));
   end
 
   // =============================================================================

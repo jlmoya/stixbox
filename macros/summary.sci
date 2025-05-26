@@ -41,8 +41,7 @@ function s = summary(x)
     //   <ulink url="https://en.wikipedia.org/wiki/Five-number_summary">Five-number summary</ulink>
     //
     
-    [lhs, rhs] = argn(0)
-    if rhs==0 then error(msprintf(gettext("%s: Wrong number of input argument(s): %d expected.\n"),"summary",1)), end
+    if nargin==0 then error(msprintf(gettext("%s: Wrong number of input argument(s): %d expected.\n"),"summary",1)), end
 
     s.min = min(x)
     q = quart(x)

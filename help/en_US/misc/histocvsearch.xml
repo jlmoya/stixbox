@@ -95,7 +95,7 @@ plot((1:nmax)',jhat,"bo")
 [n,jhat]=histocvsearch(x)
 title(string(m)+" observations")
 subplot(1,2,2)
-histo(x,n,%t);
+histo(x,n, "Normalization", "pdf");
 xtitle("n="+string(n)+" bins");
 xlabel("X")
 ylabel("Frequency")
