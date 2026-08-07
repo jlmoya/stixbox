@@ -36,7 +36,7 @@ if sum(bool2s(y==1|y==0))<n then
 end
 one = ones(n,1);
 if or(abs(one-x*x\one)>0.0000000001) then
-  fprintf('   Intercept column added \n ');
+  mprintf('   Intercept column added \n ');
   x = [x,ones(n,1)];
 end
 nb = size(x,2);
